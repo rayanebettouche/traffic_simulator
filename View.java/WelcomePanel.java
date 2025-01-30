@@ -4,7 +4,7 @@ import java.awt.event.*;
 
 /**
  * Class representing the game's welcome panel
- * Contains options such as starting a new game, continuing, or exiting
+ * Contains options such as starting a new game, continuing, or quitting
  */
 public class WelcomePanel extends JPanel {
 
@@ -28,7 +28,7 @@ public class WelcomePanel extends JPanel {
         // Adds the menu buttons
         addButton("Start New Game", e -> startNewGame()); // Start a new game
         addButton("Continue Game", e -> loadGame()); // Continue a saved game
-        addButton("Exit", e -> System.exit(0)); // Exit the game
+        addButton("Quit", e -> System.exit(0)); // Quit the game
     }
 
     /**
