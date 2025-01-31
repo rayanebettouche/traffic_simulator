@@ -1,3 +1,5 @@
+import Utils.Direction;
+
 public abstract class Vehicles{
     protected double width;
     protected double height;
@@ -25,7 +27,7 @@ public abstract class Vehicles{
 
     protected int currentRoad;
 
-    protected boolean turnDirection;
+    protected Direction turnDirection;
 
     public void setFollowVehicles(Vehicles vehicle){
         followMode = true;
@@ -54,5 +56,11 @@ public abstract class Vehicles{
         }
         return true;
     }
+
+    public void stop(){
+        speed = 0;
+    }
+
+    
 
 }
