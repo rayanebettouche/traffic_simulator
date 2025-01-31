@@ -2,11 +2,10 @@ import Utils.Direction;
 
 public abstract class Vehicles{
     protected double width;
-    protected double height;
+    protected double length;
 
 
     protected double accelerationSpeed;
-    protected double decelerationSpeed;
     protected double maxSpeed;
     protected double speed;
     
@@ -61,6 +60,8 @@ public abstract class Vehicles{
         speed = 0;
     }
 
-    
+
+
+
 
 }
