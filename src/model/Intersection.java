@@ -11,6 +11,7 @@ import java.util.ArrayList;
 public class Intersection {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
+    private double x, y; // Coordinates of the intersection on a 2D plane
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
 
@@ -20,9 +21,11 @@ public class Intersection {
      * @param id   The unique identifier of the intersection.
      * @param name The name of the intersection.
      */
-    public Intersection(int id, String name) {
+    public Intersection(int id, String name, double x, double y) {
         this.id = id;
         this.name = name;
+        this.x = x;
+        this.y = y;
         this.incomingRoads = new ArrayList<>();
         this.outgoingRoads = new ArrayList<>();
     }
