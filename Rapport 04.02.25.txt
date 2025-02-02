@@ -1,0 +1,19 @@
+Rapport pour le 04/02/25
+
+Contributions de chaque membre du groupe:
+
+Rayan:
+
+Roman:
+
+Junyu:
+
+Wenxiang:
+
+Nicolas: 
+- Ajout du fichier WelcomePanel.java qui permet de créer et d'afficher un menu qui contient plusieurs boutons:
+un bouton qui permet de commencer une nouvelle partie, un bouton pour continuer une partie existante, et un pour
+quitter le jeu.
+- Initiation du diagramme des classes.
+
+Objectifs pour la semaine prochaine:
