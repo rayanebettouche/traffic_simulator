@@ -20,6 +20,8 @@ public class Intersection {
      * 
      * @param id   The unique identifier of the intersection.
      * @param name The name of the intersection.
+     * @param x    The x-coordinate of the intersection.
+     * @param y    The y-coordinate of the intersection.
      */
     public Intersection(int id, String name, double x, double y) {
         this.id = id;
@@ -43,6 +45,34 @@ public class Intersection {
         this.name = name;
         this.incomingRoads = incomingRoads;
         this.outgoingRoads = outgoingRoads;
+    }
+
+    /**
+     * Calculates the distance between two intersections.
+     * 
+     * @param other The intersection to calculate the distance to.
+     * @return The distance between this intersection and the other.
+     */
+    public double distanceTo(Intersection other) {
+        return Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+    }
+
+    /**
+     * Gets the y-coordinate of the intersection.
+     * 
+     * @return The y-coordinate of the intersection.
+     */
+    public double getY() {
+        return y;
+    }
+
+    /**
+     * Gets the x-coordinate of the intersection.
+     * 
+     * @return The x-coordinate of the intersection.
+     */
+    public double getX() {
+        return x;
     }
 
     /**

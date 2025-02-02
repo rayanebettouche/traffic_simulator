@@ -12,10 +12,10 @@ public class Road {
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road
     private Intersection endIntersection; // Ending intersection of the road
-    private int length; // Length of the road in meters
     private int maxSpeed; // Maximum speed limit on this road in km/h
     private int numLanes; // Number of lanes on this road
     private boolean hasTrafficLight; // Indicates if the road has a traffic light at the end intersection
+    private double length; // Length of the road in meters
 
     /**
      * Constructs a road with specified attributes.
@@ -24,25 +24,25 @@ public class Road {
      * @param name              Name of the road.
      * @param startIntersection The intersection where the road starts.
      * @param endIntersection   The intersection where the road ends.
-     * @param length            The length of the road in meters.
      * @param maxSpeed          The maximum allowed speed on this road.
      * @param numLanes          The number of lanes on this road.
      * @param hasTrafficLight   Indicates whether the road has a traffic light at
      *                          the end.
      */
-    public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int length,
-            int maxSpeed, int numLanes, boolean hasTrafficLight) {
+    public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int maxSpeed,
+            int numLanes, boolean hasTrafficLight) {
         this.id = id;
         this.name = name;
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
-        this.length = length;
         this.maxSpeed = maxSpeed;
         this.numLanes = numLanes;
         this.hasTrafficLight = hasTrafficLight;
 
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
+
+        this.length = startIntersection.distanceTo(endIntersection);
     }
 
     /**
@@ -86,7 +86,7 @@ public class Road {
      * 
      * @return The road length.
      */
-    public int getLength() {
+    public double getLength() {
         return length;
     }
 
