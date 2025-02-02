@@ -1,15 +1,35 @@
 package model;
 
+/**
+ * Represents a road in a city traffic simulation.
+ * Each road connects two intersections and has properties such as length, speed
+ * limit, number of lanes, and traffic lights.
+ * 
+ * Roads are [one-way] and connect two intersections: a start and an end
+ */
 public class Road {
-    private int id;
-    private String name;
-    private Intersection startIntersection;
-    private Intersection endIntersection;
-    private int length;
-    private int maxSpeed;
-    private int numLanes;
-    private boolean hasTrafficLight;
+    private int id; // Unique identifier for the road
+    private String name; // Name of the road
+    private Intersection startIntersection; // Starting intersection of the road
+    private Intersection endIntersection; // Ending intersection of the road
+    private int length; // Length of the road in meters
+    private int maxSpeed; // Maximum speed limit on this road in km/h
+    private int numLanes; // Number of lanes on this road
+    private boolean hasTrafficLight; // Indicates if the road has a traffic light at the end intersection
 
+    /**
+     * Constructs a road with specified attributes.
+     * 
+     * @param id                Unique identifier for the road.
+     * @param name              Name of the road.
+     * @param startIntersection The intersection where the road starts.
+     * @param endIntersection   The intersection where the road ends.
+     * @param length            The length of the road in meters.
+     * @param maxSpeed          The maximum allowed speed on this road.
+     * @param numLanes          The number of lanes on this road.
+     * @param hasTrafficLight   Indicates whether the road has a traffic light at
+     *                          the end.
+     */
     public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int length,
             int maxSpeed, int numLanes, boolean hasTrafficLight) {
         this.id = id;
@@ -25,38 +45,83 @@ public class Road {
         endIntersection.addIncomingRoad(this);
     }
 
+    /**
+     * Gets the unique identifier of the road.
+     * 
+     * @return The road ID.
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Gets the name of the road.
+     * 
+     * @return The road name.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Gets the starting intersection of the road.
+     * 
+     * @return The start intersection.
+     */
     public Intersection getStartIntersection() {
         return startIntersection;
     }
 
+    /**
+     * Gets the ending intersection of the road.
+     * 
+     * @return The end intersection.
+     */
     public Intersection getEndIntersection() {
         return endIntersection;
     }
 
+    /**
+     * Gets the length of the road in meters.
+     * 
+     * @return The road length.
+     */
     public int getLength() {
         return length;
     }
 
+    /**
+     * Gets the maximum speed limit of the road.
+     * 
+     * @return The maximum speed in km/h.
+     */
     public int getMaxSpeed() {
         return maxSpeed;
     }
 
+    /**
+     * Gets the number of lanes on the road.
+     * 
+     * @return The number of lanes.
+     */
     public int getNumLanes() {
         return numLanes;
     }
 
+    /**
+     * Checks if the road has a traffic light at the end intersection.
+     * 
+     * @return True if there is a traffic light, otherwise false.
+     */
     public boolean hasTrafficLight() {
         return hasTrafficLight;
     }
 
+    /**
+     * Sets whether the road has a traffic light at the end intersection.
+     * 
+     * @param hasTrafficLight True if a traffic light is present, otherwise false.
+     */
     public void setHasTrafficLight(boolean hasTrafficLight) {
         this.hasTrafficLight = hasTrafficLight;
     }
