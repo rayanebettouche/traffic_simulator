@@ -1,0 +1,30 @@
+TrafficSimulator/
+├── src/
+│   ├── model/
+│   │   ├── CityMap.java
+│   │   ├── Road.java
+│   │   ├── Intersection.java
+│   │   ├── Vehicle.java
+│   │   ├── TrafficLight.java
+│   │   └── Statistics.java
+│   ├── controller/
+│   │   ├── TrafficController.java 
+│   │   └── Optimization.java
+│   ├── view/
+│   │   ├── MainFrame.java
+│   │   ├── MapPanel.java
+│   │   ├── StatisticsPanel.java
+│   │   └── ControlPanel.java
+│   ├── util/
+│   │   ├── Config.java
+│   │   ├── FileManager.java
+│   └── Main.java
+├── resources/
+│   ├── maps/
+│   ├── icons/
+├── test/
+│   ├── model/
+│   ├── controller/
+│   └── view/
+├── docs/
+└── README.md
