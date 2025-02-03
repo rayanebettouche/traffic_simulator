@@ -7,7 +7,9 @@ Rayan:
 Roman:
 
 Junyu:
-- Ajout les fichiers citymap.java et mapelements.java. La carte est construite a partie d'un fichier txt supplementaire,permettant de generer differentes cartes en fonction du contenu fu fichier txt.
+- Ajout les fichiers citymap.java et mapelements.java.
+ La carte est construite a partie d'un fichier txt supplementaire
+permettant de generer differentes cartes en fonction du contenu fu fichier txt.
 
 Wenxiang:
 
