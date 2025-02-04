@@ -7,6 +7,11 @@ Implementation de la fenetre du jeu
 Rechercher de quelques ressources graphihque pour l'interface 
 
 Roman:
+- Ajout des fichiers Vehicles et Car et Direction.
+Création d'un prototype des classes: vehicules et d'un exemple d'instance car.
+Le vehicules peut avancer sur la route et changer de route ou etre derriere un autre véhicule.
+Car est un exemple d'instance de vehicule avec des parametres qui sont proche d'une vrai voiture.
+Direction est une enum de 4 directions: nord, sud, ouest, est.
 
 Junyu:
 - Ajout les fichiers citymap.java et mapelements.java.
