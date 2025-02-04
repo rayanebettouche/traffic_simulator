@@ -3,8 +3,10 @@ Rapport pour le 04/02/25
 Contributions de chaque membre du groupe:
 
 Rayane:
+
 Implementation de la fenetre du jeu 
 Rechercher de quelques ressources graphihque pour l'interface 
+
 
 Roman:
 - Ajout des fichiers Vehicles et Car et Direction.
@@ -19,6 +21,9 @@ Junyu:
 permettant de generer differentes cartes en fonction du contenu fu fichier txt.
 
 Wenxiang:
+-Implementation of class Road and class Intersection,
+-connected the data structure of the graph using adjecency list. 
+-Implemented some tests for Road and Intersection
 
 Nicolas: 
 - Ajout du fichier WelcomePanel.java qui permet de créer et d'afficher un menu qui contient plusieurs boutons:
