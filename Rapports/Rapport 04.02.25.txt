@@ -3,6 +3,7 @@ Rapport pour le 04/02/25
 Contributions de chaque membre du groupe:
 
 Rayane:
+implementation de la fenetre du jeu et recherche de quelques ressources graphiques
 
 Roman:
 - Ajout des fichiers Vehicles et Car et Direction.
