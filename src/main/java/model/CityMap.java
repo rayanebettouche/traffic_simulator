@@ -4,24 +4,64 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/*Based on wenxiang's idea, I've reconstructed the map.
+ *now has only three lists to store everything. 
+ *List of intersections and roads
+ *and a list of stop point for the car */
+
 public class CityMap {
-    private final int width ;
-    private final int height;
-    private final List<Mapelement> [][] grid; // create grid for all the elements.
+    private List<Intersection> intersections;//list of intersections
+    private List<Road>roads;//list of roads
 
-    @SuppressWarnings("unchecked")
-    public CityMap(int width, int height) {
-        this.width = width;
-        this.height = height;
-        this.grid = new ArrayList[width][height];
+    /*
+     * Constructs of the CityMap
+     */
 
-        for (int x = 0; x < width; x++){
-            for (int y = 0; y < height; y++){
-                grid[x][y] = new ArrayList<>();
-            }
-        }
+    public CityMap() {
+        this.intersections = new ArrayList<>();
+        this.roads = new ArrayList<>();
     }
 
+    /*
+     * add intersection to the list
+     */
+
+    public void addIntersection(Intersection intersection){
+        intersections.add(intersection);
+    }
+
+    /*
+     * add road to the list
+     */
+
+    public void addRoad(Road road){
+        roads.add(road);
+    }
+
+    /*
+     * find a intersection by id
+     */
+
+    public Intersection findIntersectionBYid(int id){
+        for(Intersection intersection : intersections){
+            if(intersection.getId() == id){
+                return intersection;
+            }
+        }
+        return null;
+    }
+
+    /*
+     * two getter for two list
+     */
+
+    public List<Intersection> getIntersections(){
+        return intersections;
+    }
+
+    public List<Road> getRoads(){
+        return roads;
+    }
     public static CityMap makeExample(){
         try{
             BufferedReader br = new BufferedReader(new FileReader("src/models/citymap.txt"));
@@ -66,26 +106,4 @@ public class CityMap {
     }
 
     
-
-    private boolean isgrid(int x,int y){
-        return x >= 0 && x < width && y >= 0 && y < height;
-    }
-
-    //add element in the map
-    public void addElement(int x,int y, Mapelement element){
-        if(isgrid(x,y)){
-            grid[x][y].add(element);
-        }
-    }
-
-    // get the element
-    public List<Mapelement> getElements(int x,int y){
-        if(isgrid(x,y)){
-            return grid[x][y];
-        }
-        return new ArrayList<>();
-    }
-
-    public int getWidth(){return width;}
-    public int getHeight(){return height;}
 }
