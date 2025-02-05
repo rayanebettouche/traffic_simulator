@@ -32,3 +32,7 @@ quitter le jeu.
 - Initiation du diagramme des classes.
 
 Objectifs pour la semaine prochaine:
+
+- Ajout de nouveaux véhicules
+- Mouvements des véhicules dans la ville (d'un point A à un point B)
+- Faire le model des bâtiments

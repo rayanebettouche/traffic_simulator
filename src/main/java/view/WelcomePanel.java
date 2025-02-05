@@ -28,6 +28,7 @@ public class WelcomePanel extends JPanel {
         add(Box.createRigidArea(new Dimension(0, 100))); // Adds some space between the title and buttons
 
         // Adds the menu buttons
+
         addButton("Start New Game", e -> startNewGame()); // Start a new game
         addButton("Continue Game", e -> loadGame()); // Continue a saved game
         addButton("Quit", e -> System.exit(0)); // Quit the game
@@ -44,6 +45,9 @@ public class WelcomePanel extends JPanel {
         button.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the button horizontally
         button.setMaximumSize(new Dimension(200, 40)); // Sets the button's maximum size
         button.addActionListener(listener); // Associates the event listener
+        button.setBackground(Color.CYAN);
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("Arial", Font.BOLD, 15));
         add(button); // Adds the button to the panel
         add(Box.createRigidArea(new Dimension(0, 100))); // Adds space between buttons
     }
