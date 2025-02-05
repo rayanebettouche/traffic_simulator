@@ -1,41 +1,55 @@
-import Utils.Direction;
+package model.Vehicules;
+
+import model.Road;
+import utils.Direction;
 
 public abstract class Vehicles {
+    // Vehicle dimensions
     protected double width;
     protected double length;
 
+    // Vehicle position
     protected double x;
     protected double y;
     protected Direction currentDirection;
 
-    protected double accelerationSpeed;
-    protected double maxSpeed;
-    protected double speed;
+    // Speed characteristics
+    protected double accelerationSpeed;  // Acceleration rate
+    protected double maxSpeed;           // Maximum possible speed
+    protected double speed;              // Current speed
 
-    protected double speedSignBoard; // speed on sign board
+    protected double speedSignBoard;     // Speed limit from road sign
 
-    protected String imagePath;
+    protected String imagePath;          // Path to vehicle image
 
-    protected double consumption;
+    protected double consumption;        // Fuel consumption
 
-    protected double distanceTraveled;
-    protected double timeStart;
+    // Movement metrics
+    protected double distanceTraveled;   // Total distance traveled
+    protected double timeStart;          // Start time
 
-    protected double safeDistance;
-    protected boolean followMode;
-    protected Vehicles followVehicles;
+    // Following parameters
+    protected double safeDistance;       // Safe distance to maintain
+    protected boolean followMode;        // Following mode active
+    protected Vehicles followVehicles;   // Vehicle being followed
 
-    protected int currentPriority = 1;
+    protected int currentPriority = 1;   // Vehicle priority level
 
-    protected int currentRoad;
+    protected Road currentRoad;          // Current road
+    protected Direction turnDirection;    // Next turn direction
 
-    protected Direction turnDirection;
-
+    /**
+     * Activates following mode for a given vehicle
+     * @param vehicle The vehicle to follow
+     */
     public void setFollowVehicles(Vehicles vehicle) {
         followMode = true;
         followVehicles = vehicle;
     }
 
+    /**
+     * Deactivates following mode
+     */
     public void desactiveFollowVehicles() {
         followMode = false;
         followVehicles = null;
@@ -47,6 +61,11 @@ public abstract class Vehicles {
 
     public abstract void accelerate(double speedTarget);
 
+    /**
+     * Moves the vehicle forward considering constraints
+     * (speed limit, followed vehicle, etc.)
+     * @return true if movement was performed
+     */
     public boolean roll() {
         if (followMode) {
             double speedTarget = Math.min(Math.min(speedSignBoard, followVehicles.getSpeed()), maxSpeed);
@@ -60,6 +79,10 @@ public abstract class Vehicles {
         return true;
     }
 
+    /**
+     * Moves the vehicle according to its current direction
+     * @param speed Movement speed
+     */
     protected void move(double speed) {
         if (speed <= 0)
             return;
@@ -83,7 +106,44 @@ public abstract class Vehicles {
         speed = 0;
     }
 
-    public void changeRoad(int road) {
+    // Getters
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public Direction getCurrentDirection() {
+        return currentDirection;
+    }
+
+    public double getSpeedSignBoard() {
+        return speedSignBoard;
+    }
+
+    public boolean isFollowMode() {
+        return followMode;
+    }
+
+    public Vehicles getFollowVehicles() {
+        return followVehicles;
+    }
+
+    public Road getCurrentRoad() {
+        return currentRoad;
+    }
+
+    public Direction getTurnDirection() {
+        return turnDirection;
+    }
+
+    /**
+     * Changes the current road of the vehicle
+     * @param road New road
+     */
+    public void changeRoad(Road road) {
         currentRoad = road;
         // x = currentRoad.startX;
         // y = currentRoad.startY;
