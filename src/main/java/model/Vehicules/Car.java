@@ -1,3 +1,5 @@
+package model.Vehicules;
+
 public class Car extends Vehicles {
 
     public Car(int road){

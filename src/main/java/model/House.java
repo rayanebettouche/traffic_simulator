@@ -1,4 +1,4 @@
-package models;
+package model;
 
 public class House extends Mapelement{
     public House(int x, int y){

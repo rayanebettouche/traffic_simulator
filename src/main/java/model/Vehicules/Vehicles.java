@@ -1,4 +1,6 @@
-import Utils.Direction;
+package model.Vehicules;
+
+import utils.Direction;
 
 public abstract class Vehicles {
     protected double width;

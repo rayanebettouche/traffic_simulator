@@ -1,4 +1,4 @@
-package Models;
+package model;
 import java.awt.*;
 
 public abstract class Sprite {
