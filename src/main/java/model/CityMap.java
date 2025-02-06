@@ -4,10 +4,6 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import main.java.model.Intersection;
-import main.java.model.Point;
-import main.java.model.Road;
-
 /*Based on wenxiang's idea, I've reconstructed the map.
  *now has only three lists to store everything. 
  *List of intersections and roads
