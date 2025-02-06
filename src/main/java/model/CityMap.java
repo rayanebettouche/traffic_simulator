@@ -4,6 +4,10 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import main.java.model.Intersection;
+import main.java.model.Point;
+import main.java.model.Road;
+
 /*Based on wenxiang's idea, I've reconstructed the map.
  *now has only three lists to store everything. 
  *List of intersections and roads
@@ -11,7 +15,8 @@ import java.util.List;
 
 public class CityMap {
     private List<Intersection> intersections;//list of intersections
-    private List<Road>roads;//list of roads
+    private List<Road> roads;//list of roads
+    private List<Point> stopPoints;// list of stop points; 
 
     /*
      * Constructs of the CityMap
