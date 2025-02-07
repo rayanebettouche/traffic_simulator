@@ -1,3 +1,5 @@
+package view;
+
 import javax.swing.JFrame;
 import java.awt.*;
 
@@ -8,7 +10,8 @@ public class MainFrame {
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
-        mainFrame.setContentPane(welcomePanel); // Sets the WelcomePanel as the content pane
+        mainFrame.setContentPane(new MainPanel(new StatisticsPanel(), new MapPanel())); // Sets the WelcomePanel as the
+                                                                                        // content pane
         mainFrame.setVisible(true);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }

@@ -16,6 +16,7 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private boolean hasTrafficLight; // Indicates if the road has a traffic light at the end intersection
     private double length; // Length of the road in meters
+    public final int LANE_WIDTH = 75;// width of the lane
 
     /**
      * Constructs a road with specified attributes.
@@ -43,6 +44,10 @@ public class Road {
         endIntersection.addIncomingRoad(this);
 
         this.length = startIntersection.distanceTo(endIntersection);
+    }
+
+    public int getLANE_WIDTH() {
+        return LANE_WIDTH;
     }
 
     /**
