@@ -1,9 +1,7 @@
 package model.Vehicules;
 
-<<<<<<< HEAD
-=======
+import model.Point;
 import model.Road;
->>>>>>> 2eb96f055d0ab47392937105c7b01b973dd97577
 import utils.Direction;
 
 public abstract class Vehicles {
@@ -40,6 +38,8 @@ public abstract class Vehicles {
 
     protected Road currentRoad;          // Current road
     protected Direction turnDirection;    // Next turn direction
+
+    protected Point stopPoint; // point to stop
 
     /**
      * Activates following mode for a given vehicle
@@ -87,22 +87,27 @@ public abstract class Vehicles {
      * @param speed Movement speed
      */
     protected void move(double speed) {
-        if (speed <= 0)
+        if (speed <= 0 || stopPoint == null)
+        return;
+
+        double deltaX = stopPoint.getX() - x;
+        double deltaY = stopPoint.getY() - y;
+        double distanceToStop = Math.sqrt(deltaX * deltaX + deltaY *deltaY);// calcul the distance between this point and next point
+
+        // if the car arrived
+        if (distanceToStop < speed) {
+            x = stopPoint.getX();
+            y = stopPoint.getY();
+            stop(); 
             return;
-        switch (currentDirection) {
-            case SOUTH:
-                y -= speed; //d = speed * deltaTime
-                break;
-            case NORTH:
-                y += speed;
-                break;
-            case WEST:
-                x -= speed;
-                break;
-            case EAST:
-                x += speed;
-                break;
         }
+
+        double dx = deltaX / distanceToStop;
+        double dy = deltaY / distanceToStop;
+
+        // let the car move
+        x += dx * speed;
+        y += dy * speed;
     }
 
     public void stop() {
@@ -140,6 +145,14 @@ public abstract class Vehicles {
 
     public Direction getTurnDirection() {
         return turnDirection;
+    }
+
+    public void setStopPoint(Point stopPoint){
+        this.stopPoint = stopPoint;
+    }
+
+    public Point getStopPoint(){
+        return this.stopPoint;
     }
 
     /**

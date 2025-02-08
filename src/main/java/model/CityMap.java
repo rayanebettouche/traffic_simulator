@@ -72,6 +72,15 @@ public class CityMap {
         }
         return null;
     }
+
+    public Point findPointById(int id) {
+        for (Point point : stopPoints){
+            if (point.getId() == id) {
+                return point;
+            }
+        }
+        return null;
+    }
     /*
      * two getter for two list
      */
