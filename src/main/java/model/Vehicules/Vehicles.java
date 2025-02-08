@@ -1,9 +1,7 @@
 package model.Vehicules;
 
-<<<<<<< HEAD
-=======
+import model.Path;
 import model.Road;
->>>>>>> 2eb96f055d0ab47392937105c7b01b973dd97577
 import utils.Direction;
 
 public abstract class Vehicles {
@@ -41,13 +39,16 @@ public abstract class Vehicles {
     protected Road currentRoad;          // Current road
     protected Direction turnDirection;    // Next turn direction
 
+    protected Path path;
+
     /**
      * Activates following mode for a given vehicle
      * @param vehicle The vehicle to follow
      */
-    public void setFollowVehicles(Vehicles vehicle) {
+    public void setFollowVehicles(Vehicles vehicle, Path path) {
         followMode = true;
         followVehicles = vehicle;
+        this.path = path;
     }
 
     /**
@@ -148,8 +149,8 @@ public abstract class Vehicles {
      */
     public void changeRoad(Road road) {
         currentRoad = road;
-        // x = currentRoad.startX;
-        // y = currentRoad.startY;
+        x = currentRoad.getStartIntersection().getX();
+        y = currentRoad.getStartIntersection().getY();
     }
 
 }
