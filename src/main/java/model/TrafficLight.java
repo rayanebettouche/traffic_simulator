@@ -3,7 +3,17 @@ package model;
 import java.util.Timer;
 import java.util.TimerTask;
 
+/**
+ * The TrafficLight class represents a traffic signal controlling vehicle
+ * movement on a road.
+ * It automatically cycles between RED, GREEN, and YELLOW states based on
+ * specified durations.
+ */
 public class TrafficLight {
+
+    /**
+     * Enum representing the states of the traffic light.
+     */
     public enum LightState {
         RED, GREEN, YELLOW
     }
@@ -16,6 +26,16 @@ public class TrafficLight {
     private int yellowDuration; // Duration of yellow light (milliseconds)
     private Timer timer; // Timer for state switching
 
+    /**
+     * Constructs a TrafficLight with specified durations and starts the automatic
+     * cycle.
+     * 
+     * @param id             Unique identifier for the traffic light
+     * @param road           The road associated with this traffic light
+     * @param redDuration    Duration of red light in milliseconds
+     * @param greenDuration  Duration of green light in milliseconds
+     * @param yellowDuration Duration of yellow light in milliseconds
+     */
     public TrafficLight(int id, Road road, int redDuration, int greenDuration, int yellowDuration) {
         this.id = id;
         this.road = road;
@@ -27,12 +47,18 @@ public class TrafficLight {
         startTrafficLightCycle(); // Start the automatic state cycle
     }
 
-    // Get the current traffic light state
+    /**
+     * Gets the current state of the traffic light.
+     * 
+     * @return The current LightState (RED, GREEN, or YELLOW)
+     */
     public LightState getCurrentState() {
         return currentState;
     }
 
-    // Switch to the next traffic light state
+    /**
+     * Switches to the next traffic light state and schedules the next transition.
+     */
     private void switchState() {
         switch (currentState) {
             case RED:
@@ -51,7 +77,11 @@ public class TrafficLight {
         System.out.println("Traffic Light " + id + " on road " + road.getId() + " switched to " + currentState);
     }
 
-    // Schedule the next state change after a given delay
+    /**
+     * Schedules the next state transition after a given delay.
+     * 
+     * @param delay The time in milliseconds before transitioning to the next state
+     */
     private void scheduleNextState(int delay) {
         timer.schedule(new TimerTask() {
             @Override
@@ -61,13 +91,17 @@ public class TrafficLight {
         }, delay);
     }
 
-    // Start the automatic traffic light cycle
+    /**
+     * Starts the automatic cycle of the traffic light, beginning with RED.
+     */
     private void startTrafficLightCycle() {
         scheduleNextState(redDuration); // Start with RED light
     }
 
-    // Stop the traffic light timer (to prevent background execution after program
-    // exit)
+    /**
+     * Stops the traffic light timer, preventing further state transitions.
+     * This should be called when the simulation ends to release resources.
+     */
     public void stopTrafficLight() {
         timer.cancel();
     }
