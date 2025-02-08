@@ -1,5 +1,8 @@
 package model;
 
+import model.Intersection;
+import model.Road;
+import model.Point;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -143,8 +146,8 @@ public class CityMap {
                 double length = Double.parseDouble(parts[6]); // Length
                 boolean hasTrafficLight = Boolean.parseBoolean(parts[7]); // Lights
 
-                Intersection start = cityMap.findIntersectionById(startId);
-                Intersection end = cityMap.findIntersectionById(endId);
+                Intersection start = cityMap.findIntersectionBYid(startId);
+                Intersection end = cityMap.findIntersectionBYid(endId);
                 if (start != null && end != null) {
                     Road road = new Road(id, name, start, end, maxSpeed, numLanes, hasTrafficLight);
                     cityMap.addRoad(road);
