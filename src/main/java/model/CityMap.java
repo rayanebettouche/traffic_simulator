@@ -27,6 +27,7 @@ public class CityMap {
     public CityMap() {
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
+        this.stopPoints = new ArrayList<>();
         this.vehicles = new ArrayList<>();
     }
 
