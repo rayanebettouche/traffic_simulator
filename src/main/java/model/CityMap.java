@@ -1,5 +1,8 @@
 package model;
 
+import model.Intersection;
+import model.Road;
+import model.Point;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
