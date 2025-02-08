@@ -143,6 +143,31 @@ public abstract class Vehicles {
         return turnDirection;
     }
 
+    public Path getPath() {
+        return path;
+    }  
+
+    public void setPath(Path path) {
+        this.path = path;
+    }
+
+    public boolean isEndOfPath() {
+        return path.isEndOfPath();
+    }
+
+    public void nextPath() {
+        path.nextPath();
+    }
+
+    private double distanceToEndRoad(){
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2) + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    } 
+
+    public boolean isEndOfRoad(){
+        return distanceToEndRoad() <= length;
+    }
+
+
     /**
      * Changes the current road of the vehicle
      * @param road New road
