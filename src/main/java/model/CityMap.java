@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.Vehicules.Vehicles;
+
 /*Based on wenxiang's idea, I've reconstructed the map.
  *now has only three lists to store everything. 
  *List of intersections and roads
@@ -13,6 +15,7 @@ public class CityMap {
     private List<Intersection> intersections;//list of intersections
     private List<Road> roads;//list of roads
     private List<Point> stopPoints;// list of stop points; 
+    private List<Vehicles> vehicles;
 
     /*
      * Constructs of the CityMap
@@ -21,6 +24,7 @@ public class CityMap {
     public CityMap() {
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
+        this.vehicles = new ArrayList<>();
     }
 
     /*
@@ -39,6 +43,13 @@ public class CityMap {
         roads.add(road);
     }
 
+     /*
+     * add vehicle to the list
+     */
+    public void addVehicle(Vehicles vehicle){
+        vehicles.add(vehicle);
+    }
+
     /*
      * add point
      */
@@ -51,7 +62,7 @@ public class CityMap {
      * find a intersection by id
      */
 
-    public Intersection findIntersectionBYid(int id){
+    public Intersection findIntersectionByid(int id){
         for(Intersection intersection : intersections){
             if(intersection.getId() == id){
                 return intersection;
@@ -83,6 +94,8 @@ public class CityMap {
     public List<Road> getRoads(){
         return roads;
     }
+
+	
 
 
     public static CityMap makeExample() {
@@ -134,8 +147,8 @@ public class CityMap {
                 double length = Double.parseDouble(parts[6]); // Length
                 boolean hasTrafficLight = Boolean.parseBoolean(parts[7]); // Lights
 
-                Intersection start = cityMap.findIntersectionById(startId);
-                Intersection end = cityMap.findIntersectionById(endId);
+                Intersection start = cityMap.findIntersectionByid(startId);
+                Intersection end = cityMap.findIntersectionByid(endId);
                 if (start != null && end != null) {
                     Road road = new Road(id, name, start, end, maxSpeed, numLanes, hasTrafficLight);
                     cityMap.addRoad(road);
