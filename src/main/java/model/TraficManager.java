@@ -33,14 +33,13 @@ public class TraficManager {
     public List<Intersection> getIntersections() {
         return intersections;
     }
-    
-    /* 
+
     public void updateVehicle(){
         for (Vehicles vehicle : vehicles) {
             vehicle.roll();
         }
     }
-    */
+    
 
 
 }
