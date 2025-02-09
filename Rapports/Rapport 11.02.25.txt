@@ -1,0 +1,14 @@
+Rapport pour le 11/02/25
+
+Contributions de chaque membre du groupe:
+
+Rayane:
+
+Roman:
+
+Junyu:
+
+Wenxiang:
+
+Nicolas: 
+- Ajout du model des bâtiments et création du model de différents bâtiments
