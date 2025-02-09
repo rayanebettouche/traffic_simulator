@@ -1,10 +1,10 @@
 package model;
 
 /**
- * Model representing a building
+ * Abstract class representing a building
  * This model contains the dimensions, position, and a path to an associated image of the building
  */
-public class Buildings {
+public abstract class Buildings {
 
     /** Width of the building */
     protected double width;
@@ -65,4 +65,11 @@ public class Buildings {
     public String getImagePath() {
         return imagePath;
     }
+
+    /**
+     * Abstract method to retrieve the type of the building
+     *
+     * @return The type of the building as a string
+     */
+    public abstract String getBuildingType();
 }
