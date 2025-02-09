@@ -1,9 +1,7 @@
 package model.Vehicules;
 
-<<<<<<< HEAD
-=======
+import model.Path;
 import model.Road;
->>>>>>> 2eb96f055d0ab47392937105c7b01b973dd97577
 import utils.Direction;
 
 public abstract class Vehicles {
@@ -41,13 +39,16 @@ public abstract class Vehicles {
     protected Road currentRoad;          // Current road
     protected Direction turnDirection;    // Next turn direction
 
+    protected Path path;
+
     /**
      * Activates following mode for a given vehicle
      * @param vehicle The vehicle to follow
      */
-    public void setFollowVehicles(Vehicles vehicle) {
+    public void setFollowVehicles(Vehicles vehicle, Path path) {
         followMode = true;
         followVehicles = vehicle;
+        this.path = path;
     }
 
     /**
@@ -87,22 +88,46 @@ public abstract class Vehicles {
      * @param speed Movement speed
      */
     protected void move(double speed) {
-        if (speed <= 0)
+        if (speed <= 0 || path.isEndOfPath(x, y))
             return;
-        switch (currentDirection) {
-            case SOUTH:
-                y -= speed; //d = speed * deltaTime
-                break;
-            case NORTH:
-                y += speed;
-                break;
-            case WEST:
-                x -= speed;
-                break;
-            case EAST:
-                x += speed;
-                break;
+
+        double distanceToStop, deltaX, deltaY;
+        if (path.getActualRoad() == path.getStopPoint().getRoad()){
+            deltaX = path.getStopPoint().getX() - x;
+            deltaY = path.getStopPoint().getY() - y;
+            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+            // if the car arrived
+            if (distanceToStop < speed) {
+                x = path.getStopPoint().getX() ;
+                y = path.getStopPoint().getY() ;
+                stop(); 
+                return;
+            }
         }
+        else{
+            deltaX = path.getActualRoad().getStartIntersection().getX() - x;
+            deltaY = path.getActualRoad().getStartIntersection().getY() - y;
+            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);// calcul the distance between this point and next point
+
+            // if the car arrived at the end of the road and more speed than the distance to the next point
+            if (distanceToStop < speed) {
+                x = path.getStopPoint().getX() ;
+                y = path.getStopPoint().getY() ;
+                changeRoad(path.getNextRoad());
+                path.nextPath();
+                speed = speed - distanceToStop;
+                return;
+            }
+        }
+
+
+        int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
+        int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
+
+        // let the car move
+        x += dx * speed;
+        y += dy * speed;
     }
 
     public void stop() {
@@ -142,14 +167,43 @@ public abstract class Vehicles {
         return turnDirection;
     }
 
+    public Path getPath() {
+        return path;
+    }  
+
+    public void setPath(Path path) {
+        this.path = path;
+    }
+
+    public boolean isEndOfPath() {
+        return path.isEndOfPath(x, y);
+    }
+
+    public void nextPath() {
+        path.nextPath();
+    }
+
+    private double distanceToEndRoad(){
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2) + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    } 
+
+    public double distanceTo(Vehicles vehicle){
+        return Math.sqrt(Math.pow(vehicle.getX() - x, 2) + Math.pow(vehicle.getY() - y, 2));
+    }
+
+    public boolean isEndOfRoad(){
+        return distanceToEndRoad() <= length;
+    }
+
+
     /**
      * Changes the current road of the vehicle
      * @param road New road
      */
     public void changeRoad(Road road) {
         currentRoad = road;
-        // x = currentRoad.startX;
-        // y = currentRoad.startY;
+        x = currentRoad.getStartIntersection().getX();
+        y = currentRoad.getStartIntersection().getY();
     }
 
 }
