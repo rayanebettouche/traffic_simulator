@@ -1,11 +1,18 @@
 package view;
 
 import javax.swing.JFrame;
+import javax.swing.UIManager;
+
 import java.awt.*;
 
 public class MainFrame {
 
     public static void main(String[] args) {
+        try {
+            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());

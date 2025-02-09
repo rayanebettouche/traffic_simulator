@@ -14,32 +14,33 @@ public abstract class Vehicles {
     protected Direction currentDirection;
 
     // Speed characteristics
-    protected double accelerationSpeed;  // Acceleration rate
-    protected double maxSpeed;           // Maximum possible speed
-    protected double speed;              // Current speed
+    protected double accelerationSpeed; // Acceleration rate
+    protected double maxSpeed; // Maximum possible speed
+    protected double speed; // Current speed
 
-    protected double speedSignBoard;     // Speed limit from road sign
+    protected double speedSignBoard; // Speed limit from road sign
 
-    protected String imagePath;          // Path to vehicle image
+    protected String imagePath; // Path to vehicle image
 
-    protected double consumption;        // Fuel consumption
+    protected double consumption; // Fuel consumption
 
     // Movement metrics
-    protected double distanceTraveled;   // Total distance traveled
-    protected double timeStart;          // Start time
+    protected double distanceTraveled; // Total distance traveled
+    protected double timeStart; // Start time
 
     // Following parameters
-    protected double safeDistance;       // Safe distance to maintain
-    protected boolean followMode;        // Following mode active
-    protected Vehicles followVehicles;   // Vehicle being followed
+    protected double safeDistance; // Safe distance to maintain
+    protected boolean followMode; // Following mode active
+    protected Vehicles followVehicles; // Vehicle being followed
 
-    protected int currentPriority = 1;   // Vehicle priority level
+    protected int currentPriority = 1; // Vehicle priority level
 
-    protected Road currentRoad;          // Current road
-    protected Direction turnDirection;    // Next turn direction
+    protected Road currentRoad; // Current road
+    protected Direction turnDirection; // Next turn direction
 
     /**
      * Activates following mode for a given vehicle
+     * 
      * @param vehicle The vehicle to follow
      */
     public void setFollowVehicles(Vehicles vehicle) {
@@ -64,6 +65,7 @@ public abstract class Vehicles {
     /**
      * Moves the vehicle forward considering constraints
      * (speed limit, followed vehicle, etc.)
+     * 
      * @return true if movement was performed
      */
     public boolean roll() {
@@ -81,6 +83,7 @@ public abstract class Vehicles {
 
     /**
      * Moves the vehicle according to its current direction
+     * 
      * @param speed Movement speed
      */
     protected void move(double speed) {
@@ -88,7 +91,7 @@ public abstract class Vehicles {
             return;
         switch (currentDirection) {
             case SOUTH:
-                y -= speed; //d = speed * deltaTime
+                y -= speed; // d = speed * deltaTime
                 break;
             case NORTH:
                 y += speed;
@@ -141,6 +144,7 @@ public abstract class Vehicles {
 
     /**
      * Changes the current road of the vehicle
+     * 
      * @param road New road
      */
     public void changeRoad(Road road) {

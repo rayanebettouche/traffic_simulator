@@ -14,10 +14,12 @@ import javax.swing.SwingUtilities;
 public class MainPanel extends JPanel {
     StatisticsPanel statistics;
     MapPanel map;
+    static double mapWidth;
 
     public MainPanel(StatisticsPanel statics, MapPanel map) {
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
+            mapWidth = window.getSize().getWidth();
             setBounds(new Rectangle(window.getSize()));
             setLayout(new BorderLayout());
             JScrollPane mapScrole = new JScrollPane(map);
