@@ -24,4 +24,5 @@
 ### Nicolas
 - Ajout du modèle des bâtiments avec `Buildings.java` qui est une classe abstraite
 - Création des modèles de différents bâtiments `Mall.java` `School.java` `Hospital.java` `IndustrialBuilding` dérivées de `Buildings.java`
+- Ajout des bâtiments dans `CityMap.java`
 - **A faire la semaine prochaine** : Réfléchir à un système de sauvegarde
