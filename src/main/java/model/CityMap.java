@@ -35,7 +35,7 @@ public class CityMap {
      * add intersection to the list
      */
 
-    public void addIntersection(Intersection intersection){
+    public void addIntersection(Intersection intersection) {
         intersections.add(intersection);
     }
 
@@ -43,7 +43,7 @@ public class CityMap {
      * add road to the list
      */
 
-    public void addRoad(Road road){
+    public void addRoad(Road road) {
         roads.add(road);
     }
 
@@ -100,11 +100,11 @@ public class CityMap {
      * two getter for two list
      */
 
-    public List<Intersection> getIntersections(){
+    public List<Intersection> getIntersections() {
         return intersections;
     }
 
-    public List<Road> getRoads(){
+    public List<Road> getRoads() {
         return roads;
     }
 
