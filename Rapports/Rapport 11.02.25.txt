@@ -7,6 +7,8 @@ Rayane:
 Roman:
 
 Junyu:
+Recrire le citymap.java,citymap ne crée plus de cartes basées sur des grilles.
+Création de point.java pour le mouvement de la voiture.
 
 Wenxiang:
 
