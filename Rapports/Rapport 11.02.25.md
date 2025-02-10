@@ -22,5 +22,6 @@
 *(Aucune contribution spécifiée pour cette semaine.)*
 
 ### Nicolas
-- Ajout du modèle des bâtiments.
-- Création des modèles de différents bâtiments.
+- Ajout du modèle des bâtiments avec `Buildings.java` qui est une classe abstraite
+- Création des modèles de différents bâtiments `Mall.java` `School.java` `Hospital.java` `IndustrialBuilding` dérivées de `Buildings.java`
+- **A faire la semaine prochaine** : Réfléchir à un système de sauvegarde
