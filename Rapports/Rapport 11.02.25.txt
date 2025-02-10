@@ -5,6 +5,11 @@ Contributions de chaque membre du groupe:
 Rayane:
 
 Roman:
+Ajout De Nouveaux Vehicules: Camion, Moto, Ambulance, Voiture De sport. 
+Creation D'une Classe Path pour le chemin De La Voiture. 
+Creation D'une Classe TrafficManager Pour Gerer Le Traffic Dans La Ville. 
+Ajout De Nouvelle Fonction Dans Véhicule Et Dans Citymap Pour Le Deplacement Des Vehicules. 
+A Continue La Semaine Prochaine: Generation D'un Path Avec Un Point De Depart Et Un Point D'arrive
 
 Junyu:
 Recrire le citymap.java,citymap ne crée plus de cartes basées sur des grilles.
