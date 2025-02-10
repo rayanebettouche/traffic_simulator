@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.UIManager;
 
 import java.awt.*;
+import model.*;
 
 public class MainFrame {
 
@@ -13,6 +14,7 @@ public class MainFrame {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        CityMap cityMap = CityMap.makeExample();
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());

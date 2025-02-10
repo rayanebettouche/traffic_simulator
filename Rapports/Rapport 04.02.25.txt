@@ -36,3 +36,6 @@ Objectifs pour la semaine prochaine:
 - Ajout de nouveaux véhicules
 - Mouvements des véhicules dans la ville (d'un point A à un point B)
 - Faire le model des bâtiments
+- Implémentation des feux
+- MainPanel du jeu
+- Détection d'autres voitures sur la route
