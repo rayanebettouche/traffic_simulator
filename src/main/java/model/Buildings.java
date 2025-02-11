@@ -1,0 +1,75 @@
+package model;
+
+/**
+ * Abstract class representing a building
+ * This model contains the dimensions, position, and a path to an associated image of the building
+ */
+public abstract class Buildings {
+
+    /** Width of the building */
+    protected double width;
+
+    /** Length of the building */
+    protected double length;
+
+    /** x coordinate of the building's position on the map */
+    protected double x;
+
+    /** y coordinate of the building's position on the map */
+    protected double y;
+
+    /** Path to the image file representing the building */
+    protected String imagePath;
+
+    /**
+     * Get the width of the building
+     * 
+     * @return The width of the building 
+     */
+    public double getWidth() {
+        return width;
+    }
+
+    /**
+     * Get the length of the building
+     * 
+     * @return The length of the building
+     */
+    public double getLength() {
+        return length;
+    }
+
+    /**
+     * Get the x coordinate of the building
+     * 
+     * @return The x coordinate on the map
+     */
+    public double getX() {
+        return x;
+    }
+
+    /**
+     * Get the y coordinate of the building
+     * 
+     * @return The y coordinate on the map
+     */
+    public double getY() {
+        return y;
+    }
+
+    /**
+     * Get the path to the image associated with the building
+     * 
+     * @return The path to the image file
+     */
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    /**
+     * Abstract method to retrieve the type of the building
+     *
+     * @return The type of the building as a string
+     */
+    public abstract String getBuildingType();
+}

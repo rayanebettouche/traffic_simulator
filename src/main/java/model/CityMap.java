@@ -19,6 +19,7 @@ public class CityMap {
     private List<Road> roads;//list of roads
     private List<Point> stopPoints;// list of stop points; 
     private List<Vehicles> vehicles;
+    private List<Buildings> buildings; // list of buildings
 
     /*
      * Constructs of the CityMap
@@ -29,6 +30,7 @@ public class CityMap {
         this.roads = new ArrayList<>();
         this.stopPoints = new ArrayList<>();
         this.vehicles = new ArrayList<>();
+        this.buildings = new ArrayList<>();
     }
 
     /*
@@ -60,6 +62,13 @@ public class CityMap {
 
     public void addStoppoint(Point point){
         stopPoints.add(point);
+    }
+
+    /*
+     * add building to the list
+     */
+    public void addBuilding(Buildings building){
+        buildings.add(building);
     }
 
     /*
@@ -106,6 +115,10 @@ public class CityMap {
 
     public List<Road> getRoads() {
         return roads;
+    }
+
+    public List<Buildings> getBuildings() {
+        return buildings;
     }
 
 	
