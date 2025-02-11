@@ -1,6 +1,6 @@
 # Rapport du 04/02/2025
 
-## Contributions de chaque membre du groupe
+## Contributions de chaque membre du groupe CB1C
 
 ### Rayane
 - Implémentation de la fenêtre du jeu.

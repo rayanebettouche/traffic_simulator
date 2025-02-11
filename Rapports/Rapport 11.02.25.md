@@ -1,4 +1,4 @@
-## Contributions de chaque membre du groupe
+## Contributions de chaque membre du groupe CB1C
 
 ### Rayane
 - Implémentation de `RoadView` pour représenter la vue des routes.
