@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 
 public class TraficManager {
@@ -135,7 +134,82 @@ public class TraficManager {
         Path p = new Path(start, stop, path);
         return p;
     }
-    
 
+    public Path createPath3(Point start, Point stop) {
+        List<List<Road>> allPaths = findAllPaths(start, stop);
+        if (allPaths.isEmpty()) {
+            return null;
+        }
+        // Select a random path between all the possible paths
+        int randomIndex = (int) (Math.random() * allPaths.size());
+        List<Road> randomPath = allPaths.get(randomIndex);
+        return new Path(start, stop, randomPath);
+    }
 
+    /**
+     * Creates a random point on a given road
+     * @param road The road on which to create the point
+     * @return A new Point with random position on the road
+     */
+    private Point createRandomPointOnRoad(Road road) {
+        double randomPosition = Math.random(); // Random position between 0.0 and 1.0
+        double x = road.getStartIntersection().getX() + 
+                  randomPosition * (road.getEndIntersection().getX() - road.getStartIntersection().getX());
+        double y = road.getStartIntersection().getY() + 
+                  randomPosition * (road.getEndIntersection().getY() - road.getStartIntersection().getY());
+        return new Point(1, x, y, road);
+    }
+
+    public Path createRandomPath(Point start, int maxSteps) {
+        List<Road> randomPath = new ArrayList<>();
+        Road currentRoad = start.getRoad();
+        randomPath.add(currentRoad);
+        
+        for (int i = 0; i < maxSteps; i++) {
+            Intersection currentIntersection = currentRoad.getEndIntersection();
+            List<Road> possibleRoads = currentIntersection.getOutgoingRoads();
+            
+            if (possibleRoads.isEmpty()) {
+                break;
+            }
+            
+            // Select a random road among outgoing roads
+            int randomIndex = (int) (Math.random() * possibleRoads.size());
+            currentRoad = possibleRoads.get(randomIndex);
+            randomPath.add(currentRoad);
+        }
+        
+        // Get the last road of the path
+        Road lastRoad = randomPath.get(randomPath.size() - 1);
+        
+        // Create end point using the utility function
+        Point end = createRandomPointOnRoad(lastRoad);
+        
+        // Create final path with start point, end point and list of roads
+        return new Path(start, end, randomPath);
+    }
+
+    /**
+     * Finds a random road from the list of all roads
+     * @return A randomly selected road, or null if the road list is empty
+     */
+    private Road createRandomRoad() {
+        if (roads.isEmpty()) {
+            return null;
+        }
+        int randomIndex = (int) (Math.random() * roads.size());
+        return roads.get(randomIndex);
+    }
+
+    /**
+     * Creates a random point on a random road
+     * @return A new Point with random position on a random road, or null if no roads exist
+     */
+    public Point createRandomPoint() {
+        Road randomRoad = createRandomRoad();
+        if (randomRoad == null) {
+            return null;
+        }
+        return createRandomPointOnRoad(randomRoad);
+    }
 }
