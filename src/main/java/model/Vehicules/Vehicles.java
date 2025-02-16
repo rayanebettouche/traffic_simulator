@@ -210,4 +210,39 @@ public abstract class Vehicles {
         y = currentRoad.getStartIntersection().getY();
     }
 
+    /*
+     * For the car go straight
+     */
+    public boolean isGoingStraight() {
+        return turnDirection == currentDirection;
+    }
+
+    /*
+     * Konw the car turn left
+     */
+    public boolean TurnLeft(){
+        return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
+               (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+               (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+               (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
+    }
+
+    /*
+     * Konw the car need go first
+     */
+    public boolean AmbulanceVehicle(){
+        return this instanceof Ambulance;
+    }
+
+    /*
+     * Konw if there have other car at right
+     */
+    public boolean isComingFromRight(Vehicles other) {
+        return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
+               (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
+               (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
+               (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+    }
+    
+
 }

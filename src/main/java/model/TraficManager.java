@@ -38,8 +38,13 @@ public class TraficManager {
         for (Vehicles vehicle : vehicles) {
             vehicle.roll();
         }
+        updateIntersectionRules();
     }
     
-
+    public void updateIntersectionRules() {
+        for (Intersection intersection : intersections) {
+            intersection.handlePriority();
+        }
+    }
 
 }
