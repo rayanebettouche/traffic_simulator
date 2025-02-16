@@ -27,10 +27,16 @@ public class RoadView extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics gc){
+    protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        
-       
-        
+
+        for (int i = 1; i <= road.getNumLanes(); i++) {
+            if (road.isVertical) {
+                gc.drawLine(0, i * road.getLANE_WIDTH(), 0, i * road.getLANE_WIDTH());
+            } else {
+                gc.drawLine(i * road.getLANE_WIDTH(), 0, i * road.getLANE_WIDTH(), 0);
+            }
+        }
+
     }
 }

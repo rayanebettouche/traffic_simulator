@@ -17,6 +17,9 @@ public class Road {
     private boolean hasTrafficLight; // Indicates if the road has a traffic light at the end intersection
     private double length; // Length of the road in meters
     public final int LANE_WIDTH = 75;// width of the lane
+    public  boolean isVertical;//to know if the road will be placed vertically(for the view)
+
+    
 
     /**
      * Constructs a road with specified attributes.
@@ -29,9 +32,10 @@ public class Road {
      * @param numLanes          The number of lanes on this road.
      * @param hasTrafficLight   Indicates whether the road has a traffic light at
      *                          the end.
+     * @param isVertical
      */
     public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int maxSpeed,
-            int numLanes, boolean hasTrafficLight) {
+            int numLanes,boolean isVertical, boolean hasTrafficLight) {
         this.id = id;
         this.name = name;
         this.startIntersection = startIntersection;
@@ -44,6 +48,7 @@ public class Road {
         endIntersection.addIncomingRoad(this);
 
         this.length = startIntersection.distanceTo(endIntersection);
+        this.isVertical=isVertical;
     }
 
     public int getLANE_WIDTH() {
@@ -129,5 +134,18 @@ public class Road {
      */
     public void setHasTrafficLight(boolean hasTrafficLight) {
         this.hasTrafficLight = hasTrafficLight;
+    }
+    /**
+     * @return isVertical
+     */
+    public boolean isVertical() {
+        return isVertical;
+    }
+
+    /**
+     * @param isVertical
+     */
+    public void setVertical(boolean isVertical) {
+        this.isVertical = isVertical;
     }
 }

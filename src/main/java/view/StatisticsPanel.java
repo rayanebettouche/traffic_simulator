@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.Font;
 
 import javax.swing.JLabel;
@@ -13,6 +14,8 @@ class StatisticsPanel extends JPanel {
         title.setFont(new Font("Arial", Font.BOLD, 40));
         title.setAlignmentX(CENTER_ALIGNMENT);
         title.setBorder(new EmptyBorder(10, 20, 20, 10));
+        title.setForeground(Color.WHITE);
+        setBackground(Color.GRAY);
         add(title);
     }
 }

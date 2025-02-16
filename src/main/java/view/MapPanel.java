@@ -18,6 +18,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.Border;
 
 import model.CityMap;
+import model.Intersection;
+import model.Road;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -73,15 +75,13 @@ public class MapPanel extends JPanel {
         this.map = map;
     }
 
-    /*
-     * public void drawMap() {
-     * for (Intersection intersection : map.getIntersections())
-     * add(new IntersectionView(intersection));
-     * for (Road road : map.getRoads())
-     * add(new RoadView(road));
-     * 
-     * }
-     */
+    public void drawMap() {
+        for (Intersection intersection : map.getIntersections())
+            add(new IntersectionView(intersection));
+        for (Road road : map.getRoads())
+            add(new RoadView(road));
+
+    }
 
     public void zoom_In() {
         if (zoom_factor < 3) {
