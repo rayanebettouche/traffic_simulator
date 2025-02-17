@@ -220,7 +220,7 @@ public abstract class Vehicles {
     /*
      * Konw the car turn left
      */
-    public boolean TurnLeft(){
+    public boolean TurnLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
@@ -230,7 +230,7 @@ public abstract class Vehicles {
     /*
      * Konw the car need go first
      */
-    public boolean AmbulanceVehicle(){
+    public boolean AmbulanceVehicle() {
         return this instanceof Ambulance;
     }
 

@@ -135,14 +135,14 @@ public class Intersection {
     /*
      * add waiting car
      */
-    public void addWaitingcar(Vehicles vehicle){
+    public void addWaitingcar(Vehicles vehicle) {
         waitingcar.add(vehicle);
     }
 
     /*
      * pass the car
      */
-    public void handlePriority(){
+    public void handlePriority() {
         if(waitingcar.isEmpty()){ // if there is no car in the intersection
             return;
         }
@@ -159,7 +159,7 @@ public class Intersection {
      * rules of pass the car
      */
 
-    public boolean canMove(Vehicles vehicle){
+    public boolean canMove(Vehicles vehicle) {
         for(Vehicles other : waitingcar){
             if(other == vehicle) continue;
 
@@ -179,7 +179,7 @@ public class Intersection {
     /*
      * get the list of wait car
      */
-    public List<Vehicles> getWaitingcar(){
+    public List<Vehicles> getWaitingcar() {
         return waitingcar;
     }
 }
