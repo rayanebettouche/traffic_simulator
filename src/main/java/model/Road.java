@@ -143,4 +143,13 @@ public class Road {
     public int getDirection() {
         return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
     }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;  // Same reference
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Road road = (Road) obj;
+        return road.id == id;
+    }
 }
