@@ -21,4 +21,13 @@
 *(Aucune contribution spécifiée pour cette semaine.)*
 
 ### Nicolas
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Implémentation de `Statistics.java` dans model contenant les stats suivantes:
+  - Distance moyenne et total parcourue par les véhicules
+  - Temps moyen et total pris par les véhicules pour parcourir la ville
+  - Consommation de carburant moyen et total des véhicules
+  - Temps moyen et total d'attente aux feux des véhicules
+  - Vitesse moyenne des véhicules
+  - Routes contenant des embouteillages
+  - Temps pris pour parcourir une route
+
+- Implémentation de `StatisticsPanel.java` dans view qui permet d'afficher les stats dans l'interface du jeu
