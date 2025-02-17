@@ -1,5 +1,6 @@
 package model.Vehicules;
 
+import model.Intersection;
 import model.Path;
 import model.Road;
 import utils.Direction;
@@ -36,8 +37,8 @@ public abstract class Vehicles {
 
     protected int currentPriority = 1; // Vehicle priority level
 
-    protected Road currentRoad;          // Current road
-    protected Direction turnDirection;    // Next turn direction
+    protected Road currentRoad; // Current road
+    protected Direction turnDirection; // Next turn direction
 
     protected Path path;
 
@@ -95,35 +96,35 @@ public abstract class Vehicles {
             return;
 
         double distanceToStop, deltaX, deltaY;
-        if (path.getActualRoad() == path.getStopPoint().getRoad()){
+        if (path.getActualRoad() == path.getStopPoint().getRoad()) {
             deltaX = path.getStopPoint().getX() - x;
             deltaY = path.getStopPoint().getY() - y;
             distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 
             // if the car arrived
             if (distanceToStop < speed) {
-                x = path.getStopPoint().getX() ;
-                y = path.getStopPoint().getY() ;
-                stop(); 
+                x = path.getStopPoint().getX();
+                y = path.getStopPoint().getY();
+                stop();
                 return;
             }
-        }
-        else{
+        } else {
             deltaX = path.getActualRoad().getStartIntersection().getX() - x;
             deltaY = path.getActualRoad().getStartIntersection().getY() - y;
-            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);// calcul the distance between this point and next point
+            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);// calcul the distance between this point and
+                                                                          // next point
 
-            // if the car arrived at the end of the road and more speed than the distance to the next point
+            // if the car arrived at the end of the road and more speed than the distance to
+            // the next point
             if (distanceToStop < speed) {
-                x = path.getStopPoint().getX() ;
-                y = path.getStopPoint().getY() ;
+                x = path.getStopPoint().getX();
+                y = path.getStopPoint().getY();
                 changeRoad(path.getNextRoad());
                 path.nextPath();
                 speed = speed - distanceToStop;
                 return;
             }
         }
-
 
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
         int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
@@ -172,7 +173,7 @@ public abstract class Vehicles {
 
     public Path getPath() {
         return path;
-    }  
+    }
 
     public void setPath(Path path) {
         this.path = path;
@@ -186,18 +187,18 @@ public abstract class Vehicles {
         path.nextPath();
     }
 
-    private double distanceToEndRoad(){
-        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2) + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
-    } 
+    private double distanceToEndRoad() {
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
+                + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    }
 
-    public double distanceTo(Vehicles vehicle){
+    public double distanceTo(Vehicles vehicle) {
         return Math.sqrt(Math.pow(vehicle.getX() - x, 2) + Math.pow(vehicle.getY() - y, 2));
     }
 
-    public boolean isEndOfRoad(){
+    public boolean isEndOfRoad() {
         return distanceToEndRoad() <= length;
     }
-
 
     /**
      * Changes the current road of the vehicle
@@ -210,7 +211,12 @@ public abstract class Vehicles {
         y = currentRoad.getStartIntersection().getY();
     }
 
-    /*
+    public double distanceToStopIntersection() {
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
+                + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    }
+
+        /*
      * For the car go straight
      */
     public boolean isGoingStraight() {
@@ -243,6 +249,5 @@ public abstract class Vehicles {
                (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
                (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
     }
-    
 
 }
