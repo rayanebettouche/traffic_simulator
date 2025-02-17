@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class Intersection {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
-    private double x, y; // Coordinates of the intersection on a 2D plane
+    private int x, y; // Coordinates of the intersection on a 2D plane
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
 
@@ -23,7 +23,7 @@ public class Intersection {
      * @param x    The x-coordinate of the intersection.
      * @param y    The y-coordinate of the intersection.
      */
-    public Intersection(int id, String name, double x, double y) {
+    public Intersection(int id, String name, int x, int y) {
         this.id = id;
         this.name = name;
         this.x = x;
@@ -62,7 +62,7 @@ public class Intersection {
      * 
      * @return The y-coordinate of the intersection.
      */
-    public double getY() {
+    public int getY() {
         return y;
     }
 
@@ -71,7 +71,7 @@ public class Intersection {
      * 
      * @return The x-coordinate of the intersection.
      */
-    public double getX() {
+    public int getX() {
         return x;
     }
 
