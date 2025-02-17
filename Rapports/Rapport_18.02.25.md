@@ -15,7 +15,10 @@
 
 
 ### Junyu
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Ajouté quelques règles de passage aux intersections.
+ - L'ambulance passe en premier.
+ - Les véhicules tournant à gauche doivent céder le passage aux véhicules allant tout droit.
+ - Si un véhicule se trouve à droite, il faut le laisser passer en premier.
 
 ### Wenxiang
 *(Aucune contribution spécifiée pour cette semaine.)*
