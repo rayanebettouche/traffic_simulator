@@ -130,4 +130,13 @@ public class Road {
     public void setHasTrafficLight(boolean hasTrafficLight) {
         this.hasTrafficLight = hasTrafficLight;
     }
+
+    /**
+     * Gets the direction of the road.
+     * 
+     * @return 1 if the road is horizontal, -1 if vertical
+     */
+    public int getDirection() {
+        return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
+    }
 }
