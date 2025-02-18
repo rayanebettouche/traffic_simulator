@@ -3,7 +3,8 @@
 ## Contributions de chaque membre du groupe CB1C
 
 ### Rayane
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Modification de la méthode drawMap pour dessiner les intersections et les routes.
+- Ajout de méthode dans Intersection et Road.
 
 ### Roman
 - Implementation de plusieurs méthode pour créer un chemin d'un point de départ à un point d'arrivé: 
