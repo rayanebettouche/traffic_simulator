@@ -58,6 +58,7 @@ public class MapPanel extends JPanel {
                     minus.setBounds(getWidth() - 110, 20, 30, 30);
                     add(plus);
                     add(minus);
+                    drawMap();
                     revalidate();
                     repaint();
                 }
@@ -76,10 +77,27 @@ public class MapPanel extends JPanel {
     }
 
     public void drawMap() {
-        for (Intersection intersection : map.getIntersections())
-            add(new IntersectionView(intersection));
-        for (Road road : map.getRoads())
+        for (Intersection intersection : map.getIntersections()) {
+            IntersectionView intersectionView = new IntersectionView(intersection);
+            intersectionView.setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
+                    intersection.getHeight());
+            add(intersectionView);
+
+        }
+        for (Road road : map.getRoads()) {
+            RoadView roadView = new RoadView(road);
+            if (!road.isVertical) {
+                roadView.setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
+                        (int) road.getStartIntersection().getY(), (int) road.getWidth(), (int) road.getLength());
+            } else {
+                roadView.setBounds((int) road.getStartIntersection().getX(),
+                        (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
+                        (int) road.getWidth(), (int) road.getLength());
+
+            }
             add(new RoadView(road));
+        }
+        System.out.println("J ai trouve une road");
 
     }
 

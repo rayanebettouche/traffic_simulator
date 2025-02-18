@@ -14,8 +14,10 @@ public class RoadView extends JPanel {
 
     public RoadView(Road road) {
         this.road = road;
-        setPreferredSize(new Dimension(road.getNumLanes() * road.LANE_WIDTH, (int) road.getLength()));
+        setSize(new Dimension(road.getNumLanes() * road.LANE_WIDTH, (int) road.getLength()));
+        System.out.println("je suis dans le constructeur de raodview");
         setBackground(Color.GRAY);
+        repaint();
     }
 
     public Road getRaod() {
@@ -33,6 +35,7 @@ public class RoadView extends JPanel {
         for (int i = 1; i <= road.getNumLanes(); i++) {
             if (road.isVertical) {
                 gc.drawLine(0, i * road.getLANE_WIDTH(), 0, i * road.getLANE_WIDTH());
+                System.out.println("je suis dans la methode paintcomponenet de mapview");
             } else {
                 gc.drawLine(i * road.getLANE_WIDTH(), 0, i * road.getLANE_WIDTH(), 0);
             }

@@ -12,15 +12,14 @@ public class IntersectionView extends JPanel {
 
     public IntersectionView(Intersection intersection) {
         this.intersection = intersection;
+        setBackground(Color.DARK_GRAY);
+
     }
 
     @Override
-    protected void paintComponent(Graphics gc){
+    protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        gc.setColor(Color.GRAY);
-gc.drawRect((int)intersection.getX(), (int)intersection.getY(), 150, 150);
 
     }
 
-    
 }
