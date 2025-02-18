@@ -134,10 +134,16 @@ public class Road {
         this.hasTrafficLight = hasTrafficLight;
     }
 
+    /**
+     * @return if is the road vertical
+     */
     public boolean isVertical() {
-        return this.startIntersection.getX() == this.getEndIntersection().getX();
+        return this.startIntersection.getX() == this.getEndIntersection().getX();// indicates if the road is vertical
     }
 
+    /**
+     * @return returns the width of the road
+     */
     public int getWidth() {
         return numLanes * getLANE_WIDTH();
     }

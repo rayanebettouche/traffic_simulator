@@ -89,15 +89,15 @@ public class MapPanel extends JPanel {
             if (!road.isVertical) {
                 roadView.setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
                         (int) road.getStartIntersection().getY(), (int) road.getWidth(), (int) road.getLength());
+                System.out.println("la position x de la route " + road.getStartIntersection().getX());
             } else {
                 roadView.setBounds((int) road.getStartIntersection().getX(),
                         (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
                         (int) road.getWidth(), (int) road.getLength());
-
+                System.out.println("la position x de la route " + road.getStartIntersection().getX());
             }
             add(new RoadView(road));
         }
-        System.out.println("J ai trouve une road");
 
     }
 
