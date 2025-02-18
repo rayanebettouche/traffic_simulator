@@ -33,4 +33,4 @@
   - Routes contenant des embouteillages
   - Temps pris pour parcourir une route
 
-- Implémentation de `StatisticsPanel.java` dans view qui permet d'afficher les stats dans l'interface du jeu
+- Ajout des stats dans `StatisticsPanel.java` dans view qui permet d'afficher les stats dans l'interface du jeu
