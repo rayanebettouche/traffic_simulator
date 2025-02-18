@@ -21,7 +21,9 @@
  - Si un véhicule se trouve à droite, il faut le laisser passer en premier.
 
 ### Wenxiang
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Implementation of Interaction of vehicles and Traffic lights
+- Modified data types in Intersection and Roads to adapt to the view representation.
+- Added .gitignore
 
 ### Nicolas
 - Implémentation de `Statistics.java` dans model contenant les stats suivantes:
