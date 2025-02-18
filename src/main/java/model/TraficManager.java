@@ -86,18 +86,27 @@ public class TraficManager {
     public void updateVehicle() {
         for (Vehicles vehicle : vehicles) {
             Road currentRoad = vehicle.getCurrentRoad();
+            Intersection intersection = currentRoad.getEndIntersection();
 
             // Check if there's a traffic light at the end of the road
             TrafficLight trafficLight = currentRoad.getTrafficLight();
 
-            if (trafficLight != null && vehicle.distanceToStopIntersection() <= 10) {
-                if (trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
-                    vehicle.stop(); // Stop the vehicle at red light
-                } else {
-                    vehicle.roll(); // Move the vehicle if light is green or yellow
+            if ( vehicle.distanceToStopIntersection() <= 10) {  
+
+                intersection.addWaitingcar(vehicle);
+                
+                if(trafficLight != null){
+                    if (trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
+                        vehicle.stop(); // Stop the vehicle at red light
+                    } else {
+                        intersection.handlePriority();; // Move the vehicle if light is green or yellow
+                    }
+                }
+                else{
+                    intersection.handlePriority(); // Pass the intersection without light
                 }
             } else {
-                vehicle.roll(); // Move normally if no traffic light is found
+                intersection.handlePriority();; // Move normally if no traffic light is found
             }
         }
     }
@@ -269,5 +278,14 @@ public class TraficManager {
             return null;
         }
         return createRandomPointOnRoad(randomRoad);
+    }
+
+    /*
+     * Update intersection when have car
+     */
+    public void updateIntersectionRules() {
+        for (Intersection intersection : intersections) {
+            intersection.handlePriority();
+        }
     }
 }
