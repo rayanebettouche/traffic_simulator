@@ -3,7 +3,8 @@
 ## Contributions de chaque membre du groupe CB1C
 
 ### Rayane
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Modification de la méthode drawMap pour dessiner les intersections et les routes.
+- Ajout de méthode dans Intersection et Road.
 
 ### Roman
 - Implementation de plusieurs méthode pour créer un chemin d'un point de départ à un point d'arrivé: 
@@ -15,10 +16,24 @@
 
 
 ### Junyu
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Ajouté quelques règles de passage aux intersections.
+ - L'ambulance passe en premier.
+ - Les véhicules tournant à gauche doivent céder le passage aux véhicules allant tout droit.
+ - Si un véhicule se trouve à droite, il faut le laisser passer en premier.
 
 ### Wenxiang
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Implementation of Interaction of vehicles and Traffic lights
+- Modified data types in Intersection and Roads to adapt to the view representation.
+- Added .gitignore
 
 ### Nicolas
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Implémentation de `Statistics.java` dans model contenant les stats suivantes:
+  - Distance moyenne et total parcourue par les véhicules
+  - Temps moyen et total pris par les véhicules pour parcourir la ville
+  - Consommation de carburant moyen et total des véhicules
+  - Temps moyen et total d'attente aux feux des véhicules
+  - Vitesse moyenne des véhicules
+  - Routes contenant des embouteillages
+  - Temps pris pour parcourir une route
+
+- Ajout des stats dans `StatisticsPanel.java` dans view qui permet d'afficher les stats dans l'interface du jeu

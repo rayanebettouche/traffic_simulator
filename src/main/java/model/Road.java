@@ -14,7 +14,7 @@ public class Road {
     private Intersection endIntersection; // Ending intersection of the road
     private int maxSpeed; // Maximum speed limit on this road in km/h
     private int numLanes; // Number of lanes on this road
-    private boolean hasTrafficLight; // Indicates if the road has a traffic light at the end intersection
+    private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
     public final int LANE_WIDTH = 75;// width of the lane
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
@@ -28,19 +28,19 @@ public class Road {
      * @param endIntersection   The intersection where the road ends.
      * @param maxSpeed          The maximum allowed speed on this road.
      * @param numLanes          The number of lanes on this road.
-     * @param hasTrafficLight   Indicates whether the road has a traffic light at
+     * @param trafficLight      Indicates whether the road has a traffic light at
      *                          the end.
      *
      */
     public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int maxSpeed,
-            int numLanes, boolean hasTrafficLight) {
+            int numLanes, TrafficLight trafficLight) {
         this.id = id;
         this.name = name;
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
         this.maxSpeed = maxSpeed;
         this.numLanes = numLanes;
-        this.hasTrafficLight = hasTrafficLight;
+        this.trafficLight = trafficLight;
 
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
@@ -122,16 +122,38 @@ public class Road {
      * @return True if there is a traffic light, otherwise false.
      */
     public boolean hasTrafficLight() {
-        return hasTrafficLight;
+        return trafficLight != null;
     }
 
     /**
-     * Sets whether the road has a traffic light at the end intersection.
+     * Gets the traffic light at the end of the road.
      * 
-     * @param hasTrafficLight True if a traffic light is present, otherwise false.
+     * @return The traffic light object.
      */
-    public void setHasTrafficLight(boolean hasTrafficLight) {
-        this.hasTrafficLight = hasTrafficLight;
+    public TrafficLight getTrafficLight() {
+        return trafficLight;
+    }
+
+    public void setTrafficLight(TrafficLight trafficLight) {
+        this.trafficLight = trafficLight;
+    }
+
+    /**
+     * Gets the direction of the road.
+     * 
+     * @return 1 if the road is horizontal, -1 if vertical
+     */
+    public int getDirection() {
+        return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;  // Same reference
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Road road = (Road) obj;
+        return road.id == id;
     }
 
     /**

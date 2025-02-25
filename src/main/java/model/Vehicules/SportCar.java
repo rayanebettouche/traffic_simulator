@@ -4,7 +4,7 @@ import model.Road;
 
 public class SportCar extends Vehicles {
 
-    public SportCar(Road road){
+    public SportCar(Road road) {
         width = 24;
         length = 60;
         accelerationSpeed = 50;
@@ -19,5 +19,5 @@ public class SportCar extends Vehicles {
     public void accelerate(double speedTarget) {
         speed = speedTarget;
     }
-    
+
 }

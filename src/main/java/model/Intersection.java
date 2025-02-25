@@ -1,5 +1,6 @@
 package model;
 
+import model.Vehicules.Vehicles;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -11,9 +12,10 @@ import java.util.ArrayList;
 public class Intersection {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
-    private double x, y; // Coordinates of the intersection on a 2D plane
+    private int x, y; // Coordinates of the intersection on a 2D plane
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
+    private List<Vehicles> waitingcar; // List of car waiting in the intersection
 
     /**
      * Constructs an intersection with a given ID and name.
@@ -23,13 +25,14 @@ public class Intersection {
      * @param x    The x-coordinate of the intersection.
      * @param y    The y-coordinate of the intersection.
      */
-    public Intersection(int id, String name, double x, double y) {
+    public Intersection(int id, String name, int x, int y) {
         this.id = id;
         this.name = name;
         this.x = x;
         this.y = y;
         this.incomingRoads = new ArrayList<>();
         this.outgoingRoads = new ArrayList<>();
+        this.waitingcar = new ArrayList<>();
     }
 
     /**
@@ -62,7 +65,7 @@ public class Intersection {
      * 
      * @return The y-coordinate of the intersection.
      */
-    public double getY() {
+    public int getY() {
         return y;
     }
 
@@ -71,7 +74,7 @@ public class Intersection {
      * 
      * @return The x-coordinate of the intersection.
      */
-    public double getX() {
+    public int getX() {
         return x;
     }
 
@@ -165,5 +168,56 @@ public class Intersection {
             }
         }
         return height;
+    }
+
+    /*
+     * add waiting car
+     */
+    public void addWaitingcar(Vehicles vehicle) {
+        waitingcar.add(vehicle);
+    }
+
+    /*
+     * pass the car
+     */
+    public void handlePriority() {
+        if(waitingcar.isEmpty()){ // if there is no car in the intersection
+            return;
+        }
+        for(Vehicles vehicle :new ArrayList<>(waitingcar)){ // for all the wait car
+            if(canMove(vehicle)){
+                vehicle.roll();
+                waitingcar.remove(vehicle);
+                break;
+            }
+        }
+    }
+
+    /*
+     * rules of pass the car
+     */
+
+    public boolean canMove(Vehicles vehicle) {
+        for(Vehicles other : waitingcar){
+            if(other == vehicle) continue;
+
+            if(other.AmbulanceVehicle() && !vehicle.AmbulanceVehicle()){ // the ambulance go first
+                return false;
+            }
+            if(vehicle.isComingFromRight(other)){ // let the right car go first
+                return false;
+            }
+            if(vehicle.TurnLeft() && other.isGoingStraight()){ // let the straight car go first
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /*
+     * get the list of wait car
+     */
+    public List<Vehicles> getWaitingcar() {
+        return waitingcar;
     }
 }

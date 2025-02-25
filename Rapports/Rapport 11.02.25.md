@@ -21,7 +21,7 @@
 - Création de `Point.java` pour le mouvement des véhicules.
 
 ### Wenxiang
-*(Aucune contribution spécifiée pour cette semaine.)*
+- Implementation of Traffic lights
 
 ### Nicolas
 - Ajout du modèle des bâtiments avec `Buildings.java` qui est une classe abstraite

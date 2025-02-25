@@ -34,10 +34,10 @@ public class MapPanel extends JPanel {
                 public void componentResized(ComponentEvent e) {
 
                     JLabel minus = new JLabel(
-                            new ImageIcon((new ImageIcon(getClass().getResource("/minus.png")).getImage()
+                            new ImageIcon((new ImageIcon(getClass().getResource("minus.png")).getImage()
                                     .getScaledInstance(30, 30, Image.SCALE_SMOOTH))));
                     JLabel plus = new JLabel(
-                            new ImageIcon((new ImageIcon(getClass().getResource("/plus.png")).getImage()
+                            new ImageIcon((new ImageIcon(getClass().getResource("plus.png")).getImage()
                                     .getScaledInstance(30, 30, Image.SCALE_SMOOTH))));
 
                     minus.addMouseListener(new MouseAdapter() {
