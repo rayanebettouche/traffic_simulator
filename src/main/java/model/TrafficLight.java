@@ -59,7 +59,7 @@ public class TrafficLight {
     /**
      * Switches to the next traffic light state and schedules the next transition.
      */
-    private void switchState() {
+    public void switchState() {
         switch (currentState) {
             case RED:
                 currentState = LightState.GREEN;
