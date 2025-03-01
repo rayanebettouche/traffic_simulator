@@ -129,6 +129,8 @@ public abstract class Vehicles {
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
         int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
 
+        
+
         // let the car move
         x += dx * speed;
         y += dy * speed;
@@ -209,6 +211,7 @@ public abstract class Vehicles {
         currentRoad = road;
         x = currentRoad.getStartIntersection().getX();
         y = currentRoad.getStartIntersection().getY();
+        speedSignBoard = currentRoad.getMaxSpeed();  // Met à jour la limite de vitesse selon la route
     }
 
     public double distanceToStopIntersection() {
@@ -216,15 +219,15 @@ public abstract class Vehicles {
                 + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
     }
 
-        /*
-     * For the car go straight
+    /*
+     * Check if the vehicle is going straight
      */
     public boolean isGoingStraight() {
         return turnDirection == currentDirection;
     }
 
     /*
-     * Konw the car turn left
+     * Check if the vehicle is turning left
      */
     public boolean TurnLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
@@ -234,14 +237,14 @@ public abstract class Vehicles {
     }
 
     /*
-     * Konw the car need go first
+     * Check if the vehicle has priority (ambulance)
      */
     public boolean AmbulanceVehicle() {
         return this instanceof Ambulance;
     }
 
     /*
-     * Konw if there have other car at right
+     * Check if there is another vehicle coming from the right
      */
     public boolean isComingFromRight(Vehicles other) {
         return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
