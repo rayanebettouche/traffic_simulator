@@ -1,6 +1,11 @@
 package view;
 
 import javax.swing.*;
+
+import model.CityMap;
+import model.Save;
+import model.Statistics;
+
 import java.awt.*;
 import java.awt.event.*;
 
@@ -64,5 +69,18 @@ public class WelcomePanel extends JPanel {
      */
     private void loadGame() {
         System.out.println("Load Game");
+        CityMap loadedMap = Save.load();
+        Statistics statistics = new Statistics();
+        if (loadedMap != null) {
+            System.out.println("Game loaded successfully!");
+            JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+            if (topFrame != null) {
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel(loadedMap)));
+                topFrame.revalidate();
+                topFrame.repaint();
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "No saved game found!", "Load Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 }

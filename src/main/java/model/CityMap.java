@@ -121,6 +121,10 @@ public class CityMap {
         return buildings;
     }
 
+    public List<Vehicles> getVehicles() {
+        return vehicles;
+    }
+
 	
 
 
@@ -160,7 +164,7 @@ public class CityMap {
                 String name = parts[1];
                 double x = Double.parseDouble(parts[2]);
                 double y = Double.parseDouble(parts[3]);
-                cityMap.addIntersection(new Intersection(id, name, x, y));
+                //cityMap.addIntersection(new Intersection(id, name, x, y));
 
             } else if (readingRoads) {
                 // Road: ID Name Start_ID End_ID MaxSpeed Lanes Length TrafficLight
@@ -176,8 +180,8 @@ public class CityMap {
                 Intersection start = cityMap.findIntersectionByid(startId);
                 Intersection end = cityMap.findIntersectionByid(endId);
                 if (start != null && end != null) {
-                    Road road = new Road(id, name, start, end, maxSpeed, numLanes, hasTrafficLight);
-                    cityMap.addRoad(road);
+                    //Road road = new Road(id, name, start, end, maxSpeed, numLanes, hasTrafficLight);
+                    //cityMap.addRoad(road);
                 }
 
             } else if (readingPoints) {
