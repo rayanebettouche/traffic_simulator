@@ -1,11 +1,7 @@
 package model;
 
 import model.Vehicules.Vehicles;
-import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 /**
  * Manages traffic simulation, including vehicles, roads, intersections, and
@@ -16,6 +12,7 @@ public class TraficManager {
     private List<Road> roads; // List of all roads in the simulation
     private List<Intersection> intersections; // List of all intersections
     private List<TrafficLight> trafficLights; // List of all traffic lights
+    private Map<Vehicles, List<Intersection>> vehicleDestinations; // Assigned destinations for vehicles
 
     /**
      * Default constructor initializing empty lists.
@@ -25,6 +22,7 @@ public class TraficManager {
         this.roads = new ArrayList<>();
         this.intersections = new ArrayList<>();
         this.trafficLights = new ArrayList<>();
+        this.vehicleDestinations = new HashMap<>();
     }
 
     /**
@@ -42,6 +40,7 @@ public class TraficManager {
         this.roads = roads;
         this.intersections = intersections;
         this.trafficLights = trafficLights;
+        this.vehicleDestinations = new HashMap<>();
     }
 
     // Getters
@@ -62,230 +61,164 @@ public class TraficManager {
     }
 
     /**
-     * Adds a vehicle to the traffic simulation.
-     * 
-     * @param vehicle The vehicle to be added
+     * Assigns a new task (list of destinations) to idle vehicles.
      */
-    public void addVehicle(Vehicles vehicle) {
-        vehicles.add(vehicle);
+    public void assignTasksToIdleVehicles(int n) {
+        for (Vehicles vehicle : vehicles) {
+            if (!vehicleDestinations.containsKey(vehicle) || vehicleDestinations.get(vehicle).isEmpty()) {
+                List<Intersection> destinations = selectRandomIntersections(n);
+                vehicleDestinations.put(vehicle, destinations);
+                planRoute(vehicle, destinations);
+            }
+        }
     }
 
     /**
-     * Adds a traffic light to the simulation.
+     * Selects `n` intersections based on weighted probability.
      * 
-     * @param light The traffic light to be added
+     * @param n The number of intersections to select
+     * @return List of selected intersections
      */
-    public void addTrafficLight(TrafficLight light) {
-        trafficLights.add(light);
+    private List<Intersection> selectRandomIntersections(int n) {
+        List<Intersection> selectedIntersections = new ArrayList<>();
+        Random rand = new Random();
+
+        while (selectedIntersections.size() < n) {
+            Intersection chosen = weightedRandomIntersection(rand);
+            if (!selectedIntersections.contains(chosen)) {
+                selectedIntersections.add(chosen);
+            }
+        }
+        return selectedIntersections;
     }
 
     /**
-     * Updates the movement of all vehicles, considering traffic light conditions.
-     * Vehicles will stop if they encounter a red light at an intersection.
+     * Selects an intersection with weighted probability.
+     * 
+     * @param rand Random generator
+     * @return Selected intersection
+     */
+    private Intersection weightedRandomIntersection(Random rand) {
+        int totalWeight = intersections.stream().mapToInt(Intersection::getWeight).sum();
+        int randomValue = rand.nextInt(totalWeight);
+        int sum = 0;
+        for (Intersection intersection : intersections) {
+            sum += intersection.getWeight();
+            if (randomValue < sum) {
+                return intersection;
+            }
+        }
+        return intersections.get(0); // Fallback
+    }
+
+    /**
+     * Plans a route for the vehicle to visit all selected destinations efficiently.
+     * Uses a shortest path approach.
+     * 
+     * @param vehicle      The vehicle that needs a route
+     * @param destinations The list of intersections to visit
+     */
+    private void planRoute(Vehicles vehicle, List<Intersection> destinations) {
+        PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(destinations::indexOf));
+        queue.addAll(destinations);
+        List<Road> shortestPath = findOptimalPath(vehicle.getCurrentRoad().getEndIntersection(), queue);
+        vehicle.setPath(new Path(shortestPath)); // Assign path to vehicle
+    }
+
+    /**
+     * Finds the shortest path between intersections using Dijkstra’s Algorithm.
+     * 
+     * @param start     The starting intersection
+     * @param waypoints The destinations to reach
+     * @return List of roads forming the shortest path
+     */
+    private List<Road> findOptimalPath(Intersection start, PriorityQueue<Intersection> waypoints) {
+        List<Road> optimalPath = new ArrayList<>();
+        Intersection current = start;
+
+        while (!waypoints.isEmpty()) {
+            Intersection next = waypoints.poll();
+            List<Road> pathToNext = dijkstra(current, next);
+            optimalPath.addAll(pathToNext);
+            current = next;
+        }
+
+        return optimalPath;
+    }
+
+    /**
+     * Implements Dijkstra’s Algorithm to find the shortest path between two
+     * intersections.
+     * 
+     * @param start The starting intersection
+     * @param end   The target intersection
+     * @return List of roads forming the shortest path
+     */
+    private List<Road> dijkstra(Intersection start, Intersection end) {
+        Map<Intersection, Road> shortestPathTree = new HashMap<>();
+        Map<Intersection, Integer> distances = new HashMap<>();
+        PriorityQueue<Intersection> pq = new PriorityQueue<>(Comparator.comparingInt(distances::get));
+
+        for (Intersection intersection : intersections) {
+            distances.put(intersection, Integer.MAX_VALUE);
+        }
+        distances.put(start, 0);
+        pq.add(start);
+
+        while (!pq.isEmpty()) {
+            Intersection current = pq.poll();
+            if (current.equals(end))
+                break;
+
+            for (Road road : current.getOutgoingRoads()) {
+                Intersection neighbor = road.getEndIntersection();
+                int newDist = distances.get(current) + road.getLength();
+                if (newDist < distances.get(neighbor)) {
+                    distances.put(neighbor, newDist);
+                    shortestPathTree.put(neighbor, road);
+                    pq.add(neighbor);
+                }
+            }
+        }
+
+        // Reconstruct shortest path
+        List<Road> path = new ArrayList<>();
+        Intersection step = end;
+        while (shortestPathTree.containsKey(step)) {
+            path.add(0, shortestPathTree.get(step));
+            step = shortestPathTree.get(step).getStartIntersection();
+        }
+        return path;
+    }
+
+    /**
+     * Updates vehicle movement, handling traffic lights and reassigning tasks when
+     * needed.
      */
     public void updateVehicle() {
         for (Vehicles vehicle : vehicles) {
             Road currentRoad = vehicle.getCurrentRoad();
             Intersection intersection = currentRoad.getEndIntersection();
 
-            // Check if there's a traffic light at the end of the road
+            // Check if vehicle is near a traffic light
             TrafficLight trafficLight = currentRoad.getTrafficLight();
 
-            if ( vehicle.distanceToStopIntersection() <= 10) {  
+            if (vehicle.distanceToStopIntersection() <= 5) {
+                intersection.addWaitingCar(vehicle);
 
-                intersection.addWaitingcar(vehicle);
-                
-                if(trafficLight != null){
-                    if (trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
-                        vehicle.stop(); // Stop the vehicle at red light
-                    } else {
-                        intersection.handlePriority();; // Move the vehicle if light is green or yellow
-                    }
-                }
-                else{
-                    intersection.handlePriority(); // Pass the intersection without light
+                if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
+                    vehicle.stop();
+                } else {
+                    intersection.handlePriority();
                 }
             } else {
-                intersection.handlePriority();; // Move normally if no traffic light is found
+                vehicle.roll();
             }
-        }
-    }
 
-    private  void deepSearch(Road start, Road end, List<Road> path, List<List<Road>> allPaths){
-        path.add(start);
-
-        if (start.equals(end)){
-            allPaths.add(new ArrayList<>(path));
-        }
-        else{
-            for (Road road: start.getEndIntersection().getOutgoingRoads()){
-                if (!path.contains(road)){
-                    deepSearch(road, end, path, allPaths);
-                }
+            // Assign new tasks if vehicle has reached all destinations
+            if (vehicle.isEndOfPath()) {
+                assignTasksToIdleVehicles(3);
             }
-        }
-
-        path.remove(path.size() - 1);
-    }
-
-    private List<List<Road>> findAllPaths(Point start, Point stop){
-        List<List<Road>> allPaths = new ArrayList<>();
-        deepSearch(start.getRoad(), stop.getRoad(), new ArrayList<>(), allPaths);
-        return allPaths;
-    }
-
-    private Map<Road, Road> Dijkstra(Road start, Road end) {
-        Map<Intersection, Double> distance = new HashMap<>();
-        Map<Intersection, Road> previous = new HashMap<>();
-        Map<Road, Road> pathMap = new HashMap<>();
-        
-        // Initialisation
-        for (Intersection intersection : intersections) {
-            distance.put(intersection, Double.MAX_VALUE);
-        }
-        distance.put(start.getStartIntersection(), 0.0);
-        
-        PriorityQueue<Intersection> queue = new PriorityQueue<>(
-            (i1, i2) -> Double.compare(distance.get(i1), distance.get(i2))
-        );
-        queue.add(start.getStartIntersection());
-        
-        while (!queue.isEmpty()) {
-            Intersection current = queue.poll();
-            
-            if (current.equals(end.getEndIntersection())) {
-                break;
-            }
-            
-            for (Road road : current.getOutgoingRoads()) {
-                Intersection next = road.getEndIntersection();
-                double newDist = distance.get(current) + road.getLength();
-                
-                if (newDist < distance.get(next)) {
-                    distance.put(next, newDist);
-                    previous.put(next, road);
-                    pathMap.put(road, previous.get(current));
-                    queue.add(next);
-                }
-            }
-        }
-        
-        return pathMap;
-    }
-
-    private List<Road> reconstructPath(Map<Road, Road> pathMap, Road start, Road end) {
-        List<Road> path = new ArrayList<>();
-        Road current = end;
-        
-        while (current != null && !current.equals(start)) {
-            path.add(0, current); 
-            current = pathMap.get(current);
-        }
-        
-        if (current != null) {
-            path.add(0, start);
-        }
-        
-        return path;
-    }
-
-    public Path createPath(Point start, Point stop) {
-        Map<Road, Road> pathMap = Dijkstra(start.getRoad(), stop.getRoad());
-        List<Road> path = reconstructPath(pathMap, start.getRoad(), stop.getRoad());
-        return new Path(start, stop, path);
-    }
-
-    public Path createPath2(Point start, Point stop){
-        List<List<Road>> allPaths = findAllPaths(start, stop);
-        List<Road> path = allPaths.get(0);
-        Path p = new Path(start, stop, path);
-        return p;
-    }
-
-    public Path createPath3(Point start, Point stop) {
-        List<List<Road>> allPaths = findAllPaths(start, stop);
-        if (allPaths.isEmpty()) {
-            return null;
-        }
-        // Select a random path between all the possible paths
-        int randomIndex = (int) (Math.random() * allPaths.size());
-        List<Road> randomPath = allPaths.get(randomIndex);
-        return new Path(start, stop, randomPath);
-    }
-
-    /**
-     * Creates a random point on a given road
-     * @param road The road on which to create the point
-     * @return A new Point with random position on the road
-     */
-    private Point createRandomPointOnRoad(Road road) {
-        double randomPosition = Math.random(); // Random position between 0.0 and 1.0
-        double x = road.getStartIntersection().getX() + 
-                  randomPosition * (road.getEndIntersection().getX() - road.getStartIntersection().getX());
-        double y = road.getStartIntersection().getY() + 
-                  randomPosition * (road.getEndIntersection().getY() - road.getStartIntersection().getY());
-        return new Point(1, x, y, road);
-    }
-
-    public Path createRandomPath(Point start, int maxSteps) {
-        List<Road> randomPath = new ArrayList<>();
-        Road currentRoad = start.getRoad();
-        randomPath.add(currentRoad);
-        
-        for (int i = 0; i < maxSteps; i++) {
-            Intersection currentIntersection = currentRoad.getEndIntersection();
-            List<Road> possibleRoads = currentIntersection.getOutgoingRoads();
-            
-            if (possibleRoads.isEmpty()) {
-                break;
-            }
-            
-            // Select a random road among outgoing roads
-            int randomIndex = (int) (Math.random() * possibleRoads.size());
-            currentRoad = possibleRoads.get(randomIndex);
-            randomPath.add(currentRoad);
-        }
-        
-        // Get the last road of the path
-        Road lastRoad = randomPath.get(randomPath.size() - 1);
-        
-        // Create end point using the utility function
-        Point end = createRandomPointOnRoad(lastRoad);
-        
-        // Create final path with start point, end point and list of roads
-        return new Path(start, end, randomPath);
-    }
-
-    /**
-     * Finds a random road from the list of all roads
-     * @return A randomly selected road, or null if the road list is empty
-     */
-    private Road createRandomRoad() {
-        if (roads.isEmpty()) {
-            return null;
-        }
-        int randomIndex = (int) (Math.random() * roads.size());
-        return roads.get(randomIndex);
-    }
-
-    /**
-     * Creates a random point on a random road
-     * @return A new Point with random position on a random road, or null if no roads exist
-     */
-    public Point createRandomPoint() {
-        Road randomRoad = createRandomRoad();
-        if (randomRoad == null) {
-            return null;
-        }
-        return createRandomPointOnRoad(randomRoad);
-    }
-
-    /*
-     * Update intersection when have car
-     */
-    public void updateIntersectionRules() {
-        for (Intersection intersection : intersections) {
-            intersection.handlePriority();
         }
     }
 }
