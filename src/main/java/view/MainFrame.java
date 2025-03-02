@@ -14,7 +14,7 @@ public class MainFrame {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        CityMap cityMap = CityMap.makeExample();
+        //CityMap cityMap = CityMap.makeExample();
         Statistics statistics = new Statistics();
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
