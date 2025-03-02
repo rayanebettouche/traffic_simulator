@@ -2,7 +2,7 @@ package view;
 
 import javax.swing.*;
 import javax.swing.border.Border;
-import javax.awt.*;
+import java.awt.*;
 
 import java.awt.Component;
 import java.awt.Dimension;
@@ -49,6 +49,11 @@ public class EscPanel extends JPanel{
     //continue the game
     private void resume(){
         System.out.println("continue");
+
+        Window window = SwingUtilities.getWindowAncestor(this);
+        if (window != null) {
+        window.dispose();  // close the window and continue the game
+    }
     }
 
     private void save(){
