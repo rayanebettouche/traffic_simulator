@@ -1,4 +1,4 @@
-# Rapport du 18/02/2025
+# Rapport du 04/03/2025
 
 ## Contributions de chaque membre du groupe CB1C
 
@@ -20,3 +20,7 @@
 
 
 ### Nicolas
+- Implémentation de `Save.java` qui permet de sauvegarder les données de la partie en cours
+- Implémentation de loadGame() dans `WelcomePanel.java` qui permet de charger 
+les données d'une partie sauvegardée
+
