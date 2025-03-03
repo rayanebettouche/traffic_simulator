@@ -6,7 +6,8 @@
 
 
 ### Roman
-- Implementation de Test pour les models avec junit et mockito.
+- Implementation de Test unitaire pour les models avec junit et mockito: `Point.java`, `TrafficLight.java`.
+- Implementation de Test d'implementation de `Vehicles.java`, `Road.java`, `Intersection.java`.
 - Modification des models qui ne passent pas les tests
 - Ajout du fichier de build poem.xml
 
