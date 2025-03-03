@@ -43,7 +43,7 @@ public class EscPanel extends JPanel{
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Arial", Font.BOLD, 15));
         add(button); // Adds the button to the panel
-        add(Box.createRigidArea(new Dimension(0, 100))); // Adds space between buttons
+        add(Box.createRigidArea(new Dimension(0, 50))); // Adds space between buttons
     }
 
     //continue the game
