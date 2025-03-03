@@ -16,7 +16,7 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
-    public final int LANE_WIDTH = 75;// width of the lane
+    public final int LANE_WIDTH = 30;// width of the lane
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
 
     /**
@@ -147,11 +147,12 @@ public class Road {
         return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
     }
 
-
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;  // Same reference
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj)
+            return true; // Same reference
+        if (obj == null || getClass() != obj.getClass())
+            return false;
         Road road = (Road) obj;
         return road.id == id;
     }
@@ -161,6 +162,13 @@ public class Road {
      */
     public boolean isVertical() {
         return this.startIntersection.getX() == this.getEndIntersection().getX();// indicates if the road is vertical
+    }
+
+    /**
+     * @return if is the road horizontal
+     */
+    public boolean isHorizontal() {
+        return this.startIntersection.getY() == this.getEndIntersection().getY();// indicates if the road is horizontal
     }
 
     /**

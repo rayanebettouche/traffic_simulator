@@ -1,8 +1,11 @@
 package model;
 
+import java.awt.Rectangle;
+
 /**
  * Abstract class representing a building
- * This model contains the dimensions, position, and a path to an associated image of the building
+ * This model contains the dimensions, position, and a path to an associated
+ * image of the building
  */
 public abstract class Buildings {
 
@@ -20,11 +23,13 @@ public abstract class Buildings {
 
     /** Path to the image file representing the building */
     protected String imagePath;
+    /** the space between the real building and the road */
+    protected int roadSide;
 
     /**
      * Get the width of the building
      * 
-     * @return The width of the building 
+     * @return The width of the building
      */
     public double getWidth() {
         return width;
@@ -72,4 +77,13 @@ public abstract class Buildings {
      * @return The type of the building as a string
      */
     public abstract String getBuildingType();
+
+    // returns the area where the real building is placed ;
+    public Rectangle get_building_rectangle() {
+        int x = (int) this.x + roadSide;
+        int y = (int) this.y + roadSide;
+        int width = (int) this.width - 2 * roadSide;
+        int height = (int) this.length - 2 * roadSide;
+        return new Rectangle(x, y, width, height);
+    }
 }

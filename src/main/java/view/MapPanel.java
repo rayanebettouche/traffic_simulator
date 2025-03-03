@@ -1,8 +1,5 @@
 package view;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ComponentAdapter;
@@ -10,13 +7,11 @@ import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import javax.swing.border.Border;
 
+import model.Buildings;
 import model.CityMap;
 import model.Intersection;
 import model.Road;
@@ -34,10 +29,10 @@ public class MapPanel extends JPanel {
                 public void componentResized(ComponentEvent e) {
 
                     JLabel minus = new JLabel(
-                            new ImageIcon((new ImageIcon(getClass().getResource("minus.png")).getImage()
+                            new ImageIcon((new ImageIcon(getClass().getResource("/minus.png")).getImage()
                                     .getScaledInstance(30, 30, Image.SCALE_SMOOTH))));
                     JLabel plus = new JLabel(
-                            new ImageIcon((new ImageIcon(getClass().getResource("plus.png")).getImage()
+                            new ImageIcon((new ImageIcon(getClass().getResource("/plus.png")).getImage()
                                     .getScaledInstance(30, 30, Image.SCALE_SMOOTH))));
 
                     minus.addMouseListener(new MouseAdapter() {
@@ -56,6 +51,9 @@ public class MapPanel extends JPanel {
 
                     plus.setBounds(getWidth() - 70, 20, 30, 30);
                     minus.setBounds(getWidth() - 110, 20, 30, 30);
+                    if (map == null)
+                        map = new CityMap(getWidth(), 300, getHeight(), 200);
+
                     add(plus);
                     add(minus);
                     drawMap();
@@ -71,11 +69,6 @@ public class MapPanel extends JPanel {
         }
     }
 
-    public MapPanel(CityMap map) {
-        this();
-        this.map = map;
-    }
-
     public void drawMap() {
         for (Intersection intersection : map.getIntersections()) {
             IntersectionView intersectionView = new IntersectionView(intersection);
@@ -86,17 +79,11 @@ public class MapPanel extends JPanel {
         }
         for (Road road : map.getRoads()) {
             RoadView roadView = new RoadView(road);
-            if (!road.isVertical) {
-                roadView.setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
-                        (int) road.getStartIntersection().getY(), (int) road.getWidth(), (int) road.getLength());
-                System.out.println("la position x de la route " + road.getStartIntersection().getX());
-            } else {
-                roadView.setBounds((int) road.getStartIntersection().getX(),
-                        (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
-                        (int) road.getWidth(), (int) road.getLength());
-                System.out.println("la position x de la route " + road.getStartIntersection().getX());
-            }
-            add(new RoadView(road));
+            add(roadView);
+        }
+        for (Buildings buildings : map.getBuildings()) {
+            BuildingView buildingView = new BuildingView(buildings);
+            add(buildingView);
         }
 
     }
