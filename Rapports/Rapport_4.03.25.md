@@ -12,6 +12,8 @@
 
 
 ### Junyu
+- Implementation de Setting panel 
+- Ajout un keyboardlistener esc pour Setting panel
 
 
 ### Wenxiang
