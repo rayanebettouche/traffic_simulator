@@ -18,7 +18,10 @@
 
 
 ### Wenxiang
-
+- Implemented class Traffic manager
+- Implemented methods to assign vehicles with certain intersections as targets according to the weight of an Intersection
+- Implemented rather optimized paths for vehicles using A* algo.
+- Lost most code and did not merge because of carelessly deleting the branch and losing a lot of code :(
 
 ### Nicolas
 - Implémentation de `Save.java` qui permet de sauvegarder les données de la partie en cours
