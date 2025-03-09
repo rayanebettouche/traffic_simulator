@@ -1,9 +1,11 @@
 package view;
 
+import java.awt.Color;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.util.List;
 
+import javax.swing.JComboBox;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
