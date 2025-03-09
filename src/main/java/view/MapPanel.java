@@ -82,6 +82,7 @@ public class MapPanel extends JPanel {
             add(roadView);
         }
         for (Buildings buildings : map.getBuildings()) {
+            System.out.println("je suis dans la boucle dans la boucle de view");
             BuildingView buildingView = new BuildingView(buildings);
             add(buildingView);
         }

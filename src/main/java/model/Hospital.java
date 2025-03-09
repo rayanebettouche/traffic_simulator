@@ -19,7 +19,7 @@ public class Hospital extends Buildings {
         this.length = length;
         this.x = x;
         this.y = y;
-        imagePath = "hospital.png";
+        imagePath = "/hospital.png";
     }
 
     public Hospital(int width, int length, int x, int y, int roadSide) {

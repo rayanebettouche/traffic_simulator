@@ -19,7 +19,7 @@ public class IndustrialBuilding extends Buildings{
         this.length = length;
         this.x = x;
         this.y = y;
-        imagePath = "factory.png";
+        imagePath = "/factory.png";
     }
     public IndustrialBuilding(int width, int length, int x, int y, int roadSide) {
         this(width, length, x, y);

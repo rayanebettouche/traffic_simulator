@@ -343,37 +343,41 @@ public class CityMap {
             next_intersections = get_next_Intersections(intersection);
             int x = intersection.getX() + intersection.getWidth();
             int y = intersection.getY() + intersection.getHeight();
-            int width = (int) intersection.distanceTo(next_intersections[0]);
-            int height = (int) intersection.distanceTo(next_intersections[1]);
-            Random random = new Random();
-            int rand = random.nextInt(1000);
-            Buildings building = null;
-            switch (rand % 5) {
-                case 0:
-                    building = new Hospital(width, rand, x, y);
-                    break;
-                case 1:
-                    building = new IndustrialBuilding(width, rand, x, y);
-                    break;
-                case 2:
-                    building = new Mall(width, rand, x, y);
-                    break;
-                case 3:
-                    building = new School(width, rand, x, y);
-                    break;
-                case 4:
-                    building = new Hospital(width, rand, x, y);
-                    break;
+            if (next_intersections[0] != null && next_intersections[1] != null) {
+                int width = (int) intersection.distanceTo(next_intersections[0]);
+                int height = (int) intersection.distanceTo(next_intersections[1]);
+                Random random = new Random();
+                int rand = random.nextInt(1000);
+                Buildings building = null;
+                switch (rand % 5) {
+                    case 0:
+                        building = new Hospital(width, height, x, y);
+                        break;
+                    case 1:
+                        building = new IndustrialBuilding(width, height, x, y);
+                        break;
+                    case 2:
+                        building = new Mall(width, height, x, y);
+                        break;
+                    case 3:
+                        building = new School(width, height, x, y);
+                        break;
+                    case 4:
+                        building = new Hospital(width, height, x, y);
+                        break;
 
+                }
+                buildings.add(building);
             }
-            buildings.add(building);
+
         }
     }
 
     public void genearte_city(int width, int max_width, int height, int max_height) {
         generate_Intersections(width, max_width, height, max_height);
         generate_Roads();
-        System.out.println("le nombre de routes genere est " + roads.size());
+        generate_buildings();
+        System.out.println("le nombre de buildings generes " + buildings.size());
     }
 
 }

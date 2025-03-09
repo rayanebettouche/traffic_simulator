@@ -19,7 +19,7 @@ public class Mall extends Buildings{
         this.length = length;
         this.x = x;
         this.y = y;
-        imagePath = "mall.png";
+        imagePath = "/mall.png";
     }
     public Mall(int width, int length, int x, int y, int roadSide) {
         this(width, length, x, y);
