@@ -59,16 +59,25 @@ public class EscPanel extends JPanel{
     }
     }
 
+    /**
+     * Saves the current state of the game and displays a temporary confirmation message
+    */
     private void save(){
         if (cityMap != null) {
             Save.save(cityMap);
-            showTemporaryMessage("Game saved", 2000);
+            showSaveMessage("Game saved", 2000);
         } else {
             System.out.println("error");
         }
     }
 
-    private void showTemporaryMessage(String message, int duration) {
+    /**
+     * Displays a temporary message on the panel to confirm the save
+     * 
+     * @param message  message to display
+     * @param duration time display of the message
+     */
+    private void showSaveMessage(String message, int duration) {
         JLabel messageLabel = new JLabel(message);
         messageLabel.setFont(new Font("Arial", Font.BOLD, 10));
         messageLabel.setForeground(Color.RED);
@@ -77,7 +86,7 @@ public class EscPanel extends JPanel{
         revalidate();
         repaint();
     
-        // Supprimer le message après 'duration' millisecondes
+        // Ensure the message is displayed before starting the timer
         new Timer(duration, e -> {
             remove(messageLabel);
             revalidate();
