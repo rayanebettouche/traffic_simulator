@@ -60,7 +60,7 @@ public class EscPanel extends JPanel{
     }
 
     /**
-     * Saves the current state of the game and displays a temporary confirmation message
+     * Saves the current state of the game and show a message if the game is saved
     */
     private void save(){
         if (cityMap != null) {
