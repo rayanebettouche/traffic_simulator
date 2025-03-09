@@ -21,7 +21,6 @@ public class MainFrame {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
         CityMap cityMap = new CityMap();
         Statistics statistics = new Statistics();
         JFrame mainFrame = new JFrame();
