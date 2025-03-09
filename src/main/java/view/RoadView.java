@@ -14,8 +14,20 @@ public class RoadView extends JPanel {
 
     public RoadView(Road road) {
         this.road = road;
-        setPreferredSize(new Dimension(road.getNumLanes() * road.LANE_WIDTH, (int) road.getLength()));
+        setSize(new Dimension(road.getNumLanes() * road.LANE_WIDTH, (int) road.getLength()));
+        if (road.isHorizontal()) {
+            setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
+                    (int) road.getStartIntersection().getY(), (int) road.getLength(), (int) road.getWidth());
+
+        }
+        if (road.isVertical()) {
+            setBounds((int) road.getStartIntersection().getX(),
+                    (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
+                    (int) road.getWidth(), (int) road.getLength());
+
+        }
         setBackground(Color.GRAY);
+        repaint();
     }
 
     public Road getRaod() {
@@ -27,10 +39,16 @@ public class RoadView extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics gc){
+    protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        
-       
-        
+        gc.setColor(Color.WHITE);
+        for (int i = 1; i <= road.getNumLanes(); i++) {
+            if (road.isVertical()) {
+                gc.drawLine(road.getLANE_WIDTH(), 0, road.getLANE_WIDTH(), (int) road.getLength());
+            } else {
+                gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
+            }
+        }
+
     }
 }

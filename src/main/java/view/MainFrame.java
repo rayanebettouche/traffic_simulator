@@ -18,14 +18,15 @@ public class MainFrame {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        CityMap cityMap = CityMap.makeExample();
+        CityMap cityMap = new CityMap();
         Statistics statistics = new Statistics();
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
-        mainFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel())); // Sets the WelcomePanel as the
-                                                                                        // content pane
+        mainFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel())); // Sets the
+                                                                                                  // WelcomePanel as the
+        // content pane
         mainFrame.setVisible(true);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);

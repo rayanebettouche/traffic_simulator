@@ -46,7 +46,7 @@ public class Save {
      * 
      * @return The CityMap containing the loaded data
      */
-    public static CityMap load() {
-        return CityMap.makeExample();
-    }
+    //public static CityMap load() {
+        //return CityMap.makeExample();
+    //}
 }
