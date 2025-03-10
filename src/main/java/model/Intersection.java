@@ -134,6 +134,44 @@ public class Intersection implements Selectable{
         outgoingRoads.add(road);
     }
 
+    public int getWidth() {
+        int width = 0;
+        for (Road road : outgoingRoads) {
+            if (road.isVertical()) {
+                width = road.getWidth();
+                break;
+            }
+        }
+        if (width == 0) {
+            for (Road road : incomingRoads) {
+                if (road.isVertical()) {
+                    width = road.getWidth();
+                    break;
+                }
+            }
+        }
+        return width;
+    }
+
+    public int getHeight() {
+        int height = 0;
+        for (Road road : outgoingRoads) {
+            if (!road.isVertical()) {
+                height = road.getWidth();
+                break;
+            }
+        }
+        if (height == 0) {
+            for (Road road : incomingRoads) {
+                if (road.isVertical()) {
+                    height = road.getWidth();
+                    break;
+                }
+            }
+        }
+        return height;
+    }
+
     /*
      * add waiting car
      */
