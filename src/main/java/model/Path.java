@@ -2,25 +2,36 @@ package model;
 
 import java.util.List;
 
+/**
+ * Represents the path of a vehicle in the traffic simulation.
+ */
 public class Path {
-    private Point startPoint;
-    private Point stopPoint;
-    
-    private List<Road> path; // the path of the vehicle
-    private int actualPathIndex; // the actual index of the path of the vehicle
+    private Intersection startIntersection; // Starting intersection
+    private Intersection stopIntersection; // Destination intersection
+    private List<Road> path; // List of roads forming the route
+    private int actualPathIndex; // Current position in the path
 
-    public Path(Point startPoint, Point stopPoint, List<Road> path) {
-        this.startPoint = startPoint;
-        this.stopPoint = stopPoint;
+    /**
+     * Constructs a new path for a vehicle.
+     * 
+     * @param startIntersection The starting intersection
+     * @param stopIntersection  The destination intersection
+     * @param path              The list of roads forming the route
+     */
+    public Path(Intersection startIntersection, Intersection stopIntersection, List<Road> path) {
+        this.startIntersection = startIntersection;
+        this.stopIntersection = stopIntersection;
         this.path = path;
+        this.actualPathIndex = 0; // Start at the first road
     }
 
-    public Point getStartPoint() {
-        return startPoint;
+    // Getters
+    public Intersection getStartIntersection() {
+        return startIntersection;
     }
 
-    public Point getStopPoint() {
-        return stopPoint;
+    public Intersection getStopIntersection() {
+        return stopIntersection;
     }
 
     public List<Road> getPath() {
@@ -28,30 +39,59 @@ public class Path {
     }
 
     public Road getActualRoad() {
-        return path.get(actualPathIndex);
+        if (actualPathIndex < path.size()) {
+            return path.get(actualPathIndex);
+        }
+        return null;
     }
 
     public Road getNextRoad() {
-        return path.get(actualPathIndex + 1);
+        if (actualPathIndex < path.size() - 1) {
+            return path.get(actualPathIndex + 1);
+        }
+        return null;
     }
 
-    public void setActualPathIndex(int actualPathIndex) {
-        this.actualPathIndex = actualPathIndex;
-    }
-
+    /**
+     * Advances to the next road segment in the path.
+     */
     public void nextPath() {
         if (actualPathIndex < path.size() - 1) {
             actualPathIndex++;
         }
     }
 
-    private double distanceToStopPoint(double x, double y){
-        return Math.sqrt(Math.pow(stopPoint.getX() - x, 2) + Math.pow(stopPoint.getY() - y, 2));
-    } 
-
-
-    public boolean isEndOfPath(double x, double y) {
-        return actualPathIndex == path.size() - 1 && distanceToStopPoint(x, y) <= 10;
+    /**
+     * Calculates the distance from a given position to the stop intersection.
+     * 
+     * @param x Current X coordinate of the vehicle
+     * @param y Current Y coordinate of the vehicle
+     * @return Distance to the destination
+     */
+    private double distanceToStopIntersection(double x, double y) {
+        return Math.sqrt(Math.pow(stopIntersection.getX() - x, 2) + Math.pow(stopIntersection.getY() - y, 2));
     }
 
+    /**
+     * Checks if the vehicle has reached the final destination.
+     * 
+     * @param x Current X coordinate of the vehicle
+     * @param y Current Y coordinate of the vehicle
+     * @return True if the vehicle is near its final destination
+     */
+    public boolean isEndOfPath(double x, double y) {
+        return actualPathIndex == path.size() - 1 && distanceToStopIntersection(x, y) <= 5;
+    }
+
+    /**
+     * Updates the path when a new destination is assigned.
+     * 
+     * @param newStopIntersection The new destination
+     * @param newPath             The new shortest path
+     */
+    public void updatePath(Intersection newStopIntersection, List<Road> newPath) {
+        this.stopIntersection = newStopIntersection;
+        this.path = newPath;
+        this.actualPathIndex = 0; // Reset path index
+    }
 }
