@@ -11,6 +11,9 @@
 - Implementation de l'interface `Selectable.java` pour les modèles intersections, routes et véhicules.
 - Modification des views pour changer la couleur des constructions une fois qu'elles sont séléctionnées
 ### Junyu
+- Creer different type de trafficlight, Creer un list pour manager tous les light
+- Creer des trafficlights par les different nombre de routes de la endintersection
+- ajout un direction pour les routes
 
 
 ### Wenxiang
