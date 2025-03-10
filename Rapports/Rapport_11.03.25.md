@@ -6,8 +6,10 @@
 
 
 ### Roman
-
-
+- Implementation de `Selector.java`: un controller pour selectionner les intersections, routes et véhicules.
+- Implementation de l'interface `Selectable.java`.
+- Implementation de l'interface `Selectable.java` pour les modèles intersections, routes et véhicules.
+- Modification des views pour changer la couleur des constructions une fois qu'elles sont séléctionnées
 ### Junyu
 
 
