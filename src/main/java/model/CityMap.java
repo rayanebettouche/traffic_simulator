@@ -129,6 +129,11 @@ public class CityMap {
         return buildings;
     }
 
+    public List<Vehicles> getVehicles() {
+        return vehicles;
+    }
+
+	
     /*
      * public static CityMap makeExample() {
      * CityMap cityMap = new CityMap();
