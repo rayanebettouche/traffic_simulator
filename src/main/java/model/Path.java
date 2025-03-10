@@ -39,6 +39,10 @@ public class Path {
         this.actualPathIndex = actualPathIndex;
     }
 
+    public int getActualPathIndex() {
+        return actualPathIndex;
+    }
+
     public void nextPath() {
         if (actualPathIndex < path.size() - 1) {
             actualPathIndex++;
