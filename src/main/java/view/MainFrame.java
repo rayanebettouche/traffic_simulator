@@ -6,12 +6,11 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
+import javax.swing.KeyStroke;
 
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import javax.swing.KeyStroke;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
