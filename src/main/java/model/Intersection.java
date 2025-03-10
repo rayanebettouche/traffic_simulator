@@ -175,13 +175,13 @@ public class Intersection {
             if (other == vehicle)
                 continue;
 
-            if (other.AmbulanceVehicle() && !vehicle.AmbulanceVehicle()) { // the ambulance go first
+            if (other.isAmbulanceVehicle() && !vehicle.isAmbulanceVehicle()) { // the ambulance go first
                 return false;
             }
             if (vehicle.isComingFromRight(other)) { // let the right car go first
                 return false;
             }
-            if (vehicle.TurnLeft() && other.isGoingStraight()) { // let the straight car go first
+            if (vehicle.isTurningLeft() && other.isGoingStraight()) { // let the straight car go first
                 return false;
             }
         }
