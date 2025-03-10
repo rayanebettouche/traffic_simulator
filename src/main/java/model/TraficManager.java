@@ -12,7 +12,7 @@ public class TraficManager {
     private List<Road> roads; // List of all roads in the simulation
     private List<Intersection> intersections; // List of all intersections
     private List<TrafficLight> trafficLights; // List of all traffic lights
-    private Map<Vehicles, List<Intersection>> vehicleDestinations; // Assigned destinations for vehicles
+    private Map<Vehicles, Path> vehiclePaths; // Stores current paths assigned to vehicles
 
     /**
      * Default constructor initializing empty lists.
@@ -22,7 +22,7 @@ public class TraficManager {
         this.roads = new ArrayList<>();
         this.intersections = new ArrayList<>();
         this.trafficLights = new ArrayList<>();
-        this.vehicleDestinations = new HashMap<>();
+        this.vehiclePaths = new HashMap<>();
     }
 
     /**
@@ -40,7 +40,7 @@ public class TraficManager {
         this.roads = roads;
         this.intersections = intersections;
         this.trafficLights = trafficLights;
-        this.vehicleDestinations = new HashMap<>();
+        this.vehiclePaths = new HashMap<>();
     }
 
     // Getters
@@ -61,14 +61,18 @@ public class TraficManager {
     }
 
     /**
-     * Assigns a new task (list of destinations) to idle vehicles.
+     * Assigns a new path to idle vehicles.
+     * 
+     * @param n Number of intersections to assign as destinations
      */
     public void assignTasksToIdleVehicles(int n) {
         for (Vehicles vehicle : vehicles) {
-            if (!vehicleDestinations.containsKey(vehicle) || vehicleDestinations.get(vehicle).isEmpty()) {
+            if (!vehiclePaths.containsKey(vehicle)
+                    || vehiclePaths.get(vehicle).isEndOfPath(vehicle.getX(), vehicle.getY())) {
                 List<Intersection> destinations = selectRandomIntersections(n);
-                vehicleDestinations.put(vehicle, destinations);
-                planRoute(vehicle, destinations);
+                Path newPath = createOptimalPath(vehicle, destinations);
+                vehiclePaths.put(vehicle, newPath);
+                vehicle.setPath(newPath);
             }
         }
     }
@@ -112,17 +116,19 @@ public class TraficManager {
     }
 
     /**
-     * Plans a route for the vehicle to visit all selected destinations efficiently.
-     * Uses a shortest path approach.
+     * Creates an optimal path for a vehicle to visit multiple destinations.
      * 
-     * @param vehicle      The vehicle that needs a route
+     * @param vehicle      The vehicle to assign the path
      * @param destinations The list of intersections to visit
+     * @return A `Path` object containing the optimized route
      */
-    private void planRoute(Vehicles vehicle, List<Intersection> destinations) {
+    private Path createOptimalPath(Vehicles vehicle, List<Intersection> destinations) {
+        Intersection start = vehicle.getCurrentRoad().getEndIntersection();
         PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(destinations::indexOf));
         queue.addAll(destinations);
-        List<Road> shortestPath = findOptimalPath(vehicle.getCurrentRoad().getEndIntersection(), queue);
-        vehicle.setPath(new Path(shortestPath)); // Assign path to vehicle
+
+        List<Road> shortestPath = findOptimalPath(start, queue);
+        return new Path(start, destinations.get(destinations.size() - 1), shortestPath);
     }
 
     /**
@@ -192,19 +198,18 @@ public class TraficManager {
     }
 
     /**
-     * Updates vehicle movement, handling traffic lights and reassigning tasks when
-     * needed.
+     * Updates vehicle movement and handles task reassignment.
      */
     public void updateVehicle() {
         for (Vehicles vehicle : vehicles) {
+            Path currentPath = vehiclePaths.get(vehicle);
             Road currentRoad = vehicle.getCurrentRoad();
             Intersection intersection = currentRoad.getEndIntersection();
 
-            // Check if vehicle is near a traffic light
             TrafficLight trafficLight = currentRoad.getTrafficLight();
 
             if (vehicle.distanceToStopIntersection() <= 5) {
-                intersection.addWaitingCar(vehicle);
+                intersection.addWaitingcar(vehicle);
 
                 if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
                     vehicle.stop();
@@ -215,8 +220,7 @@ public class TraficManager {
                 vehicle.roll();
             }
 
-            // Assign new tasks if vehicle has reached all destinations
-            if (vehicle.isEndOfPath()) {
+            if (currentPath != null && currentPath.isEndOfPath(vehicle.getX(), vehicle.getY())) {
                 assignTasksToIdleVehicles(3);
             }
         }
