@@ -1,9 +1,14 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.LayoutManager;
 
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.Border;
 
 import model.Intersection;
 
@@ -11,16 +16,19 @@ public class IntersectionView extends JPanel {
     Intersection intersection;
 
     public IntersectionView(Intersection intersection) {
+        setLayout(new BorderLayout());
         this.intersection = intersection;
+        setBackground(Color.DARK_GRAY);
+        setBorder(BorderFactory.createLineBorder(Color.black));
+        JLabel label = new JLabel(intersection.getId() + "");
+        add(label, BorderLayout.CENTER);
+
     }
 
     @Override
-    protected void paintComponent(Graphics gc){
+    protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        gc.setColor(Color.GRAY);
-gc.drawRect((int)intersection.getX(), (int)intersection.getY(), 150, 150);
 
     }
 
-    
 }

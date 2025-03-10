@@ -16,7 +16,8 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
-    public final int LANE_WIDTH = 75;// width of the lane
+    public final int LANE_WIDTH = 30;// width of the lane
+    public boolean isVertical;// to know if the road will be placed vertically(for the view)
 
     /**
      * Constructs a road with specified attributes.
@@ -29,6 +30,7 @@ public class Road {
      * @param numLanes          The number of lanes on this road.
      * @param trafficLight      Indicates whether the road has a traffic light at
      *                          the end.
+     *
      */
     public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int maxSpeed,
             int numLanes, TrafficLight trafficLight) {
@@ -44,6 +46,7 @@ public class Road {
         endIntersection.addIncomingRoad(this);
 
         this.length = startIntersection.distanceTo(endIntersection);
+
     }
 
     public int getLANE_WIDTH() {
@@ -144,12 +147,34 @@ public class Road {
         return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
     }
 
-
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;  // Same reference
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj)
+            return true; // Same reference
+        if (obj == null || getClass() != obj.getClass())
+            return false;
         Road road = (Road) obj;
         return road.id == id;
+    }
+
+    /**
+     * @return if is the road vertical
+     */
+    public boolean isVertical() {
+        return this.startIntersection.getX() == this.getEndIntersection().getX();// indicates if the road is vertical
+    }
+
+    /**
+     * @return if is the road horizontal
+     */
+    public boolean isHorizontal() {
+        return this.startIntersection.getY() == this.getEndIntersection().getY();// indicates if the road is horizontal
+    }
+
+    /**
+     * @return returns the width of the road
+     */
+    public int getWidth() {
+        return numLanes * getLANE_WIDTH();
     }
 }
