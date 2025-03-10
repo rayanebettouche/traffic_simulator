@@ -7,7 +7,7 @@ package model;
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
-public class Road {
+public class Road implements Selectable {
     private int id; // Unique identifier for the road
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road
@@ -17,6 +17,7 @@ public class Road {
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
     public final int LANE_WIDTH = 75;// width of the lane
+    private boolean selected; // whether the road is selected
 
     /**
      * Constructs a road with specified attributes.
@@ -151,5 +152,29 @@ public class Road {
         if (obj == null || getClass() != obj.getClass()) return false;
         Road road = (Road) obj;
         return road.id == id;
+    }
+
+    /**
+     * Selects the road
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /**
+     * Deselects the road
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the road is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
     }
 }
