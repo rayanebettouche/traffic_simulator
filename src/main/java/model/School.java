@@ -19,9 +19,12 @@ public class School extends Buildings{
         this.length = length;
         this.x = x;
         this.y = y;
-        imagePath = "";
+        imagePath = "school.png";
     }
-
+    public School(int width, int length, int x, int y, int roadSide) {
+        this(width, length, x, y);
+        this.roadSide = roadSide;
+    }
     @Override
     public String getBuildingType() {
         return "School";

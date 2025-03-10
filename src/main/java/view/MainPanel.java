@@ -24,7 +24,6 @@ public class MainPanel extends JPanel {
             setLayout(new BorderLayout());
             JScrollPane mapScrole = new JScrollPane(map);
             JScrollPane stateScrole = new JScrollPane(statics);
-
             add(mapScrole, BorderLayout.CENTER);
             add(stateScrole, BorderLayout.EAST);
             map.setBorder(BorderFactory.createLineBorder(Color.GREEN));

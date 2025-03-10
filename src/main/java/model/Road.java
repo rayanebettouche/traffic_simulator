@@ -29,6 +29,7 @@ public class Road {
      * @param numLanes          The number of lanes on this road.
      * @param trafficLight      Indicates whether the road has a traffic light at
      *                          the end.
+     *
      */
     public Road(int id, String name, Intersection startIntersection, Intersection endIntersection, int maxSpeed,
             int numLanes, TrafficLight trafficLight) {
@@ -44,6 +45,7 @@ public class Road {
         endIntersection.addIncomingRoad(this);
 
         this.length = startIntersection.distanceTo(endIntersection);
+
     }
 
     public int getLANE_WIDTH() {
@@ -152,5 +154,26 @@ public class Road {
             return false;
         Road road = (Road) obj;
         return road.id == id;
+    }
+
+    /**
+     * @return if is the road vertical
+     */
+    public boolean isVertical() {
+        return this.startIntersection.getX() == this.getEndIntersection().getX();// indicates if the road is vertical
+    }
+
+    /**
+     * @return if is the road horizontal
+     */
+    public boolean isHorizontal() {
+        return this.startIntersection.getY() == this.getEndIntersection().getY();// indicates if the road is horizontal
+    }
+
+    /**
+     * @return returns the width of the road
+     */
+    public int getWidth() {
+        return numLanes * getLANE_WIDTH();
     }
 }
