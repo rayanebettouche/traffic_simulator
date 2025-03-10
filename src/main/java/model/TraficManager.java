@@ -134,7 +134,7 @@ public class TraficManager {
         return allPaths;
     }
 
-    private Map<Road, Road> Dijkstra(Road start, Road end) {
+    public Map<Road, Road> dijkstra(Road start, Road end) {
         Map<Intersection, Double> distance = new HashMap<>();
         Map<Intersection, Road> previous = new HashMap<>();
         Map<Road, Road> pathMap = new HashMap<>();
@@ -190,7 +190,7 @@ public class TraficManager {
     }
 
     public Path createPath(Point start, Point stop) {
-        Map<Road, Road> pathMap = Dijkstra(start.getRoad(), stop.getRoad());
+        Map<Road, Road> pathMap = dijkstra(start.getRoad(), stop.getRoad());
         List<Road> path = reconstructPath(pathMap, start.getRoad(), stop.getRoad());
         return new Path(start, stop, path);
     }
