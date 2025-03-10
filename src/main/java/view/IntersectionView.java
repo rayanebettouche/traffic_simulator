@@ -14,13 +14,23 @@ public class IntersectionView extends JPanel {
         this.intersection = intersection;
     }
 
+    public Intersection getIntersection() {
+        return intersection;
+    }
+
     @Override
-    protected void paintComponent(Graphics gc){
+    protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        gc.setColor(Color.GRAY);
-gc.drawRect((int)intersection.getX(), (int)intersection.getY(), 150, 150);
+        if (!intersection.isSelected()){
+            gc.setColor(Color.GRAY);
+        }
+        else{
+            gc.setColor(Color.RED);
+        }
+        gc.drawRect((int) intersection.getX(), (int) intersection.getY(), 150, 150);
 
     }
 
     
+
 }
