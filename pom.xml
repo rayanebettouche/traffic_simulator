@@ -27,6 +27,20 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Mockito -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.3.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>5.3.1</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- other Dependencies -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -36,21 +50,8 @@
     </dependencies>
 
     <build>
-        <!-- Ensure the resources are copied to target/classes -->
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <includes>
-                    <include>**/*.png</include>  <!-- Include PNG files -->
-                    <include>**/*.jpg</include>  <!-- Include JPG files if needed -->
-                    <include>**/*.gif</include>  <!-- Include GIF files if needed -->
-                    <!-- Add other image formats if necessary -->
-                </includes>
-            </resource>
-        </resources>
-
         <plugins>
-            <!-- Maven Compiler Plugin -->
+            <!-- Maven plugins -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
