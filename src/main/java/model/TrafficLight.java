@@ -47,10 +47,10 @@ public class TrafficLight {
         * @param greenDuration  Duration of green light in milliseconds
         * @param yellowDuration Duration of yellow light in milliseconds
         */
-        public Light(SignalType type, int id, Road road, int redDuration, int greenDuration, int yellowDuration) {
+        public Light(SignalType type, int redDuration, int greenDuration, int yellowDuration) {
             this.type = type;
-            this.id = id;
-            this.road = road;
+            //this.id = id;
+            //this.road = road;
             this.redDuration = redDuration;
             this.greenDuration = greenDuration;
             this.yellowDuration = yellowDuration;
