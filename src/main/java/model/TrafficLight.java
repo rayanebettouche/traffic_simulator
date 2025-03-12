@@ -20,6 +20,7 @@ public class TrafficLight {
 
     private int id; // Traffic light ID
     private Road road; // Associated road
+
     private LightState currentState; // Current traffic light state
     private int redDuration; // Duration of red light (milliseconds)
     private int greenDuration; // Duration of green light (milliseconds)
@@ -106,4 +107,13 @@ public class TrafficLight {
     public void stopTrafficLight() {
         timer.cancel();
     }
+
+    public Road getRoad() {
+        return road;
+    }
+
+    public void setRoad(Road road) {
+        this.road = road;
+    }
+
 }

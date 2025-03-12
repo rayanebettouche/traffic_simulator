@@ -5,10 +5,17 @@ import model.Road;
 import model.Point;
 import java.io.*;
 import java.lang.reflect.Array;
+import java.rmi.server.RMIClassLoaderSpi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.awt.*;
 
+import model.Vehicules.Ambulance;
+import model.Vehicules.Car;
+import model.Vehicules.Motorcycle;
+import model.Vehicules.SportCar;
+import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 
 /*Based on wenxiang's idea, I've reconstructed the map.
@@ -36,9 +43,9 @@ public class CityMap {
 
     }
 
-    public CityMap(int width, int max_width, int height, int max_height) {
+    public CityMap(int width, int height) {
         this();
-        genearte_city(width, max_width, height, max_height);
+        genearte_city(width, height);
     }
 
     /*
@@ -129,96 +136,20 @@ public class CityMap {
         return buildings;
     }
 
-    /*
-     * public static CityMap makeExample() {
-     * CityMap cityMap = new CityMap();
-     * try {
-     * BufferedReader br = new BufferedReader(new
-     * FileReader("src/main/resources/citymap.txt"));
-     * String line;
-     * boolean readingIntersections = false;
-     * boolean readingRoads = false;
-     * boolean readingPoints = false;
-     * 
-     * // Get the infromation of the txt
-     * while ((line = br.readLine()) != null) {
-     * line = line.trim();
-     * if (line.isEmpty() || line.startsWith("#")) {
-     * if (line.startsWith("# Intersections")) {
-     * readingIntersections = true;
-     * readingRoads = false;
-     * readingPoints = false;
-     * } else if (line.startsWith("# Roads")) {
-     * readingIntersections = false;
-     * readingRoads = true;
-     * readingPoints = false;
-     * } else if (line.startsWith("# Points")) {
-     * readingIntersections = false;
-     * readingRoads = false;
-     * readingPoints = true;
-     * }
-     * continue;
-     * }
-     * 
-     * String[] parts = line.split("\\s+");
-     * if (readingIntersections) {
-     * // Intersection: ID Name X Y
-     * int id = Integer.parseInt(parts[0]);
-     * String name = parts[1];
-     * double x = Double.parseDouble(parts[2]);
-     * double y = Double.parseDouble(parts[3]);
-     * cityMap.addIntersection(new Intersection(id, name, x, y));
-     * 
-     * } else if (readingRoads) {
-     * // Road: ID Name Start_ID End_ID MaxSpeed Lanes Length TrafficLight
-     * int id = Integer.parseInt(parts[0]);
-     * String name = parts[1];
-     * int startId = Integer.parseInt(parts[2]);//Startintersection
-     * int endId = Integer.parseInt(parts[3]); // Endintersection
-     * int maxSpeed = Integer.parseInt(parts[4]); //Speed
-     * int numLanes = Integer.parseInt(parts[5]);// Lanes
-     * double length = Double.parseDouble(parts[6]); // Length
-     * boolean hasTrafficLight = Boolean.parseBoolean(parts[7]); // Lights
-     * 
-     * Intersection start = cityMap.findIntersectionByid(startId);
-     * Intersection end = cityMap.findIntersectionByid(endId);
-     * if (start != null && end != null) {
-     * Road road = new Road(id, name, start, end, maxSpeed, numLanes,
-     * hasTrafficLight);
-     * cityMap.addRoad(road);
-     * }
-     * 
-     * } else if (readingPoints) {
-     * // Point: ID X Y Road_ID
-     * int id = Integer.parseInt(parts[0]); // id
-     * double x = Double.parseDouble(parts[1]);
-     * double y = Double.parseDouble(parts[2]);
-     * int roadId = Integer.parseInt(parts[3]); // Road
-     * 
-     * Road road = cityMap.findRoadById(roadId);
-     * if (road != null) {
-     * cityMap.addStoppoint(new Point(id, x, y, road));
-     * }
-     * }
-     * }
-     * br.close();
-     * } catch (IOException e) {
-     * e.printStackTrace();
-     * }
-     * return cityMap;
-     * }
-     */
-
-    public ArrayList<Integer> generate_Y_positions(int height, int maxHeight, int spacing) {
-        ArrayList<Integer> Y_positions = new ArrayList<>();
+    public ArrayList<Rectangle> generate_Y_positions(int width, int height) {
+        ArrayList<Rectangle> Y_positions = new ArrayList<>();
         int acc = 0;
+        Random random = new Random();
         // Générer les positions Y avec un espacement uniforme
         while (true) {
-            if (acc + spacing < height) {
-                Y_positions.add(acc);
-                acc += 150 + spacing;
+            int rand = random.nextInt(100, 350);
+            int nblanes = random.nextInt(1, 4);
+            int Road_height = nblanes * Road.LANE_WIDTH;
+            if (acc + rand < height) {
+                Y_positions.add(new Rectangle(0, acc, width, Road_height));
+                acc += rand + Road_height;
             } else {
-                Y_positions.add(height - 60);
+                Y_positions.add(new Rectangle(0, height - nblanes * Road.LANE_WIDTH, width, Road_height));
                 break;
             }
 
@@ -226,43 +157,88 @@ public class CityMap {
         return Y_positions;
     }
 
-    public ArrayList<Integer> generate_X_positions(int width, int maxWidth, int spacing) {
-        ArrayList<Integer> X_positions = new ArrayList<>();
+    public ArrayList<Rectangle> generate_X_positions(int width, int height) {
+        ArrayList<Rectangle> X_positions = new ArrayList<>();
         int acc = 0;
-        // Générer les positions X avec un espacement uniforme
+        Random random = new Random();
+        // Générer les positions Y avec un espacement uniforme
         while (true) {
-            if (acc + spacing < width) {
-                X_positions.add(acc);
-                acc += 150 + spacing;
+            int rand = random.nextInt(100, 300);
+            int nblanes = random.nextInt(1, 3);
+            int Road_width = nblanes * Road.LANE_WIDTH;
+            if (acc + rand < width) {
+                X_positions.add(new Rectangle(acc, 0, Road_width, height));
+                acc += rand + Road_width;
             } else {
-                X_positions.add(width - 60);
+                X_positions.add(new Rectangle(0, height - nblanes * Road.LANE_WIDTH, width, Road_width));
                 break;
             }
+
         }
         return X_positions;
     }
 
-    ArrayList<int[]> generate_positions(int width, int maxwidth, int height, int maxHeight) {
-        ArrayList<int[]> positions = new ArrayList<>();
-        for (int X_position : generate_X_positions(width, maxwidth, 60)) {
-            for (int Y_position : generate_Y_positions(height, maxHeight, 60)) {
-                int[] position = new int[2];
-                position[0] = X_position;
-                position[1] = Y_position;
-                positions.add(position);
-            }
-        }
-        return positions;
-    }
-
-    void generate_Intersections(int width, int maxwidth, int height, int maxHeight) {
+    void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
         this.intersections = new ArrayList<>();
-        for (int[] coordonne : generate_positions(width, maxwidth, height, maxHeight)) {
-            Intersection intersection = new Intersection(id, "INTERSECTION" + id, coordonne[0], coordonne[1]);
-            intersections.add(intersection);
-            id++;
+        this.roads = new ArrayList<>();
+        ArrayList<Rectangle> horizontal_roads = generate_Y_positions(width, height);
+        ArrayList<Rectangle> vertical_roads = generate_X_positions(width, height);
+        Intersection lastIntersection = null;
+        for (Rectangle rect : horizontal_roads) {
+            int numlanes = (int) rect.getHeight() / Road.LANE_WIDTH;
+            lastIntersection = null;
+            for (Rectangle rect2 : vertical_roads) {
+                if (rect.intersects(rect2)) {
+                    Rectangle intersection = rect.intersection(rect2);
+                    Intersection intersection2 = new Intersection(id, "intersction" + id, intersection.x,
+                            intersection.y);
+                    intersections.add(intersection2);
+                    if (lastIntersection != null) {
+                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                new TrafficLight(id, null, 30, 5, 30));
+                        roads.add(road);
+                        road.getTrafficLight().setRoad(road);
+                        lastIntersection.addOutgoingRoad(road);
+                        intersection2.addIncomingRoad(road);
+                    }
+                    lastIntersection = intersection2;
+                    id++;
+                }
+            }
         }
+        for (Rectangle rect : vertical_roads) {
+            int numlanes = (int) rect.getWidth() / Road.LANE_WIDTH;
+            lastIntersection = null;
+            for (Rectangle rect2 : horizontal_roads) {
+                if (rect.intersects(rect2)) {
+                    Rectangle intersection = rect.intersection(rect2);
+                    Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
+                    if (lastIntersection != null) {
+                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                new TrafficLight(id, null, 30, 5, 30));
+                        roads.add(road);
+                        road.getTrafficLight().setRoad(road);
+                        lastIntersection.addOutgoingRoad(road);
+                        intersection2.addIncomingRoad(road);
+                    }
+                    lastIntersection = intersection2;
+                    id++;
+                }
+            }
+        }
+
+    }
+
+    Intersection getIntersection(int x, int y) {
+        if (intersections == null)
+            return null;
+        for (Intersection intersection : intersections) {
+            if (intersection.getX() == x && intersection.getY() == y) {
+                return intersection;
+            }
+        }
+        return null;
 
     }
 
@@ -300,36 +276,6 @@ public class CityMap {
         nextIntersection[0] = closest_horizontal_Intersection;
         nextIntersection[1] = closest_vertical_intersection;
         return nextIntersection;
-    }
-
-    public void generate_Roads() {
-        int id = 0;
-        if (intersections == null)
-            return;
-        if (roads == null) {
-            roads = new ArrayList<>();
-        }
-        for (Intersection intersection : intersections) {
-
-            id += 2;
-            Intersection[] nexIntersections = get_next_Intersections(intersection);
-
-            if (nexIntersections[0] != null) {
-                Road road1 = new Road(id - 1, "ROAD" + (id - 1), intersection, nexIntersections[0], 50, 2, null);
-                TrafficLight trafficLight = new TrafficLight(id - 1, road1, 30, 30, 5);
-                road1.setTrafficLight(trafficLight);
-                roads.add(road1);
-                ;
-
-            }
-            if (nexIntersections[1] != null) {
-                Road road2 = new Road(id, "ROAD" + id, intersection, nexIntersections[1], 50, 2, null);
-                TrafficLight trafficLight2 = new TrafficLight(id, road2, 30, 30, 5);
-                road2.setTrafficLight(trafficLight2);
-                roads.add(road2);
-            }
-
-        }
     }
 
     public void generate_buildings() {
@@ -373,10 +319,43 @@ public class CityMap {
         }
     }
 
-    public void genearte_city(int width, int max_width, int height, int max_height) {
-        generate_Intersections(width, max_width, height, max_height);
-        generate_Roads();
+    void generate_Vehicles(int nb_roads) {
+        Random random = new Random();
+        Vehicles vehicles = null;
+        for (Road road : roads) {
+            for (int i = 0; i < 3; i++) {
+                int rand = random.nextInt(5);
+
+                switch (rand) {
+                    case 0:
+                        vehicles = new Car(road);
+                        break;
+                    case 1:
+                        vehicles = new Ambulance(road);
+                        break;
+                    case 2:
+                        vehicles = new SportCar(road);
+                        break;
+                    case 3:
+                        vehicles = new Motorcycle(road);
+                        break;
+                    case 4:
+                        vehicles = new Truck(road);
+                        break;
+                    default:
+                        break;
+                }
+                this.vehicles.add(vehicles);
+            }
+        }
+
+    }
+
+    public void genearte_city(int width, int height) {
+        generate_Intersections_and_Roads(width, height);
         generate_buildings();
+        System.out.println("le nombre de routes genere est ;" + roads.size());
+        System.out.println("le nombre d inetrsectoins est :" + intersections.size());
         System.out.println("le nombre de buildings generes " + buildings.size());
     }
 

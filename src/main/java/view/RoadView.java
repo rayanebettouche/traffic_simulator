@@ -8,13 +8,15 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 
 import model.Road;
+import model.Vehicules.Vehicles;
 
 public class RoadView extends JPanel {
     private Road road;
+    
 
     public RoadView(Road road) {
         this.road = road;
-        setSize(new Dimension(road.getNumLanes() * road.LANE_WIDTH, (int) road.getLength()));
+        setSize(new Dimension(road.getNumLanes() * Road.LANE_WIDTH, (int) road.getLength()));
         if (road.isHorizontal()) {
             setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
                     (int) road.getStartIntersection().getY(), (int) road.getLength(), (int) road.getWidth());
@@ -30,6 +32,7 @@ public class RoadView extends JPanel {
         repaint();
     }
 
+    
     public Road getRaod() {
         return road;
     }

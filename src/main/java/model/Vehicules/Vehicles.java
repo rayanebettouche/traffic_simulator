@@ -8,6 +8,7 @@ import utils.Direction;
 public abstract class Vehicles {
     // Vehicle dimensions
     protected double width;
+
     protected double length;
 
     // Vehicle position
@@ -179,6 +180,22 @@ public abstract class Vehicles {
         this.path = path;
     }
 
+    public double getLength() {
+        return length;
+    }
+
+    public void setLength(double length) {
+        this.length = length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double width) {
+        this.width = width;
+    }
+
     public boolean isEndOfPath() {
         return path.isEndOfPath(x, y);
     }
@@ -200,6 +217,14 @@ public abstract class Vehicles {
         return distanceToEndRoad() <= length;
     }
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
     /**
      * Changes the current road of the vehicle
      * 
@@ -216,7 +241,7 @@ public abstract class Vehicles {
                 + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
     }
 
-        /*
+    /*
      * For the car go straight
      */
     public boolean isGoingStraight() {
@@ -228,9 +253,9 @@ public abstract class Vehicles {
      */
     public boolean TurnLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
-               (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
-               (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
-               (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
+                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+                (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
     }
 
     /*
@@ -245,9 +270,9 @@ public abstract class Vehicles {
      */
     public boolean isComingFromRight(Vehicles other) {
         return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
-               (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
-               (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
-               (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+                (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
+                (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
+                (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
     }
 
 }

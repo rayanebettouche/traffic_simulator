@@ -19,7 +19,7 @@ public class School extends Buildings{
         this.length = length;
         this.x = x;
         this.y = y;
-        imagePath = "school.png";
+        imagePath = "/school.png";
     }
     public School(int width, int length, int x, int y, int roadSide) {
         this(width, length, x, y);

@@ -16,7 +16,8 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
-    public final int LANE_WIDTH = 30;// width of the lane
+
+    public static int LANE_WIDTH = 40;// width of the lane
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
 
     /**
@@ -176,5 +177,9 @@ public class Road {
      */
     public int getWidth() {
         return numLanes * getLANE_WIDTH();
+    }
+
+    public void setLength(double length) {
+        this.length = length;
     }
 }

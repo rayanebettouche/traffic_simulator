@@ -13,6 +13,8 @@ public class Intersection {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of the intersection on a 2D plane
+   
+
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
@@ -219,5 +221,12 @@ public class Intersection {
      */
     public List<Vehicles> getWaitingcar() {
         return waitingcar;
+    }
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
 }

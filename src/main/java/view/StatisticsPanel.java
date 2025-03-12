@@ -9,6 +9,7 @@ import javax.swing.JComboBox;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 import model.Statistics;
@@ -25,6 +26,7 @@ class StatisticsPanel extends JPanel {
     private JLabel averageWaitLabel;
     private JLabel trafficJamLabel;
     private JLabel roadTraversalTimeLabel;
+    private JScrollPane scrollPane;
 
     /**
      * Constructs a StatisticsPanel with the given statistics
@@ -94,5 +96,13 @@ class StatisticsPanel extends JPanel {
         JLabel label = new JLabel();
         label.setBorder(new EmptyBorder(5, 0, 5, 0));
         return label;
+    }
+    public JScrollPane getScrollPane() {
+        if (scrollPane == null) {
+            scrollPane = new JScrollPane(this);
+            scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        }
+        return scrollPane;
     }
 }
