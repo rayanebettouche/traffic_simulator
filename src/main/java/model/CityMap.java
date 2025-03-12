@@ -28,6 +28,7 @@ public class CityMap {
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
     private List<Vehicles> vehicles;
+
     private List<Buildings> buildings; // list of buildings
 
     /*
@@ -349,6 +350,10 @@ public class CityMap {
             }
         }
 
+    }
+
+    public List<Vehicles> getVehicles() {
+        return vehicles;
     }
 
     public void genearte_city(int width, int height) {
