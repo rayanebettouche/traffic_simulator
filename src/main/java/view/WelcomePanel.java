@@ -78,7 +78,7 @@ public class WelcomePanel extends JPanel {
      */
     private void loadGame() {
         System.out.println("Load Game");
-        /**CityMap loadedMap = Save.load();
+        CityMap loadedMap = Save.load();
         Statistics statistics = new Statistics();
         if (loadedMap != null) {
             System.out.println("Game loaded successfully");
@@ -90,6 +90,6 @@ public class WelcomePanel extends JPanel {
             }
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
-        }*/
+        }
     }
 }

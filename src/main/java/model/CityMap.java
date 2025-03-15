@@ -16,7 +16,7 @@ import model.Vehicules.Vehicles;
  *List of intersections and roads
  *and a list of stop point for the car */
 
-public class CityMap {
+public class CityMap implements Serializable {
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
