@@ -16,6 +16,7 @@ public class Intersection {
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
+    private TrafficlightManager trafficlightManager; // the trafficlightManager
 
     /**
      * Constructs an intersection with a given ID and name.
@@ -168,6 +169,14 @@ public class Intersection {
             }
         }
         return height;
+    }
+
+    public TrafficlightManager getTrafficlightManager(){
+        return trafficlightManager;
+    }
+
+    public void setTrafficlightManager(TrafficlightManager manager){
+        this.trafficlightManager = manager;
     }
 
     /*
