@@ -62,6 +62,15 @@ public class WelcomePanel extends JPanel {
      */
     private void startNewGame() {
         System.out.println("Start New Game");
+
+        Statistics statistics = new Statistics();
+
+        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (topFrame != null) {
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+            topFrame.revalidate();
+            topFrame.repaint();
+        }
     }
 
     /**
