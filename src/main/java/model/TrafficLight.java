@@ -114,6 +114,28 @@ public class TrafficLight {
         public SignalType getType(){
             return this.type;
         }
+
+        /*
+         * set the state at the start
+         */
+        public void setInitialState(LightState state) {
+            timer.cancel(); //stop the old timer 
+            timer = new Timer(); // creat a new timer 
+            this.currentState = state;
+            long delay = 0;
+            switch (state) {
+                case RED:
+                    delay = redDuration;
+                    break;
+                case GREEN:
+                    delay = greenDuration;
+                    break;
+                case YELLOW:
+                    delay = yellowDuration;
+                    break;
+            }
+            scheduleNextState(delay);
+        }
     }
  
     /*
@@ -148,6 +170,12 @@ public class TrafficLight {
      * This should be called when the simulation ends to release resources.
      */
     public void stopTrafficLight() {
+        for (Light light : lights) {
+            light.stopTimer();
+        }
+    }
+
+    public void stopTimer(){
         timer.cancel();
     }
 }
