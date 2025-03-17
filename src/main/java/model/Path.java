@@ -52,9 +52,10 @@ public class Path {
         return null;
     }
 
-    /**
-     * Advances to the next road segment in the path.
-     */
+    public int getActualPathIndex() {
+        return actualPathIndex;
+    }
+
     public void nextPath() {
         if (actualPathIndex < path.size() - 1) {
             actualPathIndex++;

@@ -133,6 +133,9 @@ public abstract class Vehicles {
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
         int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
 
+        
+
+        // let the car move
         x += dx * speed;
         y += dy * speed;
     }
@@ -256,5 +259,46 @@ public abstract class Vehicles {
         currentRoad = road;
         x = currentRoad.getStartIntersection().getX();
         y = currentRoad.getStartIntersection().getY();
+        speedSignBoard = currentRoad.getMaxSpeed();  // Met à jour la limite de vitesse selon la route
     }
+
+    public double distanceToStopIntersection() {
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
+                + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    }
+
+    /*
+     * Check if the vehicle is going straight
+     */
+    public boolean isGoingStraight() {
+        return turnDirection == currentDirection;
+    }
+
+    /*
+     * Check if the vehicle is turning left
+     */
+    public boolean TurnLeft() {
+        return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
+               (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+               (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+               (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
+    }
+
+    /*
+     * Check if the vehicle has priority (ambulance)
+     */
+    public boolean AmbulanceVehicle() {
+        return this instanceof Ambulance;
+    }
+
+    /*
+     * Check if there is another vehicle coming from the right
+     */
+    public boolean isComingFromRight(Vehicles other) {
+        return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
+               (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
+               (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
+               (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+    }
+
 }

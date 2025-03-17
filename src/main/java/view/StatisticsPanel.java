@@ -1,14 +1,17 @@
 package view;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.util.List;
 
-import javax.swing.JComboBox;
+import javax.swing.JFrame;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import model.Statistics;
@@ -35,9 +38,12 @@ class StatisticsPanel extends JPanel {
         super();
         this.statistics = statistics;
 
+        setBackground(new Color(45, 59, 80)); 
+
         // Title label
         JLabel title = new JLabel("Statistics");
         title.setFont(new Font("Arial", Font.BOLD, 40));
+        title.setForeground(Color.WHITE);
         title.setAlignmentX(CENTER_ALIGNMENT);
         title.setBorder(new EmptyBorder(10, 20, 20, 10));
         setLayout(new BorderLayout());
@@ -47,15 +53,16 @@ class StatisticsPanel extends JPanel {
         JPanel statsPanel = new JPanel();
         statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
         statsPanel.setBorder(new EmptyBorder(10, 20, 20, 10));
+        statsPanel.setBackground(new Color(52, 73, 95));
 
         // Initialize labels with padding
-        averageDistanceLabel = createLabelWithPadding();
-        averageTravelTimeLabel = createLabelWithPadding();
-        fuelConsumptionLabel = createLabelWithPadding();
-        averageSpeedLabel = createLabelWithPadding();
-        averageWaitLabel = createLabelWithPadding();
-        trafficJamLabel = createLabelWithPadding();
-        roadTraversalTimeLabel = createLabelWithPadding();
+        averageDistanceLabel = createStyledLabel();
+        averageTravelTimeLabel = createStyledLabel();
+        fuelConsumptionLabel = createStyledLabel();
+        averageSpeedLabel = createStyledLabel();
+        averageWaitLabel = createStyledLabel();
+        trafficJamLabel = createStyledLabel();
+        roadTraversalTimeLabel = createStyledLabel();
 
         // Add labels to the statPanel
         statsPanel.add(averageDistanceLabel);
@@ -67,6 +74,20 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(roadTraversalTimeLabel);
 
         add(statsPanel, BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
+        buttonPanel.setBackground(new Color(45, 59, 80));
+
+        JButton menuButton = new JButton("Menu");
+        menuButton.setFont(new Font("Arial", Font.BOLD, 15));
+        menuButton.setPreferredSize(new Dimension(200, 40));
+        menuButton.setBackground(Color.YELLOW);
+        menuButton.setForeground(Color.BLACK);
+        menuButton.addActionListener(e -> returnToMenu());
+
+        buttonPanel.add(menuButton);
+        add(buttonPanel, BorderLayout.SOUTH);
 
         updateStatistics();
     }
@@ -82,17 +103,40 @@ class StatisticsPanel extends JPanel {
         averageWaitLabel.setText("Average Waiting Time: " + statistics.getAverageWaitingTime());
         
         List<String> trafficJamRoads = statistics.getTrafficJamRoads();
-        trafficJamLabel.setText("<html>" + "Traffic jam roads:" + String.join("<br>", trafficJamRoads) + "</html>");
+        if (trafficJamRoads.isEmpty()) {
+            trafficJamLabel.setText("No Traffic Jams");
+        } else {
+            StringBuilder html = new StringBuilder("<html><b> Traffic Jam Roads:</b><br>");
+            for (String road : trafficJamRoads) {
+                html.append("• ").append(road).append("<br>");
+            }
+            html.append("</html>");
+            trafficJamLabel.setText(html.toString());
+        }
     }
 
     /**
-     * Creates a JLabel with padding
+     * Creates a styled JLabel for displaying statistics
      *
-     * @return a new JLabel instance
+     * @return a formatted JLabel instance
      */
-    private JLabel createLabelWithPadding() {
+    private JLabel createStyledLabel() {
         JLabel label = new JLabel();
-        label.setBorder(new EmptyBorder(5, 0, 5, 0));
+        label.setFont(new Font("Arial", Font.PLAIN, 15));
+        label.setForeground(Color.WHITE);
+        label.setBorder(new EmptyBorder(10, 0, 10, 0));
         return label;
+    }
+
+    /**
+     * Returns to the menu
+     */
+    private void returnToMenu() {
+        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (topFrame != null) {
+            topFrame.setContentPane(new WelcomePanel());
+            topFrame.revalidate();
+            topFrame.repaint();
+        }
     }
 }
