@@ -4,6 +4,7 @@ import model.Intersection;
 import model.Path;
 import model.Road;
 import model.Selectable;
+import model.TrafficLight;
 import utils.Direction;
 
 public abstract class Vehicles implements Selectable {
@@ -46,8 +47,8 @@ public abstract class Vehicles implements Selectable {
     private boolean selected; // whether the vehicle is selected
 
     /**
-     * Activates following mode for a given vehicle
-     * 
+     * Activates following mode for a given vehicle.
+     *
      * @param vehicle The vehicle to follow
      */
     public void setFollowVehicles(Vehicles vehicle, Path path) {
@@ -57,7 +58,7 @@ public abstract class Vehicles implements Selectable {
     }
 
     /**
-     * Deactivates following mode
+     * Deactivates following mode.
      */
     public void desactiveFollowVehicles() {
         followMode = false;
@@ -72,8 +73,8 @@ public abstract class Vehicles implements Selectable {
 
     /**
      * Moves the vehicle forward considering constraints
-     * (speed limit, followed vehicle, etc.)
-     * 
+     * (speed limit, followed vehicle, intersections, etc.).
+     *
      * @return true if movement was performed
      */
     public boolean roll() {
@@ -90,8 +91,9 @@ public abstract class Vehicles implements Selectable {
     }
 
     /**
-     * Moves the vehicle according to its current direction
-     * 
+     * Moves the vehicle according to its path while considering intersections
+     * and road transitions.
+     *
      * @param speed Movement speed
      */
     protected void move(double speed) {
@@ -99,34 +101,36 @@ public abstract class Vehicles implements Selectable {
             return;
 
         double distanceToStop, deltaX, deltaY;
-        if (path.getActualRoad() == path.getStopPoint().getRoad()) {
-            deltaX = path.getStopPoint().getX() - x;
-            deltaY = path.getStopPoint().getY() - y;
-            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        Road actualRoad = path.getActualRoad();
 
-            // if the car arrived
-            if (distanceToStop < speed) {
-                x = path.getStopPoint().getX();
-                y = path.getStopPoint().getY();
+        if (actualRoad == null)
+            return; // No road, vehicle should stop
+
+        Intersection nextIntersection = actualRoad.getEndIntersection();
+
+        deltaX = nextIntersection.getX() - x;
+        deltaY = nextIntersection.getY() - y;
+        distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+        // Check if the vehicle is near an intersection
+        if (distanceToStop < speed) {
+            x = nextIntersection.getX();
+            y = nextIntersection.getY();
+
+            if (!canProceedThroughIntersection(nextIntersection)) {
                 stop();
                 return;
             }
-        } else {
-            deltaX = path.getActualRoad().getStartIntersection().getX() - x;
-            deltaY = path.getActualRoad().getStartIntersection().getY() - y;
-            distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);// calcul the distance between this point and
-                                                                          // next point
 
-            // if the car arrived at the end of the road and more speed than the distance to
-            // the next point
-            if (distanceToStop < speed) {
-                x = path.getStopPoint().getX();
-                y = path.getStopPoint().getY();
-                changeRoad(path.getNextRoad());
+            // Move to the next road
+            Road nextRoad = path.getNextRoad();
+            if (nextRoad != null) {
+                changeRoad(nextRoad);
                 path.nextPath();
-                speed = speed - distanceToStop;
-                return;
+            } else {
+                stop();
             }
+            return;
         }
 
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
@@ -140,8 +144,23 @@ public abstract class Vehicles implements Selectable {
     }
 
     /**
-     * Stops the vehicle
+     * Determines if the vehicle can pass through an intersection.
+     * Checks for traffic lights and priority rules.
+     *
+     * @param intersection The intersection the vehicle is approaching
+     * @return True if the vehicle can proceed, false otherwise
      */
+    public boolean canProceedThroughIntersection(Intersection intersection) {
+        TrafficLight trafficLight = currentRoad.getTrafficLight();
+
+        if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
+            return false; // Stop at red light
+        }
+
+        intersection.addWaitingcar(this);
+        return intersection.canMove(this);
+    }
+
     public void stop() {
         speed = 0;
     }
@@ -263,27 +282,26 @@ public abstract class Vehicles implements Selectable {
     }
 
     /**
-     * Gets the distance to another vehicle
-     * 
-     * @param vehicle The vehicle to get the distance to
-     * @return The distance to the other vehicle
+     * Determines if the vehicle is turning left.
      */
-    public double distanceTo(Vehicles vehicle) {
-        return Math.sqrt(Math.pow(vehicle.getX() - x, 2) + Math.pow(vehicle.getY() - y, 2));
+    public boolean isTurningLeft() {
+        return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
+                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+                (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
     }
 
     /**
-     * Checks if the vehicle is at the end of the road
-     * 
-     * @return true if the vehicle is at the end of the road
+     * Determines if the vehicle is an ambulance (emergency vehicle).
      */
-    public boolean isEndOfRoad() {
-        return distanceToEndRoad() <= length;
+    public boolean isAmbulanceVehicle() {
+        return this instanceof Ambulance;
     }
 
+
     /**
-     * Changes the current road of the vehicle
-     * 
+     * Changes the current road of the vehicle.
+     *
      * @param road New road
      */
     public void changeRoad(Road road) {
