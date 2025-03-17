@@ -8,10 +8,11 @@ import java.util.List;
 import javax.swing.JComponent;
 
 import model.CityMap;
+import model.TraficManager;
 import model.Intersection;
+import model.Path;
 import model.Road;
 import model.Selectable;
-import model.TraficManager;
 import model.Vehicules.Vehicles;
 import view.IntersectionView;
 import view.RoadView;
@@ -32,9 +33,13 @@ public class Selector {
     private boolean isMultiSelection = false; // Indicates if multiple items are selected
     private List<Selectable> selectedItems; // List of selected items
 
+    TraficManager m;
+
     // Constructor for the Selector class
     public Selector(CityMap city) {
         this.city = city; // Initialize the city map
+         
+        m = new TraficManager();
     }
 
     // Creates a mouse listener for a given component
@@ -91,8 +96,8 @@ public class Selector {
             if (type == typeSelected && type == SELECTABLE.INTERSECTION && selectedItems.size() == 1 && !selectedItems.get(0).equals(selectable)) {
                 Intersection start = ((IntersectionView) selectedItems.get(0)).getIntersection();
                 Intersection end = ((IntersectionView) selectable).getIntersection();
-                List<Road> roads = dijkstra(start, end); // Find roads between intersections
-                selectedItems.addAll(roads); // Add found roads
+                Path path = m.getShortestPath(start, end); // Find roads between intersections
+                selectedItems.addAll(path.getPath()); // Add found roads
                 isMultiSelection = true; // Set multi-selection flag
             }
             else {
