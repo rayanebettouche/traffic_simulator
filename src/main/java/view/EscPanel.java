@@ -29,7 +29,7 @@ public class EscPanel extends JPanel{
         // button
         addButton("Resume", e -> resume());
         addButton("Save", e -> save());
-        addButton("Setting", null);
+        addButton("Setting", e -> mapEditor());
         addButton("Quit", e -> System.exit(0));
 
         
@@ -92,5 +92,13 @@ public class EscPanel extends JPanel{
             revalidate();
             repaint();
         }).start();
+    }
+
+    private void mapEditor() {
+        JFrame editorFrame = new JFrame("Map Editor");
+        editorFrame.setSize(1225, 850);
+        editorFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        editorFrame.add(new MapEditorPanel(cityMap));
+        editorFrame.setVisible(true);
     }
 }
