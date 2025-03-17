@@ -17,6 +17,8 @@ public class Intersection {
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
 
+    private int weight; // represents probability to be attributed as a target intersection.
+
     /**
      * Constructs an intersection with a given ID and name.
      * 
@@ -56,8 +58,8 @@ public class Intersection {
      * @param other The intersection to calculate the distance to.
      * @return The distance between this intersection and the other.
      */
-    public double distanceTo(Intersection other) {
-        return Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+    public int distanceTo(Intersection other) {
+        return (int) Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
     }
 
     /**
@@ -177,15 +179,24 @@ public class Intersection {
         waitingcar.add(vehicle);
     }
 
+    /**
+     * Gets the weight of the intersection
+     * 
+     * @return weight of the car
+     */
+    public int getWeight() {
+        return weight;
+    }
+
     /*
      * pass the car
      */
     public void handlePriority() {
-        if(waitingcar.isEmpty()){ // if there is no car in the intersection
+        if (waitingcar.isEmpty()) { // if there is no car in the intersection
             return;
         }
-        for(Vehicles vehicle :new ArrayList<>(waitingcar)){ // for all the wait car
-            if(canMove(vehicle)){
+        for (Vehicles vehicle : new ArrayList<>(waitingcar)) { // for all the wait car
+            if (canMove(vehicle)) {
                 vehicle.roll();
                 waitingcar.remove(vehicle);
                 break;
@@ -198,16 +209,17 @@ public class Intersection {
      */
 
     public boolean canMove(Vehicles vehicle) {
-        for(Vehicles other : waitingcar){
-            if(other == vehicle) continue;
+        for (Vehicles other : waitingcar) {
+            if (other == vehicle)
+                continue;
 
-            if(other.AmbulanceVehicle() && !vehicle.AmbulanceVehicle()){ // the ambulance go first
+            if (other.isAmbulanceVehicle() && !vehicle.isAmbulanceVehicle()) { // the ambulance go first
                 return false;
             }
-            if(vehicle.isComingFromRight(other)){ // let the right car go first
+            if (vehicle.isComingFromRight(other)) { // let the right car go first
                 return false;
             }
-            if(vehicle.TurnLeft() && other.isGoingStraight()){ // let the straight car go first
+            if (vehicle.isTurningLeft() && other.isGoingStraight()) { // let the straight car go first
                 return false;
             }
         }

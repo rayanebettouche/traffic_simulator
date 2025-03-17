@@ -15,9 +15,8 @@ public class Road {
     private int maxSpeed; // Maximum speed limit on this road in km/h
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
-    private double length; // Length of the road in meters
-    public final int LANE_WIDTH = 30;// width of the lane
-    public boolean isVertical;// to know if the road will be placed vertically(for the view)
+    private int length; // Length of the road in meters
+    public final int LANE_WIDTH = 75;// width of the lane
 
     /**
      * Constructs a road with specified attributes.
@@ -94,7 +93,7 @@ public class Road {
      * 
      * @return The road length.
      */
-    public double getLength() {
+    public int getLength() {
         return length;
     }
 
