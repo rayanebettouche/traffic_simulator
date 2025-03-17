@@ -132,6 +132,8 @@ public abstract class Vehicles implements Selectable {
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
         int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
 
+        
+
         // let the car move
         x += dx * speed;
         y += dy * speed;
@@ -288,6 +290,7 @@ public abstract class Vehicles implements Selectable {
         currentRoad = road;
         x = currentRoad.getStartIntersection().getX();
         y = currentRoad.getStartIntersection().getY();
+        speedSignBoard = currentRoad.getMaxSpeed();  // Met à jour la limite de vitesse selon la route
     }
 
     public double distanceToStopIntersection() {
