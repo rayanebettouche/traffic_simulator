@@ -13,3 +13,6 @@
 ### Wenxiang
 
 ### Nicolas
+- Implémentation de `MapEditorPanel.java`
+- Ajout de `House.java`
+- Modification de `Save.java` pour que cela fonctionne correctement avec Serializable
