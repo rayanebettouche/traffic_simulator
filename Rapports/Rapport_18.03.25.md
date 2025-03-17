@@ -9,7 +9,9 @@
 - Modification de `TraficManager.java`
 
 ### Junyu
-
+- Implementation de `trafficlightmanager.java`
+- Modification de `trafficlight.java`
+- Commonce la logique de manage trafficlight
 ### Wenxiang
 
 ### Nicolas
