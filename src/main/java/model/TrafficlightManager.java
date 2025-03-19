@@ -1,0 +1,137 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import utils.Direction;
+
+
+/*
+ * Manager all the trafficlight in the intersection.
+ * Get all the trafficlight from the incoming road and manage thier time
+ */
+public class TrafficlightManager{
+
+    private Intersection intersection;// the intersection 
+
+    private List<TrafficLight> trafficLights; // the list of the trafficlights from the incoming road
+
+    /*
+     * creat the trafficlightmanager
+     */
+    public TrafficlightManager(Intersection intersection) {
+        this.intersection = intersection;
+        this.trafficLights = new ArrayList<>();
+        initializeTrafficLights();
+        intersection.setTrafficlightManager(this);
+    }
+
+    /*
+     * add all the trafficlight into the list
+     */
+    private void initializeTrafficLights(){
+        for(Road road : intersection.getIncomingRoads()){
+            if (road.hasTrafficLight()){
+                trafficLights.add(road.getTrafficLight());
+            }
+        }
+    }
+
+    /*
+     * get the list
+     */
+    public List<TrafficLight> getTrafficLights() {
+        return trafficLights;
+    }
+
+    /*
+     * get a direction from the incomingroad and set the different state
+     * set the direction chose and the direction inverse green 
+     * and the other is red , the light will change automatique
+     */
+    public void coordinateInitialState() {
+        List<Direction> availableDirections = new ArrayList<>();
+        //get all the direction
+        for (Road road : intersection.getIncomingRoads()) {
+            Direction d = road.getDirection();
+            if (!availableDirections.contains(d)) {
+                availableDirections.add(d);
+            }
+        }
+        
+        //if the incomingroad is null return
+        if(availableDirections.isEmpty()){
+            return;
+        }
+
+        //choose a direction random
+        Random random = new Random();
+        Direction chosen = availableDirections.get(randomnextInt(availableDirections.size()));
+
+        //use switch for the different situation
+        switch(chosen){
+            case NORTH:
+                //Set NORTH and SOUTH to green and other to red
+                for (Road road : intersection.getIncomingRoads()) {
+                    TrafficLight tl = road.getTrafficLight();
+                    if (tl != null) {
+                        if (road.getDirection() == Direction.NORTH || road.getDirection() == Direction.SOUTH) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                break;
+
+            case SOUTH:
+                //SET NORTH AND SOUTH to green
+                for (Road road : intersection.getIncomingRoads()) {
+                    TrafficLight tl = road.getTrafficLight();
+                    if (tl != null) {
+                        if (road.getDirection() == Direction.NORTH || road.getDirection() == Direction.SOUTH) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                break;
+
+            case EAST:
+                for (Road road : intersection.getIncomingRoads()) {
+                    TrafficLight tl = road.getTrafficLight();
+                    if (tl != null) {
+                        if (road.getDirection() == Direction.EAST || road.getDirection() == Direction.WEST) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                break;
+
+            case WEST:
+                for (Road road : intersection.getIncomingRoads()) {
+                    TrafficLight tl = road.getTrafficLight();
+                    if (tl != null) {
+                        if (road.getDirection() == Direction.EAST || road.getDirection() == Direction.WEST) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                break;
+
+            default:
+                //other situation
+                break;
+        }
+            
+        
+
+    }
+
+
+}

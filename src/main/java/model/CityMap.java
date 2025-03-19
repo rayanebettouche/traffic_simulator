@@ -22,6 +22,7 @@ public class CityMap {
     private List<Point> stopPoints;// list of stop points;
     private List<Vehicles> vehicles;
     private List<Buildings> buildings; // list of buildings
+    private List<TrafficlightManager> trafficlightManagers;
 
     /*
      * Constructs of the CityMap
@@ -265,6 +266,9 @@ public class CityMap {
         this.intersections = new ArrayList<>();
         for (int[] coordonne : generate_positions(width, maxwidth, height, maxHeight)) {
             Intersection intersection = new Intersection(id, "INTERSECTION" + id, coordonne[0], coordonne[1]);
+            TrafficlightManager manager = new TrafficligthManager(intersection);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
             intersections.add(intersection);
             id++;
         }
@@ -322,15 +326,14 @@ public class CityMap {
             if (nexIntersections[0] != null) {
                 Road road1 = new Road(id - 1, "ROAD" + (id - 1), intersection, nexIntersections[0], 50, 2, null);
                 TrafficLight trafficLight = new TrafficLight(id - 1, road1, 30, 30, 5);
-                road1.setTrafficLight(trafficLight);
+                road1.setTrafficLight(null);
                 roads.add(road1);
                 ;
 
             }
             if (nexIntersections[1] != null) {
                 Road road2 = new Road(id, "ROAD" + id, intersection, nexIntersections[1], 50, 2, null);
-                TrafficLight trafficLight2 = new TrafficLight(id, road2, 30, 30, 5);
-                road2.setTrafficLight(trafficLight2);
+                road2.setTrafficLight(null);
                 roads.add(road2);
             }
 
