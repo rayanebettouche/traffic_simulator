@@ -145,12 +145,12 @@ public class CityMap {
         while (true) {
             int rand = random.nextInt(100, 350);
             int nblanes = random.nextInt(1, 4);
-            int Road_height = nblanes * Road.LANE_WIDTH;
+            int Road_height = nblanes * Lane.LANE_WIDTH;
             if (acc + rand < height) {
                 Y_positions.add(new Rectangle(0, acc, width, Road_height));
                 acc += rand + Road_height;
             } else {
-                Y_positions.add(new Rectangle(0, height - nblanes * Road.LANE_WIDTH, width, Road_height));
+                Y_positions.add(new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_height));
                 break;
             }
 
@@ -166,12 +166,12 @@ public class CityMap {
         while (true) {
             int rand = random.nextInt(100, 300);
             int nblanes = random.nextInt(1, 3);
-            int Road_width = nblanes * Road.LANE_WIDTH;
+            int Road_width = nblanes * Lane.LANE_WIDTH;
             if (acc + rand < width) {
                 X_positions.add(new Rectangle(acc, 0, Road_width, height));
                 acc += rand + Road_width;
             } else {
-                X_positions.add(new Rectangle(0, height - nblanes * Road.LANE_WIDTH, width, Road_width));
+                X_positions.add(new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_width));
                 break;
             }
 
@@ -187,7 +187,7 @@ public class CityMap {
         ArrayList<Rectangle> vertical_roads = generate_X_positions(width, height);
         Intersection lastIntersection = null;
         for (Rectangle rect : horizontal_roads) {
-            int numlanes = (int) rect.getHeight() / Road.LANE_WIDTH;
+            int numlanes = (int) rect.getHeight() / Lane.LANE_WIDTH;
             lastIntersection = null;
             for (Rectangle rect2 : vertical_roads) {
                 if (rect.intersects(rect2)) {
@@ -209,7 +209,7 @@ public class CityMap {
             }
         }
         for (Rectangle rect : vertical_roads) {
-            int numlanes = (int) rect.getWidth() / Road.LANE_WIDTH;
+            int numlanes = (int) rect.getWidth() / Lane.LANE_WIDTH;
             lastIntersection = null;
             for (Rectangle rect2 : horizontal_roads) {
                 if (rect.intersects(rect2)) {

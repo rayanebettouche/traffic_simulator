@@ -1,5 +1,8 @@
 package model;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
 /**
  * Represents a road in a city traffic simulation.
  * Each road connects two intersections and has properties such as length, speed
@@ -16,8 +19,8 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
+    private ArrayList<Lane> lanes;// lanes
 
-    public static int LANE_WIDTH = 40;// width of the lane
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
 
     /**
@@ -40,18 +43,29 @@ public class Road {
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
         this.maxSpeed = maxSpeed;
-        this.numLanes = numLanes;
         this.trafficLight = trafficLight;
-
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
-
-        this.length = startIntersection.distanceTo(endIntersection);
+        this.length = calculate_length();
+        lanes = new ArrayList<>();
+        this.numLanes = numLanes;
+        segmentize();
 
     }
 
-    public int getLANE_WIDTH() {
-        return LANE_WIDTH;
+    public void segmentize() {
+        if (lanes == null)
+            return;
+        for (int i = 1; i <= numLanes; i++) {
+            lanes.add(new Lane(this, i));
+        }
+    }
+
+    public int calculate_length() {
+        if (isVertical()) {
+            return endIntersection.getY() - (startIntersection.getY() + startIntersection.getHeight());
+        }
+        return endIntersection.getX() - (startIntersection.getX() + startIntersection.getWidth());
     }
 
     /**
@@ -176,10 +190,21 @@ public class Road {
      * @return returns the width of the road
      */
     public int getWidth() {
-        return numLanes * getLANE_WIDTH();
+        return numLanes * Lane.getLANE_WIDTH();
+
     }
 
     public void setLength(double length) {
         this.length = length;
+        for (Lane lane : lanes)
+            lane.setLength((int) length);
+    }
+
+    public ArrayList<Lane> getLanes() {
+        return lanes;
+    }
+
+    public void setLanes(ArrayList<Lane> lanes) {
+        this.lanes = lanes;
     }
 }

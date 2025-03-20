@@ -21,9 +21,9 @@ public class VehicleView extends JPanel {
         super.paintComponent(gc);
 
         ImageIcon image = new ImageIcon(VehicleView.class.getResource(vehicles.getImagePath()));
-        System.out.println("je suis dans la methode paint component de vehicles view");
-        System.out.println("il ya un vehicule de (x;y): " + vehicles.getX() + " " + vehicles.getY()
-                + "width ; height : " + vehicles.getWidth() + " " + vehicles.getLength());
+        //System.out.println("je suis dans la methode paint component de vehicles view");
+        //System.out.println("il ya un vehicule de (x;y): " + vehicles.getX() + " " + vehicles.getY()
+                //+ "width ; height : " + vehicles.getWidth() + " " + vehicles.getLength());
         gc.drawImage(image.getImage(), (int) vehicles.getX(), (int) vehicles.getY(), (int) vehicles.getWidth(),
                 (int) vehicles.getLength(),
                 this);
