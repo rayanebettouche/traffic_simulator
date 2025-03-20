@@ -1,0 +1,34 @@
+package model;
+
+/**
+ * Represents a house building
+ */
+public class House extends Buildings {
+
+    /**
+     * Constructor for a house
+     *
+     * @param width     The width of the building
+     * @param length    The length of the building
+     * @param x         The x coordinate of the building
+     * @param y         The y coordinate of the building
+     * @param imagePath The path to the image representing the building
+     */
+    public House(int width, int length, int x, int y) {
+        this.width = width;
+        this.length = length;
+        this.x = x;
+        this.y = y;
+    }
+
+    public House(int width, int length, int x, int y, int roadSide) {
+        this(width, length, x, y);
+        this.roadSide = roadSide;
+    }
+
+    @Override
+    public String getBuildingType() {
+        return "House";
+    }
+
+}

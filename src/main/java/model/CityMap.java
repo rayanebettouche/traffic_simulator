@@ -30,6 +30,7 @@ public class CityMap {
     private List<Vehicles> vehicles;
 
     private List<Buildings> buildings; // list of buildings
+    private List<TrafficlightManager> trafficlightManagers;
 
     /*
      * Constructs of the CityMap
@@ -197,9 +198,9 @@ public class CityMap {
                     intersections.add(intersection2);
                     if (lastIntersection != null) {
                         Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight(id, null, 30, 5, 30));
+                                new TrafficLight());
                         roads.add(road);
-                        road.getTrafficLight().setRoad(road);
+
                         lastIntersection.addOutgoingRoad(road);
                         intersection2.addIncomingRoad(road);
                     }
@@ -217,9 +218,8 @@ public class CityMap {
                     Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
                     if (lastIntersection != null) {
                         Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight(id, null, 30, 5, 30));
+                                new TrafficLight());
                         roads.add(road);
-                        road.getTrafficLight().setRoad(road);
                         lastIntersection.addOutgoingRoad(road);
                         intersection2.addIncomingRoad(road);
                     }

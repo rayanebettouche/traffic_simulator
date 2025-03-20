@@ -30,7 +30,7 @@ public class MainFrame {
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
-        mainFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel())); // Sets the WelcomePanel as the
+        mainFrame.setContentPane(welcomePanel); // Sets the WelcomePanel as the
                                                                                         // content pane
     
         mainFrame.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "escdialog");
@@ -42,7 +42,7 @@ public class MainFrame {
                 // pour continue sur la map
                 escDialog.setModal(false);
                 //creer le escpanel
-                EscPanel escPanel = new EscPanel();
+                EscPanel escPanel = new EscPanel(cityMap);
                 escDialog.setContentPane(escPanel);
                 escDialog.pack();
                 escDialog.setLocationRelativeTo(null);
