@@ -20,8 +20,6 @@ public class IntersectionView extends JPanel {
         this.intersection = intersection;
         setBackground(Color.DARK_GRAY);
         setBorder(BorderFactory.createLineBorder(Color.black));
-        JLabel label = new JLabel(intersection.getId() + "");
-        add(label, BorderLayout.CENTER);
 
     }
 

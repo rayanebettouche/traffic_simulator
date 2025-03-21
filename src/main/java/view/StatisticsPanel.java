@@ -11,10 +11,12 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import model.Statistics;
+
 /**
  * Class for the statistics view of the traffic
  */
@@ -28,6 +30,7 @@ class StatisticsPanel extends JPanel {
     private JLabel averageWaitLabel;
     private JLabel trafficJamLabel;
     private JLabel roadTraversalTimeLabel;
+    private JScrollPane scrollPane;
 
     /**
      * Constructs a StatisticsPanel with the given statistics
@@ -38,7 +41,7 @@ class StatisticsPanel extends JPanel {
         super();
         this.statistics = statistics;
 
-        setBackground(new Color(45, 59, 80)); 
+        setBackground(new Color(45, 59, 80));
 
         // Title label
         JLabel title = new JLabel("Statistics");
@@ -101,7 +104,7 @@ class StatisticsPanel extends JPanel {
         fuelConsumptionLabel.setText("Average Fuel Consumption: " + statistics.getAverageFuelConsumption());
         averageSpeedLabel.setText("Average Speed: " + statistics.getAverageSpeed());
         averageWaitLabel.setText("Average Waiting Time: " + statistics.getAverageWaitingTime());
-        
+
         List<String> trafficJamRoads = statistics.getTrafficJamRoads();
         if (trafficJamRoads.isEmpty()) {
             trafficJamLabel.setText("No Traffic Jams");
@@ -126,6 +129,15 @@ class StatisticsPanel extends JPanel {
         label.setForeground(Color.WHITE);
         label.setBorder(new EmptyBorder(10, 0, 10, 0));
         return label;
+    }
+
+    public JScrollPane getScrollPane() {
+        if (scrollPane == null) {
+            scrollPane = new JScrollPane(this);
+            scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        }
+        return scrollPane;
     }
 
     /**

@@ -13,9 +13,12 @@ public class Intersection implements Selectable{
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of the intersection on a 2D plane
+   
+
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
+    private TrafficlightManager trafficlightManager; // the trafficlightManager
 
     private int weight; // represents probability to be attributed as a target intersection.
 
@@ -174,6 +177,14 @@ public class Intersection implements Selectable{
         return height;
     }
 
+    public TrafficlightManager getTrafficlightManager(){
+        return trafficlightManager;
+    }
+
+    public void setTrafficlightManager(TrafficlightManager manager){
+        this.trafficlightManager = manager;
+    }
+
     /*
      * add waiting car
      */
@@ -257,5 +268,12 @@ public class Intersection implements Selectable{
     @Override
     public boolean isSelected() {
         return selected;
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
 }

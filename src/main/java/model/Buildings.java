@@ -12,8 +12,11 @@ public abstract class Buildings {
     /** Width of the building */
     protected double width;
 
+   
     /** Length of the building */
     protected double length;
+
+   
 
     /** x coordinate of the building's position on the map */
     protected double x;
@@ -86,4 +89,19 @@ public abstract class Buildings {
         int height = (int) this.length - 2 * roadSide;
         return new Rectangle(x, y, width, height);
     }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+    public void setWidth(double width) {
+        this.width = width;
+    }
+    public void setLength(double length) {
+        this.length = length;
+    }
+
 }

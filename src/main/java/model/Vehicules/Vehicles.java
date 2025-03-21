@@ -255,11 +255,22 @@ public abstract class Vehicles implements Selectable {
         this.path = path;
     }
 
-    /**
-     * Checks if the vehicle is at the end of the path
-     * 
-     * @return true if the vehicle is at the end of the path
-     */
+    public double getLength() {
+        return length;
+    }
+
+    public void setLength(double length) {
+        this.length = length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double width) {
+        this.width = width;
+    }
+
     public boolean isEndOfPath() {
         return path.isEndOfPath(x, y);
     }
@@ -271,14 +282,16 @@ public abstract class Vehicles implements Selectable {
         path.nextPath();
     }
 
-    /**
-     * Gets the distance to the end of the road
-     * 
-     * @return The distance to the end of the road
-     */
-    private double distanceToEndRoad() {
-        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
-                + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    
+
+    
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     /**
@@ -332,9 +345,9 @@ public abstract class Vehicles implements Selectable {
      */
     public boolean TurnLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
-               (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
-               (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
-               (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
+                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+                (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
     }
 
     /**
@@ -354,9 +367,9 @@ public abstract class Vehicles implements Selectable {
      */
     public boolean isComingFromRight(Vehicles other) {
         return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
-               (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
-               (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
-               (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+                (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
+                (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
+                (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
     }
 
     /**
