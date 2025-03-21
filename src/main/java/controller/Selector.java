@@ -23,10 +23,11 @@ public class Selector {
     private boolean canSelect = true; // Flag to allow selection
     private boolean isSelected = false; // Indicates if an item is selected
 
-    private enum SELECTABLE { // Types of selectable items
+    public enum SELECTABLE { // Types of selectable items
         ROAD,
         INTERSECTION,
         VEHICLES,
+		TRAFFICLIGHT
     };
 
     private SELECTABLE typeSelected; // Type of the currently selected item
@@ -34,7 +35,9 @@ public class Selector {
     private boolean isMultiSelection = false; // Indicates if multiple items are selected
     private List<Selectable> selectedItems ; // List of selected items
 
-    TraficManager m;
+
+
+    private TraficManager m;
 
     // Constructor for the Selector class
     public Selector(CityMap city) {
