@@ -66,7 +66,7 @@ public class TrafficlightManager{
 
         //choose a direction random
         Random random = new Random();
-        Direction chosen = availableDirections.get(randomnextInt(availableDirections.size()));
+        Direction chosen = availableDirections.get(random.nextInt(availableDirections.size()));
 
         //use switch for the different situation
         switch(chosen){

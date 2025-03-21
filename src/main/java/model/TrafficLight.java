@@ -35,22 +35,22 @@ public class TrafficLight {
         private int greenDuration; // Duration of green light (milliseconds)
         private int yellowDuration; // Duration of yellow light (milliseconds)
         private Timer timer; // Timer for state switching
-        private SignalType type; // traffic light type 
+        private SignalType type; // traffic light type
 
         /**
-        * Constructs a TrafficLight with specified durations and starts the automatic
-        * cycle.
-        * 
-        * @param id             Unique identifier for the traffic light
-        * @param road           The road associated with this traffic light
-        * @param redDuration    Duration of red light in milliseconds
-        * @param greenDuration  Duration of green light in milliseconds
-        * @param yellowDuration Duration of yellow light in milliseconds
-        */
+         * Constructs a TrafficLight with specified durations and starts the automatic
+         * cycle.
+         * 
+         * @param id             Unique identifier for the traffic light
+         * @param road           The road associated with this traffic light
+         * @param redDuration    Duration of red light in milliseconds
+         * @param greenDuration  Duration of green light in milliseconds
+         * @param yellowDuration Duration of yellow light in milliseconds
+         */
         public Light(SignalType type, int redDuration, int greenDuration, int yellowDuration) {
             this.type = type;
-            //this.id = id;
-            //this.road = road;
+            // this.id = id;
+            // this.road = road;
             this.redDuration = redDuration;
             this.greenDuration = greenDuration;
             this.yellowDuration = yellowDuration;
@@ -85,7 +85,7 @@ public class TrafficLight {
                     currentState = LightState.RED;
                     scheduleNextState(redDuration);
                     break;
-            }   
+            }
             // System.out.println("Traffic Light " + id + " on road " + road.getId() + "
             // switched to " + currentState);
         }
@@ -106,12 +106,12 @@ public class TrafficLight {
 
         /**
          * Starts the automatic cycle of the traffic light, beginning with RED.
-        */
+         */
         private void startTrafficLightCycle() {
             scheduleNextState(redDuration); // Start with RED light
         }
 
-        public SignalType getType(){
+        public SignalType getType() {
             return this.type;
         }
 
@@ -119,8 +119,8 @@ public class TrafficLight {
          * set the state at the start
          */
         public void setInitialState(LightState state) {
-            timer.cancel(); //stop the old timer 
-            timer = new Timer(); // creat a new timer 
+            timer.cancel(); // stop the old timer
+            timer = new Timer(); // creat a new timer
             this.currentState = state;
             long delay = 0;
             switch (state) {
@@ -134,10 +134,14 @@ public class TrafficLight {
                     delay = yellowDuration;
                     break;
             }
-            scheduleNextState(delay);
+            scheduleNextState((int) delay);
+        }
+
+        public void stopTimer() {
+            timer.cancel();
         }
     }
- 
+
     /*
      * un list for the light
      */
@@ -148,11 +152,12 @@ public class TrafficLight {
     }
 
     /**
-     * add un light 
-     * @param type type de light 
-     * @param redDuration  redduration
+     * add un light
+     * 
+     * @param type           type de light
+     * @param redDuration    redduration
      * @param yellowDuration yellowDuration
-     * @param greenDuration greenDuration
+     * @param greenDuration  greenDuration
      */
     public void addLight(SignalType type, int redDuration, int yellowDuration, int greenDuration) {
         lights.add(new Light(type, redDuration, yellowDuration, greenDuration));
@@ -175,7 +180,4 @@ public class TrafficLight {
         }
     }
 
-    public void stopTimer(){
-        timer.cancel();
-    }
 }
