@@ -13,7 +13,7 @@ import java.util.List;
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
-public class Road {
+public class Road implements Selectable {
     private int id; // Unique identifier for the road
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road
@@ -25,6 +25,8 @@ public class Road {
     private ArrayList<Lane> lanes;// lanes
 
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
+
+    private boolean selected = false; // is the road selected with the mouse
 
     /**
      * Constructs a road with specified attributes.
@@ -185,6 +187,29 @@ public class Road {
     }
 
     /**
+     * Selects the road
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /**
+     * Deselects the road
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the road is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
+    }
+    /*
      * @return if is the road vertical
      */
     public boolean isVertical() {

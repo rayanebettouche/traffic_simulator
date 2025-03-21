@@ -3,19 +3,19 @@ package model.Vehicules;
 import model.Intersection;
 import model.Path;
 import model.Road;
+import model.Selectable;
 import model.TrafficLight;
 import utils.Direction;
 
-public abstract class Vehicles {
+public abstract class Vehicles implements Selectable {
     // Vehicle dimensions
-    protected double width;
-
-    protected double length;
+    protected double width; // width of the vehicle
+    protected double length; // length of the vehicle
 
     // Vehicle position
-    protected double x;
-    protected double y;
-    protected Direction currentDirection;
+    protected double x; // x coordinate of the vehicle
+    protected double y; // y coordinate of the vehicle
+    protected Direction currentDirection; // current direction of the vehicle
 
     // Speed characteristics
     protected double accelerationSpeed; // Acceleration rate
@@ -42,7 +42,9 @@ public abstract class Vehicles {
     protected Road currentRoad; // Current road
     protected Direction turnDirection; // Next turn direction
 
-    protected Path path;
+    protected Path path; // Path of the vehicle
+
+    private boolean selected; // whether the vehicle is selected
 
     /**
      * Activates following mode for a given vehicle.
@@ -163,43 +165,92 @@ public abstract class Vehicles {
         speed = 0;
     }
 
-    // Getters
+    /**
+     * Gets the x coordinate of the vehicle
+     * 
+     * @return The x coordinate of the vehicle
+     */
     public double getX() {
         return x;
     }
 
+    /**
+     * Gets the y coordinate of the vehicle
+     * 
+     * @return The y coordinate of the vehicle
+     */
     public double getY() {
         return y;
     }
 
+    /**
+     * Gets the current direction of the vehicle
+     * 
+     * @return The current direction of the vehicle
+     */
     public Direction getCurrentDirection() {
         return currentDirection;
     }
 
+    /**
+     * Gets the speed sign board of the vehicle
+     * 
+     * @return The speed sign board of the vehicle
+     */
     public double getSpeedSignBoard() {
         return speedSignBoard;
     }
 
+    /**
+     * Checks if the vehicle is in follow mode
+     * 
+     * @return true if the vehicle is in follow mode
+     */
     public boolean isFollowMode() {
         return followMode;
     }
 
+    /**
+     * Gets the vehicle being followed
+     * 
+     * @return The vehicle being followed
+     */
     public Vehicles getFollowVehicles() {
         return followVehicles;
     }
 
+    /**
+     * Gets the current road of the vehicle
+     * 
+     * @return The current road of the vehicle
+     */
     public Road getCurrentRoad() {
         return currentRoad;
     }
 
+    /**
+     * Gets the turn direction of the vehicle
+     * 
+     * @return The turn direction of the vehicle
+     */
     public Direction getTurnDirection() {
         return turnDirection;
     }
 
+    /**
+     * Gets the path of the vehicle
+     * 
+     * @return The path of the vehicle
+     */
     public Path getPath() {
         return path;
     }
 
+    /**
+     * Sets the path of the vehicle
+     * 
+     * @param path The path of the vehicle
+     */
     public void setPath(Path path) {
         this.path = path;
     }
@@ -224,6 +275,9 @@ public abstract class Vehicles {
         return path.isEndOfPath(x, y);
     }
 
+    /**
+     * Moves to the next path
+     */
     public void nextPath() {
         path.nextPath();
     }
@@ -257,6 +311,7 @@ public abstract class Vehicles {
         return this instanceof Ambulance;
     }
 
+
     /**
      * Changes the current road of the vehicle.
      *
@@ -274,15 +329,19 @@ public abstract class Vehicles {
                 + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
     }
 
-    /*
-     * For the car go straight
+    /**
+     * Checks if the vehicle is going straight
+     * 
+     * @return true if the vehicle is going straight
      */
     public boolean isGoingStraight() {
         return turnDirection == currentDirection;
     }
 
-    /*
-     * Check if the vehicle is turning left
+    /**
+     * Checks if the vehicle is turning left
+     * 
+     * @return true if the vehicle is turning left
      */
     public boolean TurnLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
@@ -291,21 +350,52 @@ public abstract class Vehicles {
                 (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
     }
 
-    /*
-     * Check if the vehicle has priority (ambulance)
+    /**
+     * Checks if the vehicle is an ambulance
+     * 
+     * @return true if the vehicle is an ambulance
      */
     public boolean AmbulanceVehicle() {
         return this instanceof Ambulance;
     }
 
-    /*
-     * Check if there is another vehicle coming from the right
+    /**
+     * Checks if the vehicle is coming from the right
+     * 
+     * @param other The vehicle to check
+     * @return true if the vehicle is coming from the right
      */
     public boolean isComingFromRight(Vehicles other) {
         return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
                 (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
                 (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
                 (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+    }
+
+    /**
+     * Selects the vehicle
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /**
+     * Deselects the vehicle
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /**
+     * Checks if the vehicle is selected
+     * 
+     * @return true if the vehicle is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
     }
 
 }

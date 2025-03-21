@@ -12,8 +12,9 @@ import javax.swing.JPanel;
 
 import model.Lane;
 import model.Road;
+import model.Selectable;
 
-public class RoadView extends JPanel {
+public class RoadView extends JPanel{
     private Road road;
 
     public RoadView(Road road) {
@@ -69,6 +70,21 @@ public class RoadView extends JPanel {
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
+        
+        if (!road.isSelected()){
+            gc.setColor(Color.WHITE);
+        }
+        else{
+            gc.setColor(Color.RED);
+        }
 
+        for (int i = 1; i <= road.getNumLanes(); i++) {
+            if (road.isVertical()) {
+                gc.drawLine(road.getLANE_WIDTH(), 0, road.getLANE_WIDTH(), (int) road.getLength());
+            } else {
+                gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
+            }
+        }
     }
+
 }
