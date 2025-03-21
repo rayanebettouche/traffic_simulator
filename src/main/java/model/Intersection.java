@@ -9,13 +9,20 @@ import java.util.ArrayList;
  * Each intersection has a unique ID, a name, and maintains lists
  * of incoming and outgoing roads.
  */
-public class Intersection {
+public class Intersection implements Selectable{
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of the intersection on a 2D plane
+   
+
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
+    private TrafficlightManager trafficlightManager; // the trafficlightManager
+
+    private int weight; // represents probability to be attributed as a target intersection.
+
+    private boolean selected = false; // is the road selected with the mouse
 
     /**
      * Constructs an intersection with a given ID and name.
@@ -56,8 +63,8 @@ public class Intersection {
      * @param other The intersection to calculate the distance to.
      * @return The distance between this intersection and the other.
      */
-    public double distanceTo(Intersection other) {
-        return Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+    public int distanceTo(Intersection other) {
+        return (int) Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
     }
 
     /**
@@ -170,6 +177,14 @@ public class Intersection {
         return height;
     }
 
+    public TrafficlightManager getTrafficlightManager(){
+        return trafficlightManager;
+    }
+
+    public void setTrafficlightManager(TrafficlightManager manager){
+        this.trafficlightManager = manager;
+    }
+
     /*
      * add waiting car
      */
@@ -177,15 +192,24 @@ public class Intersection {
         waitingcar.add(vehicle);
     }
 
+    /**
+     * Gets the weight of the intersection
+     * 
+     * @return weight of the car
+     */
+    public int getWeight() {
+        return weight;
+    }
+
     /*
      * pass the car
      */
     public void handlePriority() {
-        if(waitingcar.isEmpty()){ // if there is no car in the intersection
+        if (waitingcar.isEmpty()) { // if there is no car in the intersection
             return;
         }
-        for(Vehicles vehicle :new ArrayList<>(waitingcar)){ // for all the wait car
-            if(canMove(vehicle)){
+        for (Vehicles vehicle : new ArrayList<>(waitingcar)) { // for all the wait car
+            if (canMove(vehicle)) {
                 vehicle.roll();
                 waitingcar.remove(vehicle);
                 break;
@@ -198,16 +222,17 @@ public class Intersection {
      */
 
     public boolean canMove(Vehicles vehicle) {
-        for(Vehicles other : waitingcar){
-            if(other == vehicle) continue;
+        for (Vehicles other : waitingcar) {
+            if (other == vehicle)
+                continue;
 
-            if(other.AmbulanceVehicle() && !vehicle.AmbulanceVehicle()){ // the ambulance go first
+            if (other.isAmbulanceVehicle() && !vehicle.isAmbulanceVehicle()) { // the ambulance go first
                 return false;
             }
-            if(vehicle.isComingFromRight(other)){ // let the right car go first
+            if (vehicle.isComingFromRight(other)) { // let the right car go first
                 return false;
             }
-            if(vehicle.TurnLeft() && other.isGoingStraight()){ // let the straight car go first
+            if (vehicle.isTurningLeft() && other.isGoingStraight()) { // let the straight car go first
                 return false;
             }
         }
@@ -219,5 +244,37 @@ public class Intersection {
      */
     public List<Vehicles> getWaitingcar() {
         return waitingcar;
+    }
+
+    /*
+     * select the intersection
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /*
+     * deselect the intersection
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the intersection is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
+	}
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
 }

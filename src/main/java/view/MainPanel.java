@@ -5,6 +5,9 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.Window;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.event.WindowEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
@@ -16,19 +19,18 @@ public class MainPanel extends JPanel {
     MapPanel map;
     static double mapWidth;
 
-    public MainPanel(StatisticsPanel statics, MapPanel map) {
+    public MainPanel(StatisticsPanel statistics, MapPanel map) {
+        this.statistics = statistics;
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
-            mapWidth = window.getSize().getWidth();
             setBounds(new Rectangle(window.getSize()));
             setLayout(new BorderLayout());
-            JScrollPane mapScrole = new JScrollPane(map);
-            JScrollPane stateScrole = new JScrollPane(statics);
-            add(mapScrole, BorderLayout.CENTER);
-            add(stateScrole, BorderLayout.EAST);
+            JScrollPane mapscroll=new JScrollPane(map);
+            add(mapscroll, BorderLayout.CENTER);
+            add(statistics.getScrollPane(), BorderLayout.EAST);
             map.setBorder(BorderFactory.createLineBorder(Color.GREEN));
             setBorder(BorderFactory.createLineBorder(Color.RED));
-            statics.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            statistics.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         });
     }
 

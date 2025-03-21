@@ -1,0 +1,3 @@
+# Intersections: ID Name X Y
+# Roads: ID Name Start_ID End_ID MaxSpeed Lanes Length Lights
+# Vehicles: X Y Speed Road_ID Type

@@ -20,15 +20,26 @@ public class IntersectionView extends JPanel {
         this.intersection = intersection;
         setBackground(Color.DARK_GRAY);
         setBorder(BorderFactory.createLineBorder(Color.black));
-        JLabel label = new JLabel(intersection.getId() + "");
-        add(label, BorderLayout.CENTER);
 
+    }
+
+    public Intersection getIntersection() {
+        return intersection;
     }
 
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
+        if (!intersection.isSelected()){
+            gc.setColor(Color.GRAY);
+        }
+        else{
+            gc.setColor(Color.RED);
+        }
+        gc.drawRect((int) intersection.getX(), (int) intersection.getY(), 150, 150);
 
     }
+
+    
 
 }

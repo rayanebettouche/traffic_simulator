@@ -1,5 +1,11 @@
 package model;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
+import utils.Direction;
+import java.util.ArrayList;
+import java.util.List;
 /**
  * Represents a road in a city traffic simulation.
  * Each road connects two intersections and has properties such as length, speed
@@ -7,7 +13,7 @@ package model;
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
-public class Road {
+public class Road implements Selectable {
     private int id; // Unique identifier for the road
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road
@@ -16,8 +22,11 @@ public class Road {
     private int numLanes; // Number of lanes on this road
     private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
-    public final int LANE_WIDTH = 30;// width of the lane
+    private ArrayList<Lane> lanes;// lanes
+
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
+
+    private boolean selected = false; // is the road selected with the mouse
 
     /**
      * Constructs a road with specified attributes.
@@ -39,18 +48,29 @@ public class Road {
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
         this.maxSpeed = maxSpeed;
-        this.numLanes = numLanes;
         this.trafficLight = trafficLight;
-
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
-
-        this.length = startIntersection.distanceTo(endIntersection);
+        this.length = calculate_length();
+        lanes = new ArrayList<>();
+        this.numLanes = numLanes;
+        segmentize();
 
     }
 
-    public int getLANE_WIDTH() {
-        return LANE_WIDTH;
+    public void segmentize() {
+        if (lanes == null)
+            return;
+        for (int i = 1; i <= numLanes; i++) {
+            lanes.add(new Lane(this, i));
+        }
+    }
+
+    public int calculate_length() {
+        if (isVertical()) {
+            return endIntersection.getY() - (startIntersection.getY() + startIntersection.getHeight());
+        }
+        return endIntersection.getX() - (startIntersection.getX() + startIntersection.getWidth());
     }
 
     /**
@@ -94,8 +114,8 @@ public class Road {
      * 
      * @return The road length.
      */
-    public double getLength() {
-        return length;
+    public int getLength() {
+        return (int)length;
     }
 
     /**
@@ -135,16 +155,25 @@ public class Road {
     }
 
     public void setTrafficLight(TrafficLight trafficLight) {
+        if(trafficLight == null){
+            this.trafficLight = buildTrafficLights();
+        }
         this.trafficLight = trafficLight;
     }
 
     /**
      * Gets the direction of the road.
      * 
-     * @return 1 if the road is horizontal, -1 if vertical
+     * @return le direction de road 
      */
-    public int getDirection() {
-        return startIntersection.getX() == endIntersection.getX() ? 1 : -1;
+    public Direction getDirection() {
+        int deltaX = endIntersection.getX() - startIntersection.getX();
+        int deltaY = endIntersection.getY() - startIntersection.getY();
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            return deltaX > 0 ? Direction.EAST : Direction.WEST;
+        } else {
+            return deltaY > 0 ? Direction.NORTH : Direction.SOUTH;
+        }
     }
 
     @Override
@@ -158,6 +187,29 @@ public class Road {
     }
 
     /**
+     * Selects the road
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /**
+     * Deselects the road
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the road is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
+    }
+    /*
      * @return if is the road vertical
      */
     public boolean isVertical() {
@@ -175,6 +227,95 @@ public class Road {
      * @return returns the width of the road
      */
     public int getWidth() {
-        return numLanes * getLANE_WIDTH();
+        return numLanes * Lane.getLANE_WIDTH();
+
+    }
+
+    public void setLength(double length) {
+        this.length = length;
+        for (Lane lane : lanes)
+            lane.setLength((int) length);
+    }
+
+    public ArrayList<Lane> getLanes() {
+        return lanes;
+    }
+
+    public void setLanes(ArrayList<Lane> lanes) {
+        this.lanes = lanes;
+    }
+
+    public TrafficLight buildTrafficLights(){
+        // get the number of the road at the end intersection 
+        int numroad = endIntersection.getOutgoingRoads().size();
+
+        int redDuration = 5000;
+        int yellowDuration = 2000;
+        int greenDuration = 5000;
+
+        TrafficLight t1 = new TrafficLight();
+
+        if(numroad == 4){
+            t1.addLight(TrafficLight.SignalType.LEFT,redDuration,yellowDuration,greenDuration);
+            t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+        }
+        else if (numroad == 3){
+            Direction currentDir = this.getDirection();
+
+            //direction of other road
+            Direction leftDir = null, straightDir = currentDir, rightDir = null;
+
+            switch (currentDir) {
+                case EAST:
+                    leftDir = Direction.NORTH;
+                    rightDir = Direction.SOUTH;
+                    break;
+                case WEST:
+                    leftDir = Direction.SOUTH;
+                    rightDir = Direction.NORTH;
+                    break;
+                case NORTH:
+                    leftDir = Direction.WEST;
+                    rightDir = Direction.EAST;
+                    break;
+                case SOUTH:
+                    leftDir = Direction.EAST;
+                    rightDir = Direction.WEST;
+                    break;
+            }
+
+            //check the direction of the outcoming road 
+            boolean hasLeft = false, hasStraight = false, hasRight = false;
+            for (Road r : outgoing) {
+                Direction d = r.getRoadDirection();
+                if (d == leftDir) {
+                    hasLeft = true;
+                } else if (d == straightDir) {
+                    hasStraight = true;
+                } else if (d == rightDir) {
+                    hasRight = true;
+                }
+            }
+            
+            //add different type de light 
+            if (hasLeft && hasStraight) { // left and straight
+                tl.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
+                tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+            } else if (hasLeft && hasRight) { // T intersection
+                tl.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
+                tl.addLight(TrafficLight.SignalType.RIGHT, redDuration, yellowDuration, greenDuration);
+            } else if (hasStraight && hasRight) { // right and straight
+                tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+            } else {
+                //if don't konw the type
+                tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+            }   
+        }
+        else {
+            // the other situation
+            tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+        }
+
+        return t1;
     }
 }
