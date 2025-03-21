@@ -268,6 +268,7 @@ public class Intersection implements Selectable{
     @Override
     public boolean isSelected() {
         return selected;
+	}
 
     public void setX(int x) {
         this.x = x;

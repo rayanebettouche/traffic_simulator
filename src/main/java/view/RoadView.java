@@ -59,7 +59,7 @@ public class RoadView extends JPanel{
         revalidate();
     }
 
-    public Road getRaod() {
+    public Road getRoad() {
         return road;
     }
 

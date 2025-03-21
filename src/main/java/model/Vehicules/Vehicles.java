@@ -4,6 +4,7 @@ import model.Intersection;
 import model.Path;
 import model.Road;
 import model.Selectable;
+import model.Statistics;
 import model.TrafficLight;
 import utils.Direction;
 
@@ -45,6 +46,12 @@ public abstract class Vehicles implements Selectable {
     protected Path path; // Path of the vehicle
 
     private boolean selected; // whether the vehicle is selected
+
+	private Statistics statistics;
+
+	public Vehicles(){
+		statistics = new Statistics();
+	}
 
     /**
      * Activates following mode for a given vehicle.
@@ -116,7 +123,7 @@ public abstract class Vehicles implements Selectable {
         if (distanceToStop < speed) {
             x = nextIntersection.getX();
             y = nextIntersection.getY();
-
+			statistics.addTravelDistance(distanceToStop);
             if (!canProceedThroughIntersection(nextIntersection)) {
                 stop();
                 return;
@@ -141,6 +148,7 @@ public abstract class Vehicles implements Selectable {
         // let the car move
         x += dx * speed;
         y += dy * speed;
+		statistics.addTravelDistance(Math.sqrt(dx * speed * dx * speed + dy * speed * dy * speed));
     }
 
     /**
@@ -321,6 +329,7 @@ public abstract class Vehicles implements Selectable {
         currentRoad = road;
         x = currentRoad.getStartIntersection().getX();
         y = currentRoad.getStartIntersection().getY();
+		statistics.updateRoadTrafficJam(road.getName());
         speedSignBoard = currentRoad.getMaxSpeed();  // Met à jour la limite de vitesse selon la route
     }
 
@@ -397,5 +406,9 @@ public abstract class Vehicles implements Selectable {
     public boolean isSelected() {
         return selected;
     }
+
+	public Statistics getStatistics(){
+		return statistics;
+	}
 
 }

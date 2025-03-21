@@ -3,6 +3,7 @@ package controller;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JComponent;
@@ -31,14 +32,14 @@ public class Selector {
     private SELECTABLE typeSelected; // Type of the currently selected item
     private boolean multiSelection; // Flag for multi-selection
     private boolean isMultiSelection = false; // Indicates if multiple items are selected
-    private List<Selectable> selectedItems; // List of selected items
+    private List<Selectable> selectedItems ; // List of selected items
 
     TraficManager m;
 
     // Constructor for the Selector class
     public Selector(CityMap city) {
         this.city = city; // Initialize the city map
-         
+        selectedItems = new ArrayList<>();
         m = new TraficManager();
     }
 
@@ -64,6 +65,13 @@ public class Selector {
                     VehicleView vehicleView = (VehicleView) component;
                     Selectable vehicleModel = vehicleView.getVehicle();
                     handleSelectable(vehicleModel, SELECTABLE.VEHICLES);
+                }
+                */
+				/*
+                else if (component instanceof TrafficLightView) { // Uncomment if TrafficLightView is implemented
+                    TrafficLightView trafficLightView = (TrafficLightView) component;
+                    Selectable trafficLightModel = trafficLightView.getTrafficLight();
+                    handleSelectable(vehicleModel, SELECTABLE.TRAFFICLIGHT);
                 }
                 */
                 else {
@@ -114,4 +122,8 @@ public class Selector {
     public void setMultipleSelection(boolean multiSelection) {
         this.multiSelection = multiSelection; // Set multi-selection flag
     }
+
+	public List<Selectable> getSelectedItems(){
+		return selectedItems;
+	}
 }
