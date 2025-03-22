@@ -29,7 +29,7 @@ public class SelectorEditor {
 
 	private Selectable selectedItem; // selected item
 
-	private boolean editorMode = false;
+	private boolean editorMode = true;
 	private SELECTABLE editorType;
 	private boolean editorAdd = true;
 	private boolean editorSelect = true;
@@ -132,7 +132,7 @@ public class SelectorEditor {
 	}
 
 	// Handles the selection of a selectable item
-	private void handleSelectable(Selectable selectable, SELECTABLE type) {
+	public void handleSelectable(Selectable selectable, SELECTABLE type) {
 		if (selectable == null)
 			return; // Exit if null
 		selectedItem = selectable; // Add to selected items
@@ -163,5 +163,13 @@ public class SelectorEditor {
 
 	public SELECTABLE getTypeSelected() {
 		return typeSelected;
+	}
+
+	public void toggleEditorMode() {
+		editorMode = !editorMode;
+	}
+	
+	public boolean getEditorMode() {
+		return editorMode;
 	}
 }
