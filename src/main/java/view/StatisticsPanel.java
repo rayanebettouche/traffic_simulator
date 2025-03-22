@@ -31,6 +31,11 @@ class StatisticsPanel extends JPanel {
     private JLabel trafficJamLabel;
     private JLabel roadTraversalTimeLabel;
     private JScrollPane scrollPane;
+    private JButton addRoadButton;
+    private JButton removeRoadButton;
+    private JButton saveMapButton;
+    private boolean editMode = false;
+
 
     /**
      * Constructs a StatisticsPanel with the given statistics
@@ -76,21 +81,50 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(trafficJamLabel);
         statsPanel.add(roadTraversalTimeLabel);
 
+        // Add map edit buttons to statsPanel
+        addRoadButton = new JButton("Add Road");
+        removeRoadButton = new JButton("Remove Road");
+        saveMapButton = new JButton("Save Map");
+
+        addRoadButton.setVisible(true);
+        removeRoadButton.setVisible(true);
+        saveMapButton.setVisible(true);
+        
+        statsPanel.add(addRoadButton);
+        statsPanel.add(removeRoadButton);
+        statsPanel.add(saveMapButton);
+
         add(statsPanel, BorderLayout.CENTER);
 
         JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Changer le layout pour une disposition verticale
         buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
         buttonPanel.setBackground(new Color(45, 59, 80));
 
+        JButton editButton = new JButton("Map Edit");
+        editButton.setFont(new Font("Arial", Font.BOLD, 15));
+        editButton.setPreferredSize(new Dimension(200, 40));
+        editButton.setMaximumSize(new Dimension(200, 40));
+        editButton.setBackground(Color.YELLOW);
+        editButton.setForeground(Color.BLACK);
+        editButton.addActionListener(e -> toggleEditMode());
+        
         JButton menuButton = new JButton("Menu");
         menuButton.setFont(new Font("Arial", Font.BOLD, 15));
-        menuButton.setPreferredSize(new Dimension(200, 40));
+        menuButton.setPreferredSize(new Dimension(200, 20));
+        menuButton.setMaximumSize(new Dimension(200, 20));
         menuButton.setBackground(Color.YELLOW);
         menuButton.setForeground(Color.BLACK);
         menuButton.addActionListener(e -> returnToMenu());
 
+        buttonPanel.add(editButton);
         buttonPanel.add(menuButton);
         add(buttonPanel, BorderLayout.SOUTH);
+        editButton.setAlignmentX(CENTER_ALIGNMENT);
+        menuButton.setAlignmentX(CENTER_ALIGNMENT);
+
+        // Action du bouton "Map Edit"
+        editButton.addActionListener(e -> toggleEditMode());
 
         updateStatistics();
     }
@@ -150,5 +184,14 @@ class StatisticsPanel extends JPanel {
             topFrame.revalidate();
             topFrame.repaint();
         }
+    }
+
+    private void toggleEditMode() {
+        editMode = !editMode;
+        addRoadButton.setVisible(editMode);
+        removeRoadButton.setVisible(editMode);
+        saveMapButton.setVisible(editMode);
+        revalidate();
+        repaint();
     }
 }

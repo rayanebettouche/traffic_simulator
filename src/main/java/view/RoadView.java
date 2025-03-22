@@ -80,9 +80,9 @@ public class RoadView extends JPanel{
 
         for (int i = 1; i <= road.getNumLanes(); i++) {
             if (road.isVertical()) {
-                gc.drawLine(road.getLANE_WIDTH(), 0, road.getLANE_WIDTH(), (int) road.getLength());
+                //gc.drawLine(road.getLANE_WIDTH(), 0, road.getLANE_WIDTH(), (int) road.getLength());
             } else {
-                gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
+                //gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
             }
         }
     }
