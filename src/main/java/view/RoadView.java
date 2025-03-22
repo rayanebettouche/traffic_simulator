@@ -5,21 +5,29 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.Random;
 
 import javax.swing.JPanel;
 
+import java.awt.event.MouseEvent;
+
+import controller.Selector.SELECTABLE;
+import controller.SelectorEditor;
+import model.CityMap;
 import model.Lane;
 import model.Road;
 import model.Selectable;
 
 public class RoadView extends JPanel{
     private Road road;
+    private SelectorEditor selectorEditor;
 
-    public RoadView(Road road) {
+    public RoadView(Road road, CityMap cityMap) {
         setLayout(null);
         this.road = road;
+        this.selectorEditor = new SelectorEditor(cityMap);
         setSize(new Dimension(road.getNumLanes() * Lane.getLANE_WIDTH(), (int) road.getLength()));
         Random random = new Random();
         setBackground(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
@@ -36,6 +44,14 @@ public class RoadView extends JPanel{
         }
 
         addLanes();
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                selectorEditor.handleSelectable(road, SELECTABLE.ROAD);
+                System.out.println("Road selected: " + road.getId());
+                repaint();
+            }
+        });
         repaint();
     }
 
@@ -85,6 +101,6 @@ public class RoadView extends JPanel{
                 //gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
             }
         }
-    }
+    }       
 
 }

@@ -9,17 +9,34 @@ import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
+import controller.Selector.SELECTABLE;
+import controller.SelectorEditor;
+
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 import model.Buildings;
+import model.CityMap;
 
 public class BuildingView extends JPanel {
     Buildings building;
+    private SelectorEditor selectorEditor;
 
-    public BuildingView(Buildings building) {
+    public BuildingView(Buildings building, CityMap cityMap) {
         super();
         this.building = building;
+        this.selectorEditor = new SelectorEditor(cityMap);
         setBackground(new Color(245, 245, 220));
         setBounds((int) building.getX(), (int) building.getY(), (int) building.getWidth(), (int) building.getLength());
         // setBorder(BorderFactory.createLineBorder(Color.BLUE));
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                selectorEditor.handleSelectable(building, SELECTABLE.BUILDING);
+                System.out.println("Building selected: " + building.getBuildingType());
+                repaint();
+            }
+        });
         revalidate();
         repaint();
     }

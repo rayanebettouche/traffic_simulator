@@ -27,7 +27,8 @@ public class Selector {
         ROAD,
         INTERSECTION,
         VEHICLES,
-		TRAFFICLIGHT
+		TRAFFICLIGHT,
+        BUILDING
     };
 
     private SELECTABLE typeSelected; // Type of the currently selected item

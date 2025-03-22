@@ -32,4 +32,10 @@ public class Hospital extends Buildings {
         return "Hospital";
     }
 
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
 }

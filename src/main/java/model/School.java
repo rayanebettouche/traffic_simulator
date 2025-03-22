@@ -29,5 +29,10 @@ public class School extends Buildings{
     public String getBuildingType() {
         return "School";
     }
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
     
 }

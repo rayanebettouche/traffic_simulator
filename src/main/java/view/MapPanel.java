@@ -69,11 +69,11 @@ public class MapPanel extends JPanel {
 
         }
         for (Road road : map.getRoads()) {
-            RoadView roadView = new RoadView(road);
+            RoadView roadView = new RoadView(road, map);
             add(roadView);
         }
         for (Buildings buildings : map.getBuildings()) {
-            BuildingView buildingView = new BuildingView(buildings);
+            BuildingView buildingView = new BuildingView(buildings, map);
             add(buildingView);
         }
 

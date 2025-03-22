@@ -31,4 +31,10 @@ public class House extends Buildings {
         return "House";
     }
 
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
 }

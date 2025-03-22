@@ -16,6 +16,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import model.Statistics;
+import controller.SelectorEditor;
+import controller.Selector.SELECTABLE;
 
 /**
  * Class for the statistics view of the traffic
@@ -32,9 +34,11 @@ class StatisticsPanel extends JPanel {
     private JLabel roadTraversalTimeLabel;
     private JScrollPane scrollPane;
     private JButton addRoadButton;
-    private JButton removeRoadButton;
+    private JButton removeButton;
+    private JButton addBuildingButton;
     private JButton saveMapButton;
-    private boolean editMode = false;
+    private JButton deselectButton;
+    private SelectorEditor selectorEditor;
 
 
     /**
@@ -45,6 +49,7 @@ class StatisticsPanel extends JPanel {
     public StatisticsPanel(Statistics statistics) {
         super();
         this.statistics = statistics;
+        this.selectorEditor = new SelectorEditor(null);
 
         setBackground(new Color(45, 59, 80));
 
@@ -83,15 +88,27 @@ class StatisticsPanel extends JPanel {
 
         // Add map edit buttons to statsPanel
         addRoadButton = new JButton("Add Road");
-        removeRoadButton = new JButton("Remove Road");
+        removeButton = new JButton("Remove");
+        addBuildingButton = new JButton("Add Building");
+        deselectButton = new JButton("Deselect");
         saveMapButton = new JButton("Save Map");
 
-        addRoadButton.setVisible(true);
-        removeRoadButton.setVisible(true);
-        saveMapButton.setVisible(true);
+        addRoadButton.setVisible(selectorEditor.getEditorMode());
+        removeButton.setVisible(selectorEditor.getEditorMode());
+        addBuildingButton.setVisible(selectorEditor.getEditorMode());
+        deselectButton.setVisible(selectorEditor.getEditorMode());
+        saveMapButton.setVisible(selectorEditor.getEditorMode());
+
+        addRoadButton.addActionListener(e -> selectorEditor.addItem(0, 0));
+        removeButton.addActionListener(e -> remove());
+        addBuildingButton.addActionListener(e -> addBuilding());
+        deselectButton.addActionListener(e -> selectorEditor.deselect());
+        saveMapButton.addActionListener(e -> saveMap());
         
         statsPanel.add(addRoadButton);
-        statsPanel.add(removeRoadButton);
+        statsPanel.add(removeButton);
+        statsPanel.add(addBuildingButton);
+        statsPanel.add(deselectButton);
         statsPanel.add(saveMapButton);
 
         add(statsPanel, BorderLayout.CENTER);
@@ -187,11 +204,33 @@ class StatisticsPanel extends JPanel {
     }
 
     private void toggleEditMode() {
-        editMode = !editMode;
-        addRoadButton.setVisible(editMode);
-        removeRoadButton.setVisible(editMode);
-        saveMapButton.setVisible(editMode);
+        selectorEditor.toggleEditorMode(); // Active/désactive le mode éditeur
+
+        boolean isEditMode = selectorEditor.getEditorMode();
+        
+        addRoadButton.setVisible(isEditMode);
+        removeButton.setVisible(isEditMode);
+        addBuildingButton.setVisible(isEditMode);
+        deselectButton.setVisible(isEditMode);
+        saveMapButton.setVisible(isEditMode);
+
         revalidate();
         repaint();
+    }
+
+    private void addRoad(){
+
+    }
+
+    private void remove(){
+
+    }
+
+    private void addBuilding(){
+
+    }
+
+    private void saveMap(){
+
     }
 }
