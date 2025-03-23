@@ -1,23 +1,11 @@
 package model.Vehicules;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.Random;
-
-import model.Intersection;
-import model.Path;
-import model.Road;
-import model.Selectable;
-import model.Statistics;
-import model.TrafficLight;
+import model.*;
 import utils.Direction;
 
-public abstract class Vehicles implements Selectable {
+import java.util.*;
 
+public abstract class Vehicles implements Selectable {
     // Vehicle dimensions
     protected double width;
     protected double length;
@@ -33,7 +21,6 @@ public abstract class Vehicles implements Selectable {
     protected double speed;
 
     protected double speedSignBoard;
-    protected String imagePath;
     protected double consumption;
 
     // Movement metrics
@@ -47,6 +34,7 @@ public abstract class Vehicles implements Selectable {
 
     // Current context
     protected Road currentRoad;
+    protected Lane currentLane;
     protected Direction turnDirection;
     protected Path path;
 
@@ -55,8 +43,7 @@ public abstract class Vehicles implements Selectable {
     protected boolean reachedTarget = false;
     protected List<Intersection> intersectionPool;
 
-    private boolean selected;
-    private Statistics statistics;
+    public abstract void accelerate(double speedTarget);
 
     public void setIntersectionPool(List<Intersection> pool) {
         this.intersectionPool = pool;
@@ -95,6 +82,38 @@ public abstract class Vehicles implements Selectable {
             targetIntersection = null;
         }
         return true;
+    }
+
+    protected void move(double speed) {
+        if (speed <= 0 || path == null || path.isEndOfPath(x, y))
+            return;
+
+        Road actualRoad = path.getActualRoad();
+        if (actualRoad == null || currentLane == null)
+            return;
+        Intersection next = actualRoad.getEndIntersection();
+
+        double dx = next.getX() - x;
+        double dy = next.getY() - y;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < speed) {
+            x = next.getX();
+            y = next.getY();
+            Road nextRoad = path.getNextRoad();
+            if (nextRoad != null) {
+                changeRoad(nextRoad);
+                path.nextPath();
+            } else {
+                stop();
+            }
+            return;
+        }
+
+        int dirX = dx == 0 ? 0 : dx > 0 ? 1 : -1;
+        int dirY = dy == 0 ? 0 : dy > 0 ? 1 : -1;
+        x += dirX * speed;
+        y += dirY * speed;
     }
 
     protected void chooseNewTargetAndPath() {
@@ -156,9 +175,9 @@ public abstract class Vehicles implements Selectable {
         return path;
     }
 
-    public abstract void accelerate(double speedTarget);
-
-    // Getters
+    public void stop() {
+        this.speed = 0;
+    }
 
     public double getX() {
         return x;
@@ -180,51 +199,23 @@ public abstract class Vehicles implements Selectable {
         return path;
     }
 
-    // Setter
     public void setPath(Path path) {
         this.path = path;
     }
 
-    protected void move(double speed) {
-        if (speed <= 0 || path == null || path.isEndOfPath(x, y))
-            return;
+    public void changeRoad(Road road) {
+        this.currentRoad = road;
+        this.currentLane = road.getLanes().stream()
+                .filter(lane -> lane.getDirection() == this.currentDirection)
+                .findFirst()
+                .orElse(null);
 
-        Road actualRoad = path.getActualRoad();
-        if (actualRoad == null)
-            return;
-        Intersection next = actualRoad.getEndIntersection();
-
-        double dx = next.getX() - x;
-        double dy = next.getY() - y;
-        double distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < speed) {
-            x = next.getX();
-            y = next.getY();
-            Road nextRoad = path.getNextRoad();
-            if (nextRoad != null) {
-                changeRoad(nextRoad);
-                path.nextPath();
-            } else {
-                stop();
-            }
-            return;
+        if (this.currentLane != null) {
+            this.currentLane.getVehicles().add(this);
         }
 
-        int dirX = dx == 0 ? 0 : dx > 0 ? 1 : -1;
-        int dirY = dy == 0 ? 0 : dy > 0 ? 1 : -1;
-        x += dirX * speed;
-        y += dirY * speed;
-    }
-
-    public void stop() {
-        this.speed = 0;
-    }
-
-    public void changeRoad(Road road) {
-        currentRoad = road;
-        x = road.getStartIntersection().getX();
-        y = road.getStartIntersection().getY();
+        this.x = road.getStartIntersection().getX();
+        this.y = road.getStartIntersection().getY();
     }
 
     public double distanceTo(Intersection intersection) {
@@ -252,28 +243,4 @@ public abstract class Vehicles implements Selectable {
     public boolean isAmbulanceVehicle() {
         return this instanceof Ambulance;
     }
-
-    @Override
-    public void select() {
-        selected = true;
-    }
-
-    /**
-     * Deselects the vehicle
-     */
-    @Override
-    public void deselect() {
-        selected = false;
-    }
-
-    /**
-     * Checks if the vehicle is selected
-     * 
-     * @return true if the vehicle is selected
-     */
-    @Override
-    public boolean isSelected() {
-        return selected;
-    }
-
 }
