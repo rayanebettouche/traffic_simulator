@@ -114,7 +114,7 @@ class StatisticsPanel extends JPanel {
         add(statsPanel, BorderLayout.CENTER);
 
         JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Changer le layout pour une disposition verticale
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Vertical layout
         buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
         buttonPanel.setBackground(new Color(45, 59, 80));
 
@@ -140,7 +140,7 @@ class StatisticsPanel extends JPanel {
         editButton.setAlignmentX(CENTER_ALIGNMENT);
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
 
-        // Action du bouton "Map Edit"
+        // Map edit action
         editButton.addActionListener(e -> toggleEditMode());
 
         updateStatistics();
@@ -204,7 +204,7 @@ class StatisticsPanel extends JPanel {
     }
 
     private void toggleEditMode() {
-        selectorEditor.toggleEditorMode(); // Active/désactive le mode éditeur
+        selectorEditor.toggleEditorMode(); // Toggle editor mode
 
         boolean isEditMode = selectorEditor.getEditorMode();
         
