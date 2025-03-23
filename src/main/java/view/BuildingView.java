@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -53,6 +54,13 @@ public class BuildingView extends JPanel {
         gc.drawImage(image.getImage(), 0, 0, (int) building.getWidth(),
                 (int) building.getLength(),
                 this);
+
+        // Draw a red border if selected
+        if (selectorEditor.isSelected()) {
+            gc.setColor(Color.RED);
+            ((Graphics2D) gc).setStroke(new BasicStroke(3));
+            gc.drawRect(0, 0, getWidth() - 1, getHeight() - 1);
+        }
 
     }
 
