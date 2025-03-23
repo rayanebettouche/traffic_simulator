@@ -74,8 +74,41 @@ public abstract class Vehicles implements Selectable {
         return path;
     }
 
+    // Setter
     public void setPath(Path path) {
         this.path = path;
+    }
+
+    protected void move(double speed) {
+        if (speed <= 0 || path == null || path.isEndOfPath(x, y))
+            return;
+
+        Road actualRoad = path.getActualRoad();
+        if (actualRoad == null)
+            return;
+        Intersection next = actualRoad.getEndIntersection();
+
+        double dx = next.getX() - x;
+        double dy = next.getY() - y;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < speed) {
+            x = next.getX();
+            y = next.getY();
+            Road nextRoad = path.getNextRoad();
+            if (nextRoad != null) {
+                changeRoad(nextRoad);
+                path.nextPath();
+            } else {
+                stop();
+            }
+            return;
+        }
+
+        int dirX = dx == 0 ? 0 : dx > 0 ? 1 : -1;
+        int dirY = dy == 0 ? 0 : dy > 0 ? 1 : -1;
+        x += dirX * speed;
+        y += dirY * speed;
     }
 
     public void stop() {
