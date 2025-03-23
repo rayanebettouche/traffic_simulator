@@ -78,9 +78,8 @@ public abstract class Vehicles implements Selectable {
         this.path = path;
     }
 
-    @Override
-    public void select() {
-        selected = true;
+    public void stop() {
+        this.speed = 0;
     }
 
     public void changeRoad(Road road) {
@@ -113,6 +112,11 @@ public abstract class Vehicles implements Selectable {
 
     public boolean isAmbulanceVehicle() {
         return this instanceof Ambulance;
+    }
+
+    @Override
+    public void select() {
+        selected = true;
     }
 
     /**
