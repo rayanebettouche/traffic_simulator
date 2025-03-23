@@ -21,6 +21,7 @@ public abstract class Vehicles implements Selectable {
     protected double speed;
 
     protected double speedSignBoard;
+    protected String imagePath;
     protected double consumption;
 
     // Movement metrics
@@ -91,13 +92,25 @@ public abstract class Vehicles implements Selectable {
         Road actualRoad = path.getActualRoad();
         if (actualRoad == null || currentLane == null)
             return;
+
+        Direction dir = currentLane.getDirection();
+        switch (dir) {
+            case NORTH:
+                y -= speed;
+                break;
+            case SOUTH:
+                y += speed;
+                break;
+            case EAST:
+                x += speed;
+                break;
+            case WEST:
+                x -= speed;
+                break;
+        }
+
         Intersection next = actualRoad.getEndIntersection();
-
-        double dx = next.getX() - x;
-        double dy = next.getY() - y;
-        double distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < speed) {
+        if (distanceTo(next) <= speed) {
             x = next.getX();
             y = next.getY();
             Road nextRoad = path.getNextRoad();
@@ -107,13 +120,7 @@ public abstract class Vehicles implements Selectable {
             } else {
                 stop();
             }
-            return;
         }
-
-        int dirX = dx == 0 ? 0 : dx > 0 ? 1 : -1;
-        int dirY = dy == 0 ? 0 : dy > 0 ? 1 : -1;
-        x += dirX * speed;
-        y += dirY * speed;
     }
 
     protected void chooseNewTargetAndPath() {
