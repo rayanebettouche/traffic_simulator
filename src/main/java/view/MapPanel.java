@@ -19,6 +19,8 @@ import model.CityMap;
 import model.Intersection;
 import model.Lane;
 import model.Road;
+import model.TrafficLight;
+import utils.Direction;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -71,6 +73,35 @@ public class MapPanel extends JPanel {
         for (Road road : map.getRoads()) {
             RoadView roadView = new RoadView(road, map);
             add(roadView);
+
+            // add trafficlight view
+            if(road.hasTrafficLight()){
+                TrafficLight trafficLight = road.getTrafficLight();
+                TrafficLightView trafficLightView = new TrafficLightView(trafficLight);
+
+                Intersection end = road.getEndIntersection();
+                int width = 60;
+                int height = 180;
+                //get the x y from the end and creat the trafficlight
+                int x = end.getX();
+                int y = end.getY();
+
+                if (road.getDirection() == Direction.NORTH){
+                    x += end.getWidth();
+                    y += (end.getHeight() - height) / 2;
+                }else if(road.getDirection() == Direction.SOUTH){
+                    x += end.getWidth();
+                    y += (end.getHeight() + height) / 2;
+                }else if(road.getDirection() == Direction.EAST) {
+                    x += (end.getWidth() + width) / 2;
+                    y += end.getHeight();
+                }else {
+                    x += (end.getWidth() - width) / 2;
+                    y += end.getHeight();
+                }
+                trafficLightView.setBounds(x,y,width,height);
+                add(trafficLightView);
+            }
         }
         for (Buildings buildings : map.getBuildings()) {
             BuildingView buildingView = new BuildingView(buildings, map);
