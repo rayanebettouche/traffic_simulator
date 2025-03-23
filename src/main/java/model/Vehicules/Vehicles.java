@@ -83,6 +83,38 @@ public abstract class Vehicles implements Selectable {
         selected = true;
     }
 
+    public void changeRoad(Road road) {
+        currentRoad = road;
+        x = road.getStartIntersection().getX();
+        y = road.getStartIntersection().getY();
+    }
+
+    public double distanceTo(Intersection intersection) {
+        return Math.sqrt(Math.pow(intersection.getX() - x, 2) + Math.pow(intersection.getY() - y, 2));
+    }
+
+    public boolean isTurningLeft() {
+        return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
+                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
+                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
+                (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
+    }
+
+    public boolean isGoingStraight() {
+        return currentDirection == turnDirection;
+    }
+
+    public boolean isComingFromRight(Vehicles other) {
+        return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
+                (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||
+                (this.currentDirection == Direction.SOUTH && other.currentDirection == Direction.EAST) ||
+                (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
+    }
+
+    public boolean isAmbulanceVehicle() {
+        return this instanceof Ambulance;
+    }
+
     /**
      * Deselects the vehicle
      */
