@@ -52,6 +52,32 @@ public abstract class Vehicles implements Selectable {
     private boolean selected;
     private Statistics statistics;
 
+    // Getters
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public double getSpeed() {
+        return speed;
+    }
+
+    public Road getCurrentRoad() {
+        return currentRoad;
+    }
+
+    public Path getPath() {
+        return path;
+    }
+
+    public void setPath(Path path) {
+        this.path = path;
+    }
+
     @Override
     public void select() {
         selected = true;
