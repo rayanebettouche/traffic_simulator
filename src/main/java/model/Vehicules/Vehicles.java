@@ -1,6 +1,11 @@
 package model.Vehicules;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Random;
 
 import model.Intersection;
@@ -112,6 +117,43 @@ public abstract class Vehicles implements Selectable {
             this.path = new Path(currentRoad.getEndIntersection(), targetIntersection, pathToTarget);
             this.reachedTarget = false;
         }
+    }
+
+    private List<Road> dijkstra(Intersection start, Intersection end) {
+        Map<Intersection, Road> prevRoadMap = new HashMap<>();
+        Map<Intersection, Integer> distances = new HashMap<>();
+        PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(distances::get));
+
+        for (Intersection inter : intersectionPool) {
+            distances.put(inter, Integer.MAX_VALUE);
+        }
+        distances.put(start, 0);
+        queue.add(start);
+
+        while (!queue.isEmpty()) {
+            Intersection current = queue.poll();
+            if (current.equals(end))
+                break;
+
+            for (Road road : current.getOutgoingRoads()) {
+                Intersection neighbor = road.getEndIntersection();
+                int newDist = distances.get(current) + road.getLength();
+                if (newDist < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+                    distances.put(neighbor, newDist);
+                    prevRoadMap.put(neighbor, road);
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        List<Road> path = new ArrayList<>();
+        Intersection step = end;
+        while (prevRoadMap.containsKey(step)) {
+            Road road = prevRoadMap.get(step);
+            path.add(0, road);
+            step = road.getStartIntersection();
+        }
+        return path;
     }
 
     public abstract void accelerate(double speedTarget);
