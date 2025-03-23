@@ -1,6 +1,7 @@
 package model.Vehicules;
 
 import java.util.List;
+import java.util.Random;
 
 import model.Intersection;
 import model.Path;
@@ -51,6 +52,69 @@ public abstract class Vehicles implements Selectable {
 
     private boolean selected;
     private Statistics statistics;
+
+    public void setIntersectionPool(List<Intersection> pool) {
+        this.intersectionPool = pool;
+    }
+
+    public boolean roll() {
+        if (path == null || targetIntersection == null || reachedTarget || path.isEndOfPath(x, y)) {
+            chooseNewTargetAndPath();
+            return false;
+        }
+
+        Road road = path.getActualRoad();
+        if (road == null)
+            return false;
+        Intersection end = road.getEndIntersection();
+        TrafficLight light = road.getTrafficLight();
+
+        if (distanceTo(end) <= 5) {
+            end.addWaitingcar(this);
+            if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+                stop();
+                return false;
+            }
+            if (!end.canMove(this)) {
+                stop();
+                return false;
+            }
+        }
+
+        double speedTarget = Math.min(speedSignBoard, maxSpeed);
+        accelerate(speedTarget);
+        move(speed);
+
+        if (path.isEndOfPath(x, y)) {
+            reachedTarget = true;
+            targetIntersection = null;
+        }
+        return true;
+    }
+
+    protected void chooseNewTargetAndPath() {
+        if (intersectionPool == null || intersectionPool.isEmpty())
+            return;
+
+        int totalWeight = intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
+        int rand = new Random().nextInt(totalWeight);
+        int sum = 0;
+        for (Intersection i : intersectionPool) {
+            sum += i.getWeight();
+            if (rand < sum) {
+                targetIntersection = i;
+                break;
+            }
+        }
+
+        if (targetIntersection != null) {
+            List<Road> pathToTarget = dijkstra(currentRoad.getEndIntersection(), targetIntersection);
+            this.path = new Path(currentRoad.getEndIntersection(), targetIntersection, pathToTarget);
+            this.reachedTarget = false;
+        }
+    }
+
+    public abstract void accelerate(double speedTarget);
 
     // Getters
 
