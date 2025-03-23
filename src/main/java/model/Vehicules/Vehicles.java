@@ -161,8 +161,11 @@ public abstract class Vehicles implements Selectable {
     public boolean canProceedThroughIntersection(Intersection intersection) {
         TrafficLight trafficLight = currentRoad.getTrafficLight();
 
-        if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
-            return false; // Stop at red light
+        if (trafficLight != null && !trafficLight.getLights().isEmpty()) {
+            TrafficLight.Light light = trafficLight.getLights().get(0);
+            if(light.getCurrentState() == TrafficLight.LightState.RED){
+                return false; // Stop at red light
+            }
         }
 
         intersection.addWaitingcar(this);

@@ -226,8 +226,11 @@ public class TraficManager {
             if (vehicle.distanceToStopIntersection() <= 5) {
                 intersection.addWaitingcar(vehicle);
 
-                if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
-                    vehicle.stop();
+                if (trafficLight != null && !trafficLight.getLights().isEmpty()) {
+                    TrafficLight.Light light = trafficLight.getLights().get(0);
+                    if(light.getCurrentState() == TrafficLight.LightState.RED){
+                        vehicle.stop();
+                    }
                 } else {
                     intersection.handlePriority();
                 }
