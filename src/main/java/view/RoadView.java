@@ -49,6 +49,7 @@ public class RoadView extends JPanel{
             public void mouseClicked(MouseEvent e) {
                 selectorEditor.handleSelectable(road, SELECTABLE.ROAD);
                 System.out.println("Road selected: " + road.getId());
+                System.out.println(selectorEditor.isSelected());
                 repaint();
             }
         });

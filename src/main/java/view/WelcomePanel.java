@@ -16,14 +16,17 @@ import java.awt.event.*;
 public class WelcomePanel extends JPanel {
 
     private Image backgroundImage;
+    private CityMap citymap;
 
     /**
      * Constructor for WelcomePanel
      * Initializes the graphical components and menu options
      */
-    public WelcomePanel() {
+    public WelcomePanel(CityMap citymap) {
         // Background
         backgroundImage = new ImageIcon("src/main/resources/welcomeBackground.png").getImage();
+
+        this.citymap = citymap;
 
         // Creates the main panel with vertical layout
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -87,7 +90,7 @@ public class WelcomePanel extends JPanel {
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, citymap), new MapPanel()));
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -104,7 +107,7 @@ public class WelcomePanel extends JPanel {
             System.out.println("Game loaded successfully");
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
-                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, citymap), new MapPanel()));
                 topFrame.revalidate();
                 topFrame.repaint();
             }

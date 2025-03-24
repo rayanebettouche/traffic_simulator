@@ -9,11 +9,13 @@ import java.util.List;
 import javax.swing.JComponent;
 
 import controller.Selector.SELECTABLE;
+import model.Buildings;
 import model.CityMap;
 import model.TraficManager;
 import model.Intersection;
 import model.Path;
 import model.Road;
+import model.School;
 import model.Selectable;
 import model.TrafficLight;
 import model.Vehicules.Vehicles;
@@ -114,14 +116,29 @@ public class SelectorEditor {
 	}
 
 	public void delete(Selectable selectable, SELECTABLE type) {
-		switch (type) {
-			case INTERSECTION:
+		if (selectable == null) return;
 
-				break;
+    switch (type) {
+        case ROAD:
+            Road roadToRemove = (Road) selectable;
+            city.getRoads().remove(roadToRemove);
+            System.out.println("Road deleted : ID " + roadToRemove.getId());
+            break;
+        case INTERSECTION:
+            Intersection intersectionToRemove = (Intersection) selectable;
+            city.getIntersections().remove(intersectionToRemove);
+            System.out.println("Intersection deleted");
+            break;
+        case BUILDING:
+            city.getBuildings().remove(selectable);
+            System.out.println("Building deleted");
+            break;
+        default:
+            System.out.println("No type");
+            return;
+    }
 
-			default:
-				break;
-		}
+    deselect();  // Réinitialiser la sélection après suppression
 	}
 
 	// Deselects all selected items
@@ -138,17 +155,70 @@ public class SelectorEditor {
 		selectedItem = selectable; // Add to selected items
 		isSelected = true; // Set selection flag
 		typeSelected = type; // Set type of selected item
+		System.out.println("Selected : " + selectable + " Type " + type);
 	}
 
 	public void addItem(int x, int y) {
-		if (editorType == null)
+		if (editorType == null) {
+			System.out.println("no type");
 			return;
+		}
+	
 		switch (editorType) {
 			case INTERSECTION:
-
+				// Add an intersection
+				Intersection newIntersection = new Intersection(
+					city.getIntersections().size() + 1,
+					"Intersection " + (city.getIntersections().size() + 1),
+					x, y
+				);
+				city.addIntersection(newIntersection);
+				System.out.println("added at" + x + ", " + y + ")");
 				break;
-
+	
+			case ROAD:
+				// Verify if an intersection is selected
+				if (!(selectedItem instanceof Intersection)) {
+					System.out.println("select an intersection first");
+					return;
+				}
+	
+				Intersection startIntersection = (Intersection) selectedItem;
+	
+				// End intersection
+				Intersection endIntersection = new Intersection(
+					city.getIntersections().size() + 1,
+					"Intersection " + (city.getIntersections().size() + 1),
+					x, y
+				);
+				city.addIntersection(endIntersection);
+	
+				// Create road between intersections
+				Road newRoad = new Road(
+					city.getRoads().size() + 1,
+					"Road " + (city.getRoads().size() + 1),
+					startIntersection,
+					endIntersection,
+					50,  // max speed
+					2,   // number of lanes
+					null // no traffic light
+				);
+				city.addRoad(newRoad);
+	
+				System.out.println("new road added between " + startIntersection.getName() + " and " + endIntersection.getName());
+				break;
+	
+			case BUILDING:
+				// add a building
+				Buildings newBuilding = new School(
+					100, 100, x, y
+				);
+				city.addBuilding(newBuilding);
+				System.out.println("building added (" + x + ", " + y + ")");
+				break;
+	
 			default:
+				System.out.println("no type");
 				break;
 		}
 	}
@@ -171,5 +241,17 @@ public class SelectorEditor {
 	
 	public boolean getEditorMode() {
 		return editorMode;
+	}
+
+	public void setEditorType(SELECTABLE editorType) {
+		this.editorType = editorType;
+	}
+
+	public CityMap getCity() {
+		return city;
+	}
+	
+	public void setCity(CityMap city) {
+		this.city = city;
 	}
 }

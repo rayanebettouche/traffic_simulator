@@ -4,6 +4,11 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
 
 import javax.swing.JFrame;
@@ -15,6 +20,7 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
+import model.CityMap;
 import model.Statistics;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
@@ -39,6 +45,7 @@ class StatisticsPanel extends JPanel {
     private JButton saveMapButton;
     private JButton deselectButton;
     private SelectorEditor selectorEditor;
+    private CityMap citymap;
 
 
     /**
@@ -46,10 +53,11 @@ class StatisticsPanel extends JPanel {
      *
      * @param statistics statistics model containing the stats to display
      */
-    public StatisticsPanel(Statistics statistics) {
+    public StatisticsPanel(Statistics statistics, CityMap citymap) {
         super();
         this.statistics = statistics;
-        this.selectorEditor = new SelectorEditor(null);
+        this.citymap = citymap;
+        this.selectorEditor = new SelectorEditor(citymap);
 
         setBackground(new Color(45, 59, 80));
 
@@ -99,7 +107,7 @@ class StatisticsPanel extends JPanel {
         deselectButton.setVisible(selectorEditor.getEditorMode());
         saveMapButton.setVisible(selectorEditor.getEditorMode());
 
-        addRoadButton.addActionListener(e -> selectorEditor.addItem(0, 0));
+        addRoadButton.addActionListener(e -> addRoad());
         removeButton.addActionListener(e -> remove());
         addBuildingButton.addActionListener(e -> addBuilding());
         deselectButton.addActionListener(e -> selectorEditor.deselect());
@@ -197,7 +205,7 @@ class StatisticsPanel extends JPanel {
     private void returnToMenu() {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new WelcomePanel());
+            topFrame.setContentPane(new WelcomePanel(citymap));
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -219,18 +227,45 @@ class StatisticsPanel extends JPanel {
     }
 
     private void addRoad(){
-
+        selectorEditor.setEditorType(SELECTABLE.ROAD); // add type road
+        selectorEditor.addItem(0, 0); // default coordinates
     }
 
     private void remove(){
-
+        if (selectorEditor.isSelected()) {
+            selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
+            repaint();
+        } else {
+            System.out.println("nothing to delete");
+        }
     }
 
     private void addBuilding(){
-
+        selectorEditor.setEditorType(SELECTABLE.BUILDING); // add type building
+        selectorEditor.addItem(0, 0); // default coordinates
     }
 
     private void saveMap(){
+        String filename = "map.sav";  // save file
 
+    // save map
+    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
+        oos.writeObject(selectorEditor.getCity());
+        System.out.println("Carte sauvegardée avec succès dans " + filename);
+    } catch (IOException e) {
+        System.out.println("Erreur lors de la sauvegarde de la carte : " + e.getMessage());
+    }
+
+    // load map
+    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
+        CityMap loadedCity = (CityMap) ois.readObject();
+        selectorEditor.setCity(loadedCity);
+        System.out.println("Carte rechargée avec succès !");
+    } catch (IOException | ClassNotFoundException e) {
+        System.out.println("Erreur lors du rechargement de la carte : " + e.getMessage());
+    }
+
+    // refresh display
+    repaint();
     }
 }

@@ -29,7 +29,7 @@ public class MainFrame {
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
-        WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
+        WelcomePanel welcomePanel = new WelcomePanel(cityMap); // Creates an instance of WelcomePanel
         mainFrame.setContentPane(welcomePanel); // Sets the WelcomePanel as the
                                                                                         // content pane
     
