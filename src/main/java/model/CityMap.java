@@ -229,6 +229,10 @@ public class CityMap implements Serializable {
             }
         }
 
+        for(Road road : roads){
+            road.setTrafficLight(null);
+        }
+
     }
 
     Intersection getIntersection(int x, int y) {
@@ -359,6 +363,12 @@ public class CityMap implements Serializable {
     public void genearte_city(int width, int height) {
         generate_Intersections_and_Roads(width, height);
         generate_buildings();
+        trafficlightManagers = new ArrayList<>();
+        for (Intersection intersection : intersections) {
+            TrafficlightManager manager = new TrafficlightManager(intersection);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
+        }
         System.out.println("le nombre de routes genere est ;" + roads.size());
         System.out.println("le nombre d inetrsectoins est :" + intersections.size());
         System.out.println("le nombre de buildings generes " + buildings.size());

@@ -77,30 +77,32 @@ public class MapPanel extends JPanel {
             // add trafficlight view
             if(road.hasTrafficLight()){
                 TrafficLight trafficLight = road.getTrafficLight();
+                int numLights = trafficLight.getLights().size();
                 TrafficLightView trafficLightView = new TrafficLightView(trafficLight);
 
                 Intersection end = road.getEndIntersection();
-                int width = 60;
-                int height = 180;
+                int width = 30;
+                int height = 30;
                 //get the x y from the end and creat the trafficlight
                 int x = end.getX();
                 int y = end.getY();
 
                 if (road.getDirection() == Direction.NORTH){
                     x += end.getWidth();
-                    y += (end.getHeight() - height) / 2;
+                    y += (end.getHeight() + height) / 2;
                 }else if(road.getDirection() == Direction.SOUTH){
                     x += end.getWidth();
-                    y += (end.getHeight() + height) / 2;
+                    y += (end.getHeight() - height) / 2;
                 }else if(road.getDirection() == Direction.EAST) {
-                    x += (end.getWidth() + width) / 2;
-                    y += end.getHeight();
-                }else {
                     x += (end.getWidth() - width) / 2;
                     y += end.getHeight();
+                }else {
+                    x += (end.getWidth() + width) / 2;
+                    y += end.getHeight();
                 }
-                trafficLightView.setBounds(x,y,width,height);
+                trafficLightView.setBounds(x,y,35 * numLights,height);
                 add(trafficLightView);
+                setComponentZOrder(trafficLightView, 0);
             }
         }
         for (Buildings buildings : map.getBuildings()) {

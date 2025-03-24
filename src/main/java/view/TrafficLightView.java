@@ -23,13 +23,19 @@ public class TrafficLightView extends JPanel{
         setOpaque(false);
 
         loadIcons();//load the images
+        
 
     }
 
     private void loadIcons(){
-        redIcon = new ImageIcon("src/main/resources/redlight.png");
-        yellowIcon = new ImageIcon("src/main/resources/yellowlight.png"); 
-        greenIcon = new ImageIcon("src/main/resources/greenlight.png");  
+        int panelWidth = 30;
+        int panelHeight = 30;
+        redIcon = new ImageIcon(new ImageIcon("src/main/resources/redlight.png")
+        .getImage().getScaledInstance(panelWidth, panelHeight, Image.SCALE_SMOOTH));
+        yellowIcon = new ImageIcon(new ImageIcon("src/main/resources/yellowlight.png")
+        .getImage().getScaledInstance(panelWidth, panelHeight, Image.SCALE_SMOOTH));
+        greenIcon = new ImageIcon(new ImageIcon("src/main/resources/greenlight.png")
+        .getImage().getScaledInstance(panelWidth, panelHeight, Image.SCALE_SMOOTH));
     }
 
     protected void paintComponent(Graphics g){
@@ -57,7 +63,7 @@ public class TrafficLightView extends JPanel{
             //draw the light
             if(iconToDraw != null){
                 iconToDraw.paintIcon(this, g2d, xoffset, 0);
-                xoffset += 5;
+                xoffset += 35;
             }
         }
     }

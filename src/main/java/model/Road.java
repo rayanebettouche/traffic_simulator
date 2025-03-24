@@ -157,8 +157,9 @@ public class Road implements Selectable {
     public void setTrafficLight(TrafficLight trafficLight) {
         if(trafficLight == null){
             this.trafficLight = buildTrafficLights();
+        }else{
+            this.trafficLight = trafficLight;
         }
-        this.trafficLight = trafficLight;
     }
 
     /**
