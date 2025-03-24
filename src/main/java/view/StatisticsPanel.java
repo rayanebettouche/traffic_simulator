@@ -148,9 +148,6 @@ class StatisticsPanel extends JPanel {
         editButton.setAlignmentX(CENTER_ALIGNMENT);
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
 
-        // Map edit action
-        editButton.addActionListener(e -> toggleEditMode());
-
         updateStatistics();
     }
 
@@ -211,26 +208,33 @@ class StatisticsPanel extends JPanel {
         }
     }
 
+    /**
+     * To switch between editormode = true / editormode = false
+     */
     private void toggleEditMode() {
-        selectorEditor.toggleEditorMode(); // Toggle editor mode
-
-        boolean isEditMode = selectorEditor.getEditorMode();
-        
-        addRoadButton.setVisible(isEditMode);
-        removeButton.setVisible(isEditMode);
-        addBuildingButton.setVisible(isEditMode);
-        deselectButton.setVisible(isEditMode);
-        saveMapButton.setVisible(isEditMode);
-
+        selectorEditor.toggleEditorMode();
+        addRoadButton.setVisible(selectorEditor.getEditorMode());
+        removeButton.setVisible(selectorEditor.getEditorMode());
+        addBuildingButton.setVisible(selectorEditor.getEditorMode());
+        deselectButton.setVisible(selectorEditor.getEditorMode());
+        saveMapButton.setVisible(selectorEditor.getEditorMode());
+        System.out.println(selectorEditor.getEditorMode());
         revalidate();
         repaint();
     }
 
+
+    /**
+     * Add road in editor mode
+     */
     private void addRoad(){
         selectorEditor.setEditorType(SELECTABLE.ROAD); // add type road
         selectorEditor.addItem(0, 0); // default coordinates
     }
 
+    /**
+     * Remove selected items in editor mode
+     */
     private void remove(){
         if (selectorEditor.isSelected()) {
             selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
@@ -240,6 +244,9 @@ class StatisticsPanel extends JPanel {
         }
     }
 
+    /**
+     * Add building in editor mode
+     */
     private void addBuilding(){
         selectorEditor.setEditorType(SELECTABLE.BUILDING); // add type building
         selectorEditor.addItem(0, 0); // default coordinates
@@ -248,7 +255,7 @@ class StatisticsPanel extends JPanel {
     private void saveMap(){
         String filename = "map.sav";  // save file
 
-    // save map
+    // save map in editor mode
     try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
         oos.writeObject(selectorEditor.getCity());
         System.out.println("saved in " + filename);
@@ -256,7 +263,7 @@ class StatisticsPanel extends JPanel {
         System.out.println("error :  " + e.getMessage());
     }
 
-    // load map
+    // load map in editor mode
     try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
         CityMap loadedCity = (CityMap) ois.readObject();
         selectorEditor.setCity(loadedCity);
