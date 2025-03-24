@@ -1,18 +1,19 @@
 package model.Vehicules;
 
+import model.Lane;
 import model.Road;
 
 public class SportCar extends Vehicles {
 
-    public SportCar(Road road) {
+    public SportCar(int x, int y, Lane lane, Road road) {
+        super(x, y, lane, road);
         width = 24;
-        length = 60;
+        length = 100;
         accelerationSpeed = 50;
         maxSpeed = 300;
         imagePath = "";
         consumption = 8.6;
         safeDistance = 90;
-        currentRoad = road;
     }
 
     @Override

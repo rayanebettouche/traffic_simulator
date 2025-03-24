@@ -1,6 +1,7 @@
 package model.Vehicules;
 
 import model.Intersection;
+import model.Lane;
 import model.Path;
 import model.Road;
 import model.TrafficLight;
@@ -21,28 +22,28 @@ public abstract class Vehicles {
     protected double accelerationSpeed; // Acceleration rate
     protected double maxSpeed; // Maximum possible speed
     protected double speed; // Current speed
-
     protected double speedSignBoard; // Speed limit from road sign
-
     protected String imagePath; // Path to vehicle image
-
     protected double consumption; // Fuel consumption
-
     // Movement metrics
     protected double distanceTraveled; // Total distance traveled
     protected double timeStart; // Start time
-
     // Following parameters
     protected double safeDistance; // Safe distance to maintain
     protected boolean followMode; // Following mode active
     protected Vehicles followVehicles; // Vehicle being followed
-
     protected int currentPriority = 1; // Vehicle priority level
-
     protected Road currentRoad; // Current road
+    protected Lane LaneCurrentLane;// current Lane
     protected Direction turnDirection; // Next turn direction
-
     protected Path path;
+
+    public Vehicles(int x, int y, Lane lane, Road road) {
+        this.x = x;
+        this.y = y;
+        this.LaneCurrentLane = lane;
+        this.currentRoad = road;
+    }
 
     /**
      * Activates following mode for a given vehicle.
@@ -134,8 +135,6 @@ public abstract class Vehicles {
         int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
         int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
 
-        
-
         // let the car move
         x += dx * speed;
         y += dy * speed;
@@ -150,13 +149,13 @@ public abstract class Vehicles {
      */
     public boolean canProceedThroughIntersection(Intersection intersection) {
         TrafficLight trafficLight = currentRoad.getTrafficLight();
-
-        if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
-            return false; // Stop at red light
-        }
-
+        // if (trafficLight != null && trafficLight.getCurrentState() ==
+        // TrafficLight.LightState.RED) {
+        // return false; // Stop at red light
+        // }
         intersection.addWaitingcar(this);
         return intersection.canMove(this);
+
     }
 
     public void stop() {
@@ -164,6 +163,14 @@ public abstract class Vehicles {
     }
 
     // Getters
+    public double getSafeDistance() {
+        return safeDistance;
+    }
+
+    public void setSafeDistance(double safeDistance) {
+        this.safeDistance = safeDistance;
+    }
+
     public double getX() {
         return x;
     }
@@ -228,10 +235,6 @@ public abstract class Vehicles {
         path.nextPath();
     }
 
-    
-
-    
-
     public String getImagePath() {
         return imagePath;
     }
@@ -266,7 +269,7 @@ public abstract class Vehicles {
         currentRoad = road;
         x = currentRoad.getStartIntersection().getX();
         y = currentRoad.getStartIntersection().getY();
-        speedSignBoard = currentRoad.getMaxSpeed();  // Met à jour la limite de vitesse selon la route
+        speedSignBoard = currentRoad.getMaxSpeed(); // Met à jour la limite de vitesse selon la route
     }
 
     public double distanceToStopIntersection() {

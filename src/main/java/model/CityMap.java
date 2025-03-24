@@ -144,7 +144,7 @@ public class CityMap {
         Random random = new Random();
         // Générer les positions Y avec un espacement uniforme
         while (true) {
-            int rand = random.nextInt(100, 350);
+            int rand = random.nextInt(150, 450);
             int nblanes = random.nextInt(1, 4);
             int Road_height = nblanes * Lane.LANE_WIDTH;
             if (acc + rand < height) {
@@ -165,7 +165,7 @@ public class CityMap {
         Random random = new Random();
         // Générer les positions Y avec un espacement uniforme
         while (true) {
-            int rand = random.nextInt(100, 300);
+            int rand = random.nextInt(150, 400);
             int nblanes = random.nextInt(1, 3);
             int Road_width = nblanes * Lane.LANE_WIDTH;
             if (acc + rand < width) {
@@ -320,48 +320,24 @@ public class CityMap {
         }
     }
 
-    void generate_Vehicles(int nb_roads) {
-        Random random = new Random();
-        Vehicles vehicles = null;
+    public void generate_Vehicles() {
         for (Road road : roads) {
-            for (int i = 0; i < 3; i++) {
-                int rand = random.nextInt(5);
-
-                switch (rand) {
-                    case 0:
-                        vehicles = new Car(road);
-                        break;
-                    case 1:
-                        vehicles = new Ambulance(road);
-                        break;
-                    case 2:
-                        vehicles = new SportCar(road);
-                        break;
-                    case 3:
-                        vehicles = new Motorcycle(road);
-                        break;
-                    case 4:
-                        vehicles = new Truck(road);
-                        break;
-                    default:
-                        break;
-                }
-                this.vehicles.add(vehicles);
+            for (Lane lane : road.getLanes()) {
+                vehicles.addAll(lane.getVehicles());
             }
         }
-
     }
 
     public List<Vehicles> getVehicles() {
         return vehicles;
+
     }
 
     public void genearte_city(int width, int height) {
         generate_Intersections_and_Roads(width, height);
         generate_buildings();
-        System.out.println("le nombre de routes genere est ;" + roads.size());
-        System.out.println("le nombre d inetrsectoins est :" + intersections.size());
-        System.out.println("le nombre de buildings generes " + buildings.size());
+        generate_Vehicles();
+        System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
 
 }

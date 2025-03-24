@@ -20,8 +20,6 @@ public class RoadView extends JPanel {
         setLayout(null);
         this.road = road;
         setSize(new Dimension(road.getNumLanes() * Lane.getLANE_WIDTH(), (int) road.getLength()));
-        Random random = new Random();
-        setBackground(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
         if (road.isHorizontal()) {
             setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
                     (int) road.getStartIntersection().getY(), (int) road.getLength(), (int) road.getWidth());
@@ -51,8 +49,11 @@ public class RoadView extends JPanel {
 
     void update_size(double scale) {
         for (Component cmp : getComponents()) {
-            cmp.setBounds((int) (cmp.getX() * scale), (int) (cmp.getY() * scale), (int) (getWidth() * scale),
-                    (int) (getHeight() * scale));
+            if (cmp instanceof LaneView) {
+                LaneView laneView = (LaneView) cmp;
+                laneView.update_size(scale);
+            }
+
         }
         repaint();
         revalidate();

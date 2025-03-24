@@ -1,11 +1,13 @@
 package model.Vehicules;
 
+import model.Lane;
 import model.Road;
 
 public class Truck extends Vehicles {
-    public Truck(Road road){
+    public Truck(int x, int y, Lane lane, Road road) {
+        super(x, y, lane, road);
         width = 24;
-        length = 120;
+        length = 200;
         accelerationSpeed = 15;
         maxSpeed = 140;
         imagePath = "";

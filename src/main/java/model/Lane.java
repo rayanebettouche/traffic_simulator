@@ -1,7 +1,13 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Random;
 
+import model.Vehicules.Ambulance;
+import model.Vehicules.Car;
+import model.Vehicules.Motorcycle;
+import model.Vehicules.SportCar;
+import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Direction;
 
@@ -10,47 +16,119 @@ public class Lane {
     private ArrayList<Vehicles> vehicles;
     private Direction direction;
     private int length;
-    public static int LANE_WIDTH = 40;
-
-    
+    public static int LANE_WIDTH = 50;
+    private String directionpath;
 
     private int id;
 
     public Lane(Road road, int id) {
         this.road = road;
         length = (int) road.getLength();
-        this.vehicles = new ArrayList<>();
         this.id = id;
+        vehicles = new ArrayList<>();
         if (road.isVertical()) {
             switch (id) {
                 case 1:
                     direction = Direction.SOUTH;
+                    directionpath = "/DownArrow.png";
                     break;
                 case 2:
                     direction = Direction.SOUTH;
+                    directionpath = "/DownArrow.png";
                     break;
                 case 3:
                     direction = Direction.NORTH;
+                    directionpath = "/UpArrow.png";
                     break;
-
             }
         } else {
             switch (id) {
                 case 1:
                     direction = Direction.EAST;
+                    directionpath = "/RightArrow.png";
                     break;
                 case 2:
                     direction = Direction.EAST;
+                    directionpath = "/RightArrow.png";
                     break;
                 case 3:
                     direction = Direction.WEST;
+                    directionpath = "/LeftArrow.png";
                     break;
             }
-        }
 
+        }
+        generate_Vehicles();
+       
     }
 
-    
+    public void generate_Vehicles() {
+        int counter = 0;
+        Random random = new Random();
+        while (counter <= length) {
+            int rand = random.nextInt(0, 100);
+            if (rand < 100) {
+                if (road.isVertical()) {
+                    switch (rand % 5) {
+                        case 0:
+                            Vehicles car = new Car(getX(), counter, this, road);
+                            vehicles.add(car);
+                            counter += car.getLength() + car.getSafeDistance();
+                            break;
+                        case 1:
+                            Vehicles truck = new Truck(getX(), counter, this, road);
+                            vehicles.add(truck);
+                            counter += truck.getLength() + truck.getSafeDistance();
+                            break;
+                        case 2:
+                            Vehicles motorcycle = new Motorcycle(getX(), counter, this, road);
+                            vehicles.add(motorcycle);
+                            counter += motorcycle.getLength() + motorcycle.getSafeDistance();
+                            break;
+                        case 3:
+                            Vehicles sportCar = new SportCar(getX(), counter, this, road);
+                            vehicles.add(sportCar);
+                            counter += sportCar.getLength() + sportCar.getSafeDistance();
+                            break;
+                        case 4:
+                            Vehicles ambulance = new Ambulance(getX(), counter, this, road);
+                            vehicles.add(ambulance);
+                            counter += ambulance.getLength() + ambulance.getSafeDistance();
+                            break;
+                    }
+                } else {
+                    switch (rand % 5) {
+                        case 0:
+                            Vehicles car = new Car(counter, getY(), this, road);
+                            vehicles.add(car);
+                            counter += car.getLength() + car.getSafeDistance();
+                            break;
+                        case 1:
+                            Vehicles truck = new Truck(counter, getY(), this, road);
+                            vehicles.add(truck);
+                            counter += truck.getLength() + truck.getSafeDistance();
+                            break;
+                        case 2:
+                            Vehicles motorcycle = new Motorcycle(counter, getY(), this, road);
+                            vehicles.add(motorcycle);
+                            counter += motorcycle.getLength() + motorcycle.getSafeDistance();
+                            break;
+                        case 3:
+                            Vehicles sportCar = new SportCar(counter, getY(), this, road);
+                            vehicles.add(sportCar);
+                            counter += sportCar.getLength() + sportCar.getSafeDistance();
+                            break;
+                        case 4:
+                            Vehicles ambulance = new Ambulance(counter, getY(), this, road);
+                            vehicles.add(ambulance);
+                            counter += ambulance.getLength() + ambulance.getSafeDistance();
+                            break;
+                    }
+                }
+            }
+            counter += 10;
+        }
+    }
 
     public Road getRoad() {
         return road;
@@ -91,12 +169,30 @@ public class Lane {
     public void setId(int id) {
         this.id = id;
     }
+
     public static int getLANE_WIDTH() {
         return LANE_WIDTH;
     }
 
     public static void setLANE_WIDTH(int lANE_WIDTH) {
         LANE_WIDTH = lANE_WIDTH;
+    }
+
+    int getX() {
+        return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
+
+    }
+
+    int getY() {
+        return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
+    }
+
+    public String getDirectionpath() {
+        return directionpath;
+    }
+
+    public void setDirectionpath(String directionpath) {
+        this.directionpath = directionpath;
     }
 
 }
