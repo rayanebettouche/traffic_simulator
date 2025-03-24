@@ -51,31 +51,36 @@ public abstract class Vehicles implements Selectable {
     }
 
     public boolean roll() {
+        // 1. Checks if a new target or path needs to be selected
         if (path == null || targetIntersection == null || reachedTarget || path.isEndOfPath(x, y)) {
             chooseNewTargetAndPath();
             return false;
         }
 
         Road road = path.getActualRoad();
-        if (road == null)
+        if (road == null || currentLane == null)
             return false;
-        Intersection end = road.getEndIntersection();
-        TrafficLight light = road.getTrafficLight();
 
-        if (distanceTo(end) <= 5) {
-            end.addWaitingcar(this);
-            if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
-                stop();
-                return false;
+        // 2. Sort vehicles in the lane based on direction (to identify front vehicles)
+        Comparator<Vehicles> comparator = (v1, v2) -> {
+            switch (currentLane.getDirection()) {
+                case NORTH:
+                    return Double.compare(v1.getY(), v2.getY());
+                case SOUTH:
+                    return Double.compare(v2.getY(), v1.getY());
+                case EAST:
+                    return Double.compare(v2.getX(), v1.getX());
+                case WEST:
+                    return Double.compare(v1.getX(), v2.getX());
+                default:
+                    return 0;
             }
-            if (!end.canMove(this)) {
-                stop();
-                return false;
-            }
-        }
+        };
+    }
 
-        double speedTarget = Math.min(speedSignBoard, maxSpeed);
-        accelerate(speedTarget);
+    double speedTarget = Math.min(speedSignBoard, maxSpeed);
+
+    accelerate(speedTarget);
         move(speed);
 
         if (path.isEndOfPath(x, y)) {

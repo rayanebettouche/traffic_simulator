@@ -5,6 +5,7 @@
 ### Rayane
 
 ### Roman
+<<<<<<< HEAD
 - Implementation de `SelectorEditor.java`.
 - Implementation des statistiques basiques pour les véhicules.
 - Implementation de la fenetre pour modifier les valeurs des feux de signalisations.
@@ -13,6 +14,11 @@
 ### Junyu
 - Implementation de `TrafficLightView.java`
 - Modification de `TrafficLight.java`
+=======
+
+### Junyu
+
+>>>>>>> d30663d (add report)
 ### Wenxiang
 
 ### Nicolas
