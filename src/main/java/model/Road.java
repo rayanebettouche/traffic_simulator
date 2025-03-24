@@ -309,11 +309,18 @@ public class Road implements Selectable {
             } else if (hasStraight && hasRight) { // right and straight
                 t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
             } else {
+<<<<<<< HEAD
                 //if don't konw the type
                 t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
             }   
         }
         else {
+=======
+                // if don't konw the type
+                tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+            }
+        } else {
+>>>>>>> dev
             // the other situation
             t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
         }
