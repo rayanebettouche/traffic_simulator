@@ -251,18 +251,18 @@ class StatisticsPanel extends JPanel {
     // save map
     try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
         oos.writeObject(selectorEditor.getCity());
-        System.out.println("Carte sauvegardée avec succès dans " + filename);
+        System.out.println("saved in " + filename);
     } catch (IOException e) {
-        System.out.println("Erreur lors de la sauvegarde de la carte : " + e.getMessage());
+        System.out.println("error :  " + e.getMessage());
     }
 
     // load map
     try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
         CityMap loadedCity = (CityMap) ois.readObject();
         selectorEditor.setCity(loadedCity);
-        System.out.println("Carte rechargée avec succès !");
+        System.out.println("map loaded");
     } catch (IOException | ClassNotFoundException e) {
-        System.out.println("Erreur lors du rechargement de la carte : " + e.getMessage());
+        System.out.println("error : " + e.getMessage());
     }
 
     // refresh display
