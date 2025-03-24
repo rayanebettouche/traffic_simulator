@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import utils.Direction;
 import java.util.ArrayList;
 import java.util.List;
-
 /**
  * Represents a road in a city traffic simulation.
  * Each road connects two intersections and has properties such as length, speed
@@ -116,7 +115,7 @@ public class Road implements Selectable {
      * @return The road length.
      */
     public int getLength() {
-        return (int) length;
+        return (int)length;
     }
 
     /**
@@ -156,7 +155,7 @@ public class Road implements Selectable {
     }
 
     public void setTrafficLight(TrafficLight trafficLight) {
-        if (trafficLight == null) {
+        if(trafficLight == null){
             this.trafficLight = buildTrafficLights();
         }else{
             this.trafficLight = trafficLight;
@@ -166,7 +165,7 @@ public class Road implements Selectable {
     /**
      * Gets the direction of the road.
      * 
-     * @return le direction de road
+     * @return le direction de road 
      */
     public Direction getDirection() {
         int deltaX = endIntersection.getX() - startIntersection.getX();
@@ -211,7 +210,6 @@ public class Road implements Selectable {
     public boolean isSelected() {
         return selected;
     }
-
     /*
      * @return if is the road vertical
      */
@@ -248,8 +246,8 @@ public class Road implements Selectable {
         this.lanes = lanes;
     }
 
-    public TrafficLight buildTrafficLights() {
-        // get the number of the road at the end intersection
+    public TrafficLight buildTrafficLights(){
+        // get the number of the road at the end intersection 
         int numroad = endIntersection.getOutgoingRoads().size();
 
         int redDuration = 5000;
@@ -258,13 +256,14 @@ public class Road implements Selectable {
 
         TrafficLight t1 = new TrafficLight();
 
-        if (numroad == 4) {
-            t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
+        if(numroad == 4){
+            t1.addLight(TrafficLight.SignalType.LEFT,redDuration,yellowDuration,greenDuration);
             t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
-        } else if (numroad == 3) {
+        }
+        else if (numroad == 3){
             Direction currentDir = this.getDirection();
 
-            // direction of other road
+            //direction of other road
             Direction leftDir = null, straightDir = currentDir, rightDir = null;
 
             switch (currentDir) {
@@ -286,7 +285,7 @@ public class Road implements Selectable {
                     break;
             }
 
-            // check the direction of the outcoming road
+            //check the direction of the outcoming road 
             boolean hasLeft = false, hasStraight = false, hasRight = false;
             for (Road r : endIntersection.getOutgoingRoads()) {
                 Direction d = r.getDirection();
@@ -298,8 +297,8 @@ public class Road implements Selectable {
                     hasRight = true;
                 }
             }
-
-            // add different type de light
+            
+            //add different type de light 
             if (hasLeft && hasStraight) { // left and straight
                 t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
                 t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
@@ -309,18 +308,11 @@ public class Road implements Selectable {
             } else if (hasStraight && hasRight) { // right and straight
                 t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
             } else {
-<<<<<<< HEAD
                 //if don't konw the type
                 t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
             }   
         }
         else {
-=======
-                // if don't konw the type
-                tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
-            }
-        } else {
->>>>>>> dev
             // the other situation
             t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
         }
