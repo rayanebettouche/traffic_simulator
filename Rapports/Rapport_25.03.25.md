@@ -11,7 +11,8 @@
 - Modification de `TrafficLight.java`
 
 ### Junyu
-
+- Implementation de `TrafficLightView.java`
+- Modification de `TrafficLight.java`
 ### Wenxiang
 
 ### Nicolas
