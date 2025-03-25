@@ -101,18 +101,21 @@ class StatisticsPanel extends JPanel {
         deselectButton = new JButton("Deselect");
         saveMapButton = new JButton("Save Map");
 
+        // Makes the buttons visible or not based on editor mode
         addRoadButton.setVisible(selectorEditor.getEditorMode());
         removeButton.setVisible(selectorEditor.getEditorMode());
         addBuildingButton.setVisible(selectorEditor.getEditorMode());
         deselectButton.setVisible(selectorEditor.getEditorMode());
         saveMapButton.setVisible(selectorEditor.getEditorMode());
 
+        // Add the actions when clicked
         addRoadButton.addActionListener(e -> addRoad());
         removeButton.addActionListener(e -> remove());
         addBuildingButton.addActionListener(e -> addBuilding());
         deselectButton.addActionListener(e -> selectorEditor.deselect());
         saveMapButton.addActionListener(e -> saveMap());
         
+        // Add buttons in the statsPanel
         statsPanel.add(addRoadButton);
         statsPanel.add(removeButton);
         statsPanel.add(addBuildingButton);
@@ -121,11 +124,13 @@ class StatisticsPanel extends JPanel {
 
         add(statsPanel, BorderLayout.CENTER);
 
+        // Panel to place buttons
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Vertical layout
         buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
         buttonPanel.setBackground(new Color(45, 59, 80));
 
+        // Button to toggle editor mode
         JButton editButton = new JButton("Map Edit");
         editButton.setFont(new Font("Arial", Font.BOLD, 15));
         editButton.setPreferredSize(new Dimension(200, 40));
@@ -134,6 +139,7 @@ class StatisticsPanel extends JPanel {
         editButton.setForeground(Color.BLACK);
         editButton.addActionListener(e -> toggleEditMode());
         
+        // Button to return to the menu
         JButton menuButton = new JButton("Menu");
         menuButton.setFont(new Font("Arial", Font.BOLD, 15));
         menuButton.setPreferredSize(new Dimension(200, 20));
@@ -142,9 +148,13 @@ class StatisticsPanel extends JPanel {
         menuButton.setForeground(Color.BLACK);
         menuButton.addActionListener(e -> returnToMenu());
 
+        // Add edit and menu button in button panel
         buttonPanel.add(editButton);
         buttonPanel.add(menuButton);
+
+        // Add buttonPanel 
         add(buttonPanel, BorderLayout.SOUTH);
+
         editButton.setAlignmentX(CENTER_ALIGNMENT);
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
 

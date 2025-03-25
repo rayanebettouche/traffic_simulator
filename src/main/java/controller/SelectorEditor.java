@@ -115,6 +115,11 @@ public class SelectorEditor {
 		};
 	}
 
+	/**
+	 * Delete an item from the map
+	 * @param selectable item selected
+	 * @param type type of the item selected 
+	 */
 	public void delete(Selectable selectable, SELECTABLE type) {
 		if (selectable == null) return;
 
@@ -158,6 +163,11 @@ public class SelectorEditor {
 		System.out.println("Selected : " + selectable + " Type " + type);
 	}
 
+	/**
+	 * Add an item (Intersection, Road, Building) at coordinates x, y
+	 * @param x coordinate x
+	 * @param y coordinate y
+	 */
 	public void addItem(int x, int y) {
 		if (editorType == null) {
 			System.out.println("no type");
