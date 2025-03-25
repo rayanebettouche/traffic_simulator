@@ -1,13 +1,11 @@
 package model.Vehicules;
 
-import model.Intersection;
-import model.Lane;
-import model.Path;
-import model.Road;
-import model.TrafficLight;
+import model.*;
 import utils.Direction;
 
-public abstract class Vehicles {
+import java.util.*;
+
+public abstract class Vehicles implements Selectable {
     // Vehicle dimensions
     protected double width;
 
@@ -36,6 +34,8 @@ public abstract class Vehicles {
     protected Road currentRoad; // Current road
     protected Lane LaneCurrentLane;// current Lane
     protected Direction turnDirection; // Next turn direction
+    // Current context
+    protected Lane currentLane;
     protected Path path;
 
     public Vehicles(int x, int y, Lane lane, Road road) {
@@ -45,83 +45,85 @@ public abstract class Vehicles {
         this.currentRoad = road;
     }
 
-    /**
-     * Activates following mode for a given vehicle.
-     *
-     * @param vehicle The vehicle to follow
-     */
-    public void setFollowVehicles(Vehicles vehicle, Path path) {
-        followMode = true;
-        followVehicles = vehicle;
-        this.path = path;
-    }
-
-    /**
-     * Deactivates following mode.
-     */
-    public void desactiveFollowVehicles() {
-        followMode = false;
-        followVehicles = null;
-    }
-
-    public double getSpeed() {
-        return speed;
-    }
+    // AI-based navigation
+    protected Intersection targetIntersection;
+    protected boolean reachedTarget = false;
+    protected List<Intersection> intersectionPool;
 
     public abstract void accelerate(double speedTarget);
 
-    /**
-     * Moves the vehicle forward considering constraints
-     * (speed limit, followed vehicle, intersections, etc.).
-     *
-     * @return true if movement was performed
+    public void setIntersectionPool(List<Intersection> pool) {
+        this.intersectionPool = pool;
+    }
+
+    /*
+     * public boolean roll() {
+     * if (path == null || targetIntersection == null || reachedTarget ||
+     * path.isEndOfPath(x, y)) {
+     * chooseNewTargetAndPath();
+     * return false;
+     * }
+     * 
+     * Road road = path.getActualRoad();
+     * if (road == null)
+     * return false;
+     * Intersection end = road.getEndIntersection();
+     * TrafficLight light = road.getTrafficLight();
+     * 
+     * if (distanceTo(end) <= 5) {
+     * end.addWaitingcar(this);
+     * if (light != null && light.getCurrentState() == TrafficLight.LightState.RED)
+     * {
+     * stop();
+     * return false;
+     * }
+     * if (!end.canMove(this)) {
+     * stop();
+     * return false;
+     * }
+     * }
      */
-    public boolean roll() {
-        if (followMode) {
-            double speedTarget = Math.min(Math.min(speedSignBoard, followVehicles.getSpeed()), maxSpeed);
-            accelerate(speedTarget);
-            move(speed);
-        } else {
-            double speedTarget = Math.min(speedSignBoard, maxSpeed);
-            accelerate(speedTarget);
-            move(speed);
+
+    double speedTarget = Math.min(speedSignBoard, maxSpeed);
+
+    accelerate(speedTarget);
+        move(speed);
+
+        if (path.isEndOfPath(x, y)) {
+            reachedTarget = true;
+            targetIntersection = null;
         }
         return true;
     }
 
-    /**
-     * Moves the vehicle according to its path while considering intersections
-     * and road transitions.
-     *
-     * @param speed Movement speed
-     */
     protected void move(double speed) {
-        if (speed <= 0 || path.isEndOfPath(x, y))
+        if (speed <= 0 || path == null || path.isEndOfPath(x, y))
             return;
 
-        double distanceToStop, deltaX, deltaY;
         Road actualRoad = path.getActualRoad();
+        if (actualRoad == null || currentLane == null)
+            return;
 
-        if (actualRoad == null)
-            return; // No road, vehicle should stop
+        Direction dir = currentLane.getDirection();
+        switch (dir) {
+            case NORTH:
+                y -= speed;
+                break;
+            case SOUTH:
+                y += speed;
+                break;
+            case EAST:
+                x += speed;
+                break;
+            case WEST:
+                x -= speed;
+                break;
+        }
 
-        Intersection nextIntersection = actualRoad.getEndIntersection();
-
-        deltaX = nextIntersection.getX() - x;
-        deltaY = nextIntersection.getY() - y;
-        distanceToStop = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-
-        // Check if the vehicle is near an intersection
-        if (distanceToStop < speed) {
-            x = nextIntersection.getX();
-            y = nextIntersection.getY();
-
-            if (!canProceedThroughIntersection(nextIntersection)) {
-                stop();
-                return;
-            }
-
-            // Move to the next road
+        Intersection next = actualRoad.getEndIntersection();
+        if (distanceTo(next) <= speed) {
+            x = next.getX();
+            y = next.getY();
             Road nextRoad = path.getNextRoad();
             if (nextRoad != null) {
                 changeRoad(nextRoad);
@@ -129,37 +131,70 @@ public abstract class Vehicles {
             } else {
                 stop();
             }
-            return;
         }
-
-        int dx = deltaX == 0 ? 0 : deltaX > 0 ? 1 : -1;
-        int dy = deltaY == 0 ? 0 : deltaY > 0 ? 1 : -1;
-
-        // let the car move
-        x += dx * speed;
-        y += dy * speed;
     }
 
-    /**
-     * Determines if the vehicle can pass through an intersection.
-     * Checks for traffic lights and priority rules.
-     *
-     * @param intersection The intersection the vehicle is approaching
-     * @return True if the vehicle can proceed, false otherwise
-     */
-    public boolean canProceedThroughIntersection(Intersection intersection) {
-        TrafficLight trafficLight = currentRoad.getTrafficLight();
-        // if (trafficLight != null && trafficLight.getCurrentState() ==
-        // TrafficLight.LightState.RED) {
-        // return false; // Stop at red light
-        // }
-        intersection.addWaitingcar(this);
-        return intersection.canMove(this);
+    protected void chooseNewTargetAndPath() {
+        if (intersectionPool == null || intersectionPool.isEmpty())
+            return;
 
+        int totalWeight = intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
+        int rand = new Random().nextInt(totalWeight);
+        int sum = 0;
+        for (Intersection i : intersectionPool) {
+            sum += i.getWeight();
+            if (rand < sum) {
+                targetIntersection = i;
+                break;
+            }
+        }
+
+        if (targetIntersection != null) {
+            List<Road> pathToTarget = dijkstra(currentRoad.getEndIntersection(), targetIntersection);
+            this.path = new Path(currentRoad.getEndIntersection(), targetIntersection, pathToTarget);
+            this.reachedTarget = false;
+        }
+    }
+
+    private List<Road> dijkstra(Intersection start, Intersection end) {
+        Map<Intersection, Road> prevRoadMap = new HashMap<>();
+        Map<Intersection, Integer> distances = new HashMap<>();
+        PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(distances::get));
+
+        for (Intersection inter : intersectionPool) {
+            distances.put(inter, Integer.MAX_VALUE);
+        }
+        distances.put(start, 0);
+        queue.add(start);
+
+        while (!queue.isEmpty()) {
+            Intersection current = queue.poll();
+            if (current.equals(end))
+                break;
+
+            for (Road road : current.getOutgoingRoads()) {
+                Intersection neighbor = road.getEndIntersection();
+                int newDist = distances.get(current) + road.getLength();
+                if (newDist < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+                    distances.put(neighbor, newDist);
+                    prevRoadMap.put(neighbor, road);
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        List<Road> path = new ArrayList<>();
+        Intersection step = end;
+        while (prevRoadMap.containsKey(step)) {
+            Road road = prevRoadMap.get(step);
+            path.add(0, road);
+            step = road.getStartIntersection();
+        }
+        return path;
     }
 
     public void stop() {
-        speed = 0;
+        this.speed = 0;
     }
 
     // Getters
@@ -179,28 +214,12 @@ public abstract class Vehicles {
         return y;
     }
 
-    public Direction getCurrentDirection() {
-        return currentDirection;
-    }
-
-    public double getSpeedSignBoard() {
-        return speedSignBoard;
-    }
-
-    public boolean isFollowMode() {
-        return followMode;
-    }
-
-    public Vehicles getFollowVehicles() {
-        return followVehicles;
+    public double getSpeed() {
+        return speed;
     }
 
     public Road getCurrentRoad() {
         return currentRoad;
-    }
-
-    public Direction getTurnDirection() {
-        return turnDirection;
     }
 
     public Path getPath() {
@@ -215,10 +234,6 @@ public abstract class Vehicles {
         return length;
     }
 
-    public void setLength(double length) {
-        this.length = length;
-    }
-
     public double getWidth() {
         return width;
     }
@@ -227,25 +242,29 @@ public abstract class Vehicles {
         this.width = width;
     }
 
-    public boolean isEndOfPath() {
-        return path.isEndOfPath(x, y);
+    public void setLength(double length) {
+        this.length = length;
     }
 
-    public void nextPath() {
-        path.nextPath();
+    public void changeRoad(Road road) {
+        this.currentRoad = road;
+        this.currentLane = road.getLanes().stream()
+                .filter(lane -> lane.getDirection() == this.currentDirection)
+                .findFirst()
+                .orElse(null);
+
+        if (this.currentLane != null) {
+            this.currentLane.getVehicles().add(this);
+        }
+
+        this.x = road.getStartIntersection().getX();
+        this.y = road.getStartIntersection().getY();
     }
 
-    public String getImagePath() {
-        return imagePath;
+    public double distanceTo(Intersection intersection) {
+        return Math.sqrt(Math.pow(intersection.getX() - x, 2) + Math.pow(intersection.getY() - y, 2));
     }
 
-    public void setImagePath(String imagePath) {
-        this.imagePath = imagePath;
-    }
-
-    /**
-     * Determines if the vehicle is turning left.
-     */
     public boolean isTurningLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
                 (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
@@ -260,18 +279,6 @@ public abstract class Vehicles {
         return this instanceof Ambulance;
     }
 
-    /**
-     * Changes the current road of the vehicle.
-     *
-     * @param road New road
-     */
-    public void changeRoad(Road road) {
-        currentRoad = road;
-        x = currentRoad.getStartIntersection().getX();
-        y = currentRoad.getStartIntersection().getY();
-        speedSignBoard = currentRoad.getMaxSpeed(); // Met à jour la limite de vitesse selon la route
-    }
-
     public double distanceToStopIntersection() {
         return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
                 + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
@@ -281,29 +288,9 @@ public abstract class Vehicles {
      * For the car go straight
      */
     public boolean isGoingStraight() {
-        return turnDirection == currentDirection;
+        return currentDirection == turnDirection;
     }
 
-    /*
-     * Check if the vehicle is turning left
-     */
-    public boolean TurnLeft() {
-        return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
-                (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
-                (currentDirection == Direction.SOUTH && turnDirection == Direction.EAST) ||
-                (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
-    }
-
-    /*
-     * Check if the vehicle has priority (ambulance)
-     */
-    public boolean AmbulanceVehicle() {
-        return this instanceof Ambulance;
-    }
-
-    /*
-     * Check if there is another vehicle coming from the right
-     */
     public boolean isComingFromRight(Vehicles other) {
         return (this.currentDirection == Direction.NORTH && other.currentDirection == Direction.WEST) ||
                 (this.currentDirection == Direction.EAST && other.currentDirection == Direction.NORTH) ||

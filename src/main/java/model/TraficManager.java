@@ -78,6 +78,21 @@ public class TraficManager {
     }
 
     /**
+     * Assigns a new path to idle vehicles.
+     * 
+     * @param n Number of intersections to assign as destinations
+     */
+    public Path getShortestPath(Intersection start, Intersection end) {
+        List<Intersection> destinations = new ArrayList<>();
+        destinations.add(end);
+        PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(destinations::indexOf));
+        queue.addAll(destinations);
+
+        List<Road> shortestPath = findOptimalPath(start, queue);
+        return new Path(start, end, shortestPath);
+    }
+
+    /**
      * Selects `n` intersections based on weighted probability.
      * 
      * @param n The number of intersections to select

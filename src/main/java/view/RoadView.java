@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 
 import model.Lane;
 import model.Road;
+import model.Selectable;
 
 public class RoadView extends JPanel {
     private Road road;
@@ -59,7 +60,7 @@ public class RoadView extends JPanel {
         revalidate();
     }
 
-    public Road getRaod() {
+    public Road getRoad() {
         return road;
     }
 
@@ -70,6 +71,6 @@ public class RoadView extends JPanel {
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-
     }
+
 }

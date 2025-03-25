@@ -9,7 +9,7 @@ import java.util.ArrayList;
  * Each intersection has a unique ID, a name, and maintains lists
  * of incoming and outgoing roads.
  */
-public class Intersection {
+public class Intersection implements Selectable{
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of the intersection on a 2D plane
@@ -21,6 +21,8 @@ public class Intersection {
     private TrafficlightManager trafficlightManager; // the trafficlightManager
 
     private int weight; // represents probability to be attributed as a target intersection.
+
+    private boolean selected = false; // is the road selected with the mouse
 
     /**
      * Constructs an intersection with a given ID and name.
@@ -243,6 +245,31 @@ public class Intersection {
     public List<Vehicles> getWaitingcar() {
         return waitingcar;
     }
+
+    /*
+     * select the intersection
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /*
+     * deselect the intersection
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the intersection is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
+	}
+
     public void setX(int x) {
         this.x = x;
     }

@@ -20,4 +20,22 @@ public class Ambulance extends Vehicles {
     public void accelerate(double speedTarget) {
         speed = speedTarget;
     }
+
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
+    @Override
+    public void deselect() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
+    }
+
+    @Override
+    public boolean isSelected() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
+    }
 }

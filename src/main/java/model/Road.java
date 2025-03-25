@@ -14,7 +14,7 @@ import java.util.List;
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
-public class Road {
+public class Road implements Selectable {
     private int id; // Unique identifier for the road
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road
@@ -26,6 +26,8 @@ public class Road {
     private ArrayList<Lane> lanes;// lanes
 
     public boolean isVertical;// to know if the road will be placed vertically(for the view)
+
+    private boolean selected = false; // is the road selected with the mouse
 
     /**
      * Constructs a road with specified attributes.
@@ -153,12 +155,14 @@ public class Road {
         return trafficLight;
     }
 
-    public void setTrafficLight(TrafficLight trafficLight) {
-        if (trafficLight == null) {
-            // this.trafficLight = buildTrafficLights();
-        }
-        this.trafficLight = trafficLight;
-    }
+    /*
+     * public void setTrafficLight(TrafficLight trafficLight) {
+     * if (trafficLight == null) {
+     * this.trafficLight = buildTrafficLights();
+     * }
+     * this.trafficLight = trafficLight;
+     * }
+     */
 
     /**
      * Gets the direction of the road.
@@ -186,6 +190,30 @@ public class Road {
     }
 
     /**
+     * Selects the road
+     */
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    /**
+     * Deselects the road
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the road is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
+    }
+
+    /*
      * @return if is the road vertical
      */
     public boolean isVertical() {
@@ -221,7 +249,7 @@ public class Road {
     }
 
     /*
-     * public TrafficLight buildTrafficLights(){
+     * public TrafficLight buildTrafficLights() {
      * // get the number of the road at the end intersection
      * int numroad = endIntersection.getOutgoingRoads().size();
      * 
@@ -231,16 +259,15 @@ public class Road {
      * 
      * TrafficLight t1 = new TrafficLight();
      * 
-     * if(numroad == 4){
-     * t1.addLight(TrafficLight.SignalType.LEFT,redDuration,yellowDuration,
+     * if (numroad == 4) {
+     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
      * greenDuration);
      * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
      * greenDuration);
-     * }
-     * else if (numroad == 3){
+     * } else if (numroad == 3) {
      * Direction currentDir = this.getDirection();
      * 
-     * //direction of other road
+     * // direction of other road
      * Direction leftDir = null, straightDir = currentDir, rightDir = null;
      * 
      * switch (currentDir) {
@@ -262,10 +289,10 @@ public class Road {
      * break;
      * }
      * 
-     * //check the direction of the outcoming road
+     * // check the direction of the outcoming road
      * boolean hasLeft = false, hasStraight = false, hasRight = false;
      * for (Road r : outgoing) {
-     * Direction d = r.getRoadDirection();
+     * Direction d = r.getDirection();
      * if (d == leftDir) {
      * hasLeft = true;
      * } else if (d == straightDir) {
@@ -275,29 +302,28 @@ public class Road {
      * }
      * }
      * 
-     * //add different type de light
+     * // add different type de light
      * if (hasLeft && hasStraight) { // left and straight
-     * tl.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
+     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
      * greenDuration);
-     * tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
+     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
      * greenDuration);
      * } else if (hasLeft && hasRight) { // T intersection
-     * tl.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
+     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
      * greenDuration);
-     * tl.addLight(TrafficLight.SignalType.RIGHT, redDuration, yellowDuration,
+     * t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, yellowDuration,
      * greenDuration);
      * } else if (hasStraight && hasRight) { // right and straight
-     * tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
+     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
      * greenDuration);
      * } else {
-     * //if don't konw the type
-     * tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
+     * // if don't konw the type
+     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
      * greenDuration);
      * }
-     * }
-     * else {
-     * // the other situation
-     * tl.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
+     * } else {
+     * // the other situation+
+     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
      * greenDuration);
      * }
      * 
