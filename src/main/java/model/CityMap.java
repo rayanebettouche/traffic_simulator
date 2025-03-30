@@ -234,25 +234,25 @@ public class CityMap implements Serializable {
 
         for (Road road : roads) {
             // get all the direction of the road
-            Set<Direction> laneDirections = new HashSet<>();
-            for (Lane lane : road.getLanes()) {
-                laneDirections.add(lane.getDirection());
-            }
+            //Set<Direction> laneDirections = new HashSet<>();
+            //for (Lane lane : road.getLanes()) {
+                //laneDirections.add(lane.getDirection());
+            //}
     
-            Direction mainDir = road.getDirection();
-            Direction oppDir = getOpposite(mainDir);
+            //Direction mainDir = road.getDirection();
+            //Direction oppDir = getOpposite(mainDir);
     
             TrafficLight tlEnd = null;
             TrafficLight tlStart = null;
     
             // if the road has the same direction lane then have endtrafficlight
-            if (laneDirections.contains(mainDir)) {
+            //if (laneDirections.contains(mainDir)) {
                 tlEnd = road.buildTrafficLights(road.getEndIntersection());
-            }
+            //}
             // if the road has the opposite direction lane then have starttrafficlight
-            if (laneDirections.contains(oppDir)) {
+            //if (laneDirections.contains(oppDir)) {
                 tlStart = road.buildTrafficLights(road.getStartIntersection());
-            }
+            //}
     
             // or it will be null
             road.setTrafficLights(tlEnd, tlStart);

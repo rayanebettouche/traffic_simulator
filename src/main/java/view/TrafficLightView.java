@@ -60,11 +60,44 @@ public class TrafficLightView extends JPanel{
                 iconToDraw = greenIcon;
             }
 
-            //draw the light
-            if(iconToDraw != null){
-                iconToDraw.paintIcon(this, g2d, xoffset, 0);
-                xoffset += 35;
+            double rotationAngle = 0;
+            //for the right light
+            if (light.getType() == TrafficLight.SignalType.RIGHT) {
+                if (light.getCurrentState() == TrafficLight.LightState.RED) {
+                    rotationAngle = Math.toRadians(180);
+                } else if (light.getCurrentState() == TrafficLight.LightState.GREEN ||
+                           light.getCurrentState() == TrafficLight.LightState.YELLOW) {
+                    rotationAngle = Math.toRadians(90);
+                }
             }
+            //for the left light
+            if (light.getType() == TrafficLight.SignalType.LEFT) {
+                if (light.getCurrentState() == TrafficLight.LightState.RED) {
+                    rotationAngle = Math.toRadians(0);
+                } else if (light.getCurrentState() == TrafficLight.LightState.GREEN ||
+                           light.getCurrentState() == TrafficLight.LightState.YELLOW) {
+                    rotationAngle = Math.toRadians(-90);
+                }
+            }
+            //for the straight light
+            if (light.getType() == TrafficLight.SignalType.STRAIGHT) {
+                if (light.getCurrentState() == TrafficLight.LightState.RED) {
+                    rotationAngle = Math.toRadians(90);
+                } else if (light.getCurrentState() == TrafficLight.LightState.GREEN ||
+                           light.getCurrentState() == TrafficLight.LightState.YELLOW) {
+                    rotationAngle = Math.toRadians(0);
+                }
+            }
+
+            int w = iconToDraw.getIconWidth();
+            int h = iconToDraw.getIconHeight();
+            java.awt.geom.AffineTransform old = g2d.getTransform();
+            g2d.translate(xoffset + w / 2, h / 2);
+            g2d.rotate(rotationAngle);
+            iconToDraw.paintIcon(this, g2d, -w / 2, -h / 2);
+            g2d.setTransform(old);
+
+            xoffset += 35;
         }
     }
 
