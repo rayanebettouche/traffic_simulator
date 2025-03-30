@@ -159,7 +159,7 @@ public abstract class Vehicles implements Selectable {
      * @return True if the vehicle can proceed, false otherwise
      */
     public boolean canProceedThroughIntersection(Intersection intersection) {
-        TrafficLight trafficLight = currentRoad.getTrafficLight();
+        TrafficLight trafficLight = currentRoad.getendTrafficLight();
 
         if (trafficLight != null && !trafficLight.getLights().isEmpty()) {
             TrafficLight.Light light = trafficLight.getLights().get(0);

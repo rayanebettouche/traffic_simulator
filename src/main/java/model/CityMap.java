@@ -7,8 +7,10 @@ import java.io.*;
 import java.lang.reflect.Array;
 import java.rmi.server.RMIClassLoaderSpi;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.awt.*;
 
 import model.Vehicules.Ambulance;
@@ -17,6 +19,7 @@ import model.Vehicules.Motorcycle;
 import model.Vehicules.SportCar;
 import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
+import utils.Direction;
 
 /*Based on wenxiang's idea, I've reconstructed the map.
  *now has only three lists to store everything. 
@@ -229,8 +232,30 @@ public class CityMap implements Serializable {
             }
         }
 
-        for(Road road : roads){
-            road.setTrafficLight(null);
+        for (Road road : roads) {
+            // get all the direction of the road
+            Set<Direction> laneDirections = new HashSet<>();
+            for (Lane lane : road.getLanes()) {
+                laneDirections.add(lane.getDirection());
+            }
+    
+            Direction mainDir = road.getDirection();
+            Direction oppDir = getOpposite(mainDir);
+    
+            TrafficLight tlEnd = null;
+            TrafficLight tlStart = null;
+    
+            // if the road has the same direction lane then have endtrafficlight
+            if (laneDirections.contains(mainDir)) {
+                tlEnd = road.buildTrafficLights(road.getEndIntersection());
+            }
+            // if the road has the opposite direction lane then have starttrafficlight
+            if (laneDirections.contains(oppDir)) {
+                tlStart = road.buildTrafficLights(road.getStartIntersection());
+            }
+    
+            // or it will be null
+            road.setTrafficLights(tlEnd, tlStart);
         }
 
     }
@@ -373,5 +398,16 @@ public class CityMap implements Serializable {
         System.out.println("le nombre d inetrsectoins est :" + intersections.size());
         System.out.println("le nombre de buildings generes " + buildings.size());
     }
+
+    private Direction getOpposite(Direction d) {
+        switch (d) {
+            case NORTH: return Direction.SOUTH;
+            case SOUTH: return Direction.NORTH;
+            case EAST:  return Direction.WEST;
+            case WEST:  return Direction.EAST;
+            default:    return d;
+        }
+    }
+
 
 }

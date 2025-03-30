@@ -31,8 +31,13 @@ public class TrafficlightManager{
      */
     private void initializeTrafficLights(){
         for(Road road : intersection.getIncomingRoads()){
-            if (road.hasTrafficLight()){
-                trafficLights.add(road.getTrafficLight());
+            if(road.hasTrafficLight() && intersection.equals(road.getEndIntersection())){
+                trafficLights.add(road.getendTrafficLight());
+            }
+        }
+        for(Road road : intersection.getOutgoingRoads()){
+            if (road.hasTrafficLight() && intersection.equals(road.getStartIntersection())){
+                trafficLights.add(road.getStartTrafficLight());
             }
         }
     }
@@ -53,9 +58,29 @@ public class TrafficlightManager{
         List<Direction> availableDirections = new ArrayList<>();
         //get all the direction
         for (Road road : intersection.getIncomingRoads()) {
-            Direction d = road.getDirection();
-            if (!availableDirections.contains(d)) {
-                availableDirections.add(d);
+            if(road.isVertical()){
+                Direction d = Direction.NORTH;
+                if (!availableDirections.contains(d)) {
+                    availableDirections.add(d);
+                }
+            }else{
+                Direction d = Direction.EAST;
+                if (!availableDirections.contains(d)) {
+                    availableDirections.add(d);
+                }
+            }
+        }
+        for (Road road : intersection.getOutgoingRoads()) {
+            if(road.isVertical()){
+                Direction d = Direction.SOUTH;
+                if (!availableDirections.contains(d)) {
+                    availableDirections.add(d);
+                }
+            }else{
+                Direction d = Direction.WEST;
+                if (!availableDirections.contains(d)) {
+                    availableDirections.add(d);
+                }
             }
         }
         
@@ -73,9 +98,19 @@ public class TrafficlightManager{
             case NORTH:
                 //Set NORTH and SOUTH to green and other to red
                 for (Road road : intersection.getIncomingRoads()) {
-                    TrafficLight tl = road.getTrafficLight();
+                    TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
-                        if (road.getDirection() == Direction.NORTH || road.getDirection() == Direction.SOUTH) {
+                        if (road.isHorizontal()) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                for (Road road : intersection.getOutgoingRoads()) {
+                    TrafficLight tl = road.getStartTrafficLight();
+                    if (tl != null) {
+                        if (road.isHorizontal()) {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
                         } else {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
@@ -87,9 +122,19 @@ public class TrafficlightManager{
             case SOUTH:
                 //SET NORTH AND SOUTH to green
                 for (Road road : intersection.getIncomingRoads()) {
-                    TrafficLight tl = road.getTrafficLight();
+                    TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.getDirection() == Direction.NORTH || road.getDirection() == Direction.SOUTH) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                for (Road road : intersection.getOutgoingRoads()) {
+                    TrafficLight tl = road.getStartTrafficLight();
+                    if (tl != null) {
+                        if (road.isHorizontal()) {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
                         } else {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
@@ -100,9 +145,19 @@ public class TrafficlightManager{
 
             case EAST:
                 for (Road road : intersection.getIncomingRoads()) {
-                    TrafficLight tl = road.getTrafficLight();
+                    TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.getDirection() == Direction.EAST || road.getDirection() == Direction.WEST) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                for (Road road : intersection.getOutgoingRoads()) {
+                    TrafficLight tl = road.getStartTrafficLight();
+                    if (tl != null) {
+                        if (road.isVertical()) {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
                         } else {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
@@ -113,9 +168,19 @@ public class TrafficlightManager{
 
             case WEST:
                 for (Road road : intersection.getIncomingRoads()) {
-                    TrafficLight tl = road.getTrafficLight();
+                    TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.getDirection() == Direction.EAST || road.getDirection() == Direction.WEST) {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                        } else {
+                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                        }
+                    }
+                }
+                for (Road road : intersection.getOutgoingRoads()) {
+                    TrafficLight tl = road.getStartTrafficLight();
+                    if (tl != null) {
+                        if (road.isVertical()) {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
                         } else {
                             tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
