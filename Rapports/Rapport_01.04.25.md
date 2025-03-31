@@ -9,6 +9,9 @@
 - Modification de RoadView, LaneView, BuildingView, ...
 - Modification de VehicleView
 ### Junyu
+- Add logic pour `Road.java`
+- Modification de  `trafficlightview.java`
+- Connect lane et trafficlight
 
 ### Wenxiang
 
