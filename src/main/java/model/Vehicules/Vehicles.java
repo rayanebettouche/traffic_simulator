@@ -4,6 +4,7 @@ import model.*;
 import utils.Direction;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public abstract class Vehicles implements Selectable {
     // Vehicle dimensions
@@ -76,6 +77,43 @@ public abstract class Vehicles implements Selectable {
                     return 0;
             }
         };
+
+        currentLane.getVehicles().sort(comparator);
+
+        // 3. Check front vehicle and keep safe distance
+        int index = currentLane.getVehicles().indexOf(this);
+        if (index > 0) {
+            Vehicles frontCar = currentLane.getVehicles().get(index - 1);
+            double gap = this.distanceTo(frontCar);
+
+            if (gap < safeDistance) {
+                // 4. Attempt lane change if too close to front vehicle
+                List<Lane> candidates = currentRoad.getLanes().stream()
+                        .filter(l -> l.getDirection() == currentDirection && l != currentLane)
+                        .collect(Collectors.toList());
+
+                for (Lane altLane : candidates) {
+                    boolean safe = altLane.getVehicles().stream()
+                            .noneMatch(v -> this.distanceTo(v) < safeDistance);
+
+                    if (safe) {
+                        currentLane.getVehicles().remove(this);
+                        currentLane = altLane;
+                        currentLane.getVehicles().add(this);
+                        System.out.println("Vehicle " + this + " changed lane to " + altLane);
+                        break;
+                    }
+                }
+
+                // 5. If lane change not possible, stop to avoid collision
+                if (currentLane.getVehicles().indexOf(this) > 0 &&
+                        this.distanceTo(currentLane.getVehicles()
+                                .get(currentLane.getVehicles().indexOf(this) - 1)) < safeDistance) {
+                    stop();
+                    return false;
+                }
+            }
+        }
     }
 
     double speedTarget = Math.min(speedSignBoard, maxSpeed);
