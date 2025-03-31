@@ -16,9 +16,14 @@ public class LaneView extends JPanel {
     private Lane lane;
     private ArrayList<VehicleView> vehicleViews;
 
+    private int x;
+    private int y;
+
     public LaneView(Lane lane, int x, int y) {
         super();
         this.lane = lane;
+        this.x = x;
+        this.y = y;
         setLayout(null);
         if (lane.getRoad().isVertical()) {
             setBounds(x, y, Lane.getLANE_WIDTH(), (int) lane.getRoad().getLength());
@@ -51,12 +56,12 @@ public class LaneView extends JPanel {
     }
 
     public void update_size(double scale) {
-        int newX = (int) Math.round(getX() * scale);
-        int newY = (int) Math.round(getY() * scale);
+        int newX = (int) Math.round(this.x * scale);
+        int newY = (int) Math.round(this.y * scale);
         if (lane.getRoad().isVertical()) {
-            setBounds(newX, newY, Lane.getLANE_WIDTH(), (int) Math.round(lane.getRoad().getLength() * scale));
+            setBounds(newX, newY, (int) (Lane.getLANE_WIDTH() * scale), (int) (lane.getRoad().getLength() * scale));
         } else {
-            setBounds(newX, newY, (int) Math.round(lane.getLength() * scale), Lane.getLANE_WIDTH());
+            setBounds(newX, newY, (int) Math.round(lane.getLength() * scale),(int) Math.round(Lane.getLANE_WIDTH() * scale));
         }
         if (vehicleViews == null)
             return;
@@ -65,7 +70,7 @@ public class LaneView extends JPanel {
             int y = vehicleView.getY();
             int width = vehicleView.getWidth();
             int height = vehicleView.getHeight();
-            vehicleView.setBounds(Math.round(x), Math.round(y), Math.round(width), Math.round(height));
+            vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),(int) Math.round(width * scale), (int) Math.round(height * scale));
         }
     }
 

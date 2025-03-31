@@ -48,7 +48,19 @@ public class RoadView extends JPanel {
         }
     }
 
-    void update_size(double scale) {
+    public void update_size(double scale) {
+
+        if (road.isHorizontal()) {
+            setBounds((int) ((road.getStartIntersection().getX() + road.getStartIntersection().getWidth()) * scale),
+                    (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale), (int) (road.getWidth() * scale));
+
+        }
+        if (road.isVertical()) {
+            setBounds((int) (road.getStartIntersection().getX() * scale),
+                    (int) ((road.getStartIntersection().getY() + road.getStartIntersection().getHeight()) * scale),
+                    (int) (road.getWidth() * scale), (int) (road.getLength() * scale));
+        }
+
         for (Component cmp : getComponents()) {
             if (cmp instanceof LaneView) {
                 LaneView laneView = (LaneView) cmp;
