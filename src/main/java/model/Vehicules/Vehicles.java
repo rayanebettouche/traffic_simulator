@@ -130,6 +130,19 @@ public abstract class Vehicles implements Selectable {
             }
         }
 
+        // 7. Proceed
+        double speedTarget = Math.min(speedSignBoard, maxSpeed);
+        accelerate(speedTarget);
+        move(speed);
+
+        // 8. If arrived at destination, reset target
+        if (path.isEndOfPath(x, y)) {
+            reachedTarget = true;
+            targetIntersection = null;
+        }
+
+        return true;
+
     }
 
     protected void move(double speed) {
