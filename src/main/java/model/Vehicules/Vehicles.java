@@ -56,33 +56,34 @@ public abstract class Vehicles implements Selectable {
         this.intersectionPool = pool;
     }
 
-    /*
-     * public boolean roll() {
-     * if (path == null || targetIntersection == null || reachedTarget ||
-     * path.isEndOfPath(x, y)) {
-     * chooseNewTargetAndPath();
-     * return false;
-     * }
-     * 
-     * Road road = path.getActualRoad();
-     * if (road == null)
-     * return false;
-     * Intersection end = road.getEndIntersection();
-     * TrafficLight light = road.getTrafficLight();
-     * 
-     * if (distanceTo(end) <= 5) {
-     * end.addWaitingcar(this);
-     * if (light != null && light.getCurrentState() == TrafficLight.LightState.RED)
-     * {
-     * stop();
-     * return false;
-     * }
-     * if (!end.canMove(this)) {
-     * stop();
-     * return false;
-     * }
-     * }
-     */
+    
+    public boolean roll() {
+    if (path == null || targetIntersection == null || reachedTarget ||
+    path.isEndOfPath(x, y)) {
+    chooseNewTargetAndPath();
+    return false;
+    }
+    
+    Road road = path.getActualRoad();
+    if (road == null)
+    return false;
+    Intersection end = road.getEndIntersection();
+    TrafficLight light = road.getTrafficLight();
+    
+    if (distanceTo(end) <= 5) {
+    end.addWaitingcar(this);
+    // here test
+    if (light != null && light.getLights().get(0).getCurrentState() == TrafficLight.LightState.RED)
+    {
+    stop();
+    return false;
+    }
+    if (!end.canMove(this)) {
+    stop();
+    return false;
+    }
+    }
+    
 
     double speedTarget = Math.min(speedSignBoard, maxSpeed);
 
