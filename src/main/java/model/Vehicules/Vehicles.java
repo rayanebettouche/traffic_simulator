@@ -114,7 +114,7 @@ public abstract class Vehicles implements Selectable {
             }
         }
 
-        // 6. traffic light and intersection priority
+        // 6. Handle traffic light and intersection priority
         Intersection end = road.getEndIntersection();
         TrafficLight light = road.getTrafficLight();
 
@@ -130,7 +130,7 @@ public abstract class Vehicles implements Selectable {
             }
         }
 
-        // 7. Proceed
+        // 7. Proceed with motion
         double speedTarget = Math.min(speedSignBoard, maxSpeed);
         accelerate(speedTarget);
         move(speed);
@@ -142,7 +142,6 @@ public abstract class Vehicles implements Selectable {
         }
 
         return true;
-
     }
 
     protected void move(double speed) {
