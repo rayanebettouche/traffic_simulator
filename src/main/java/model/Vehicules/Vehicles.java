@@ -52,7 +52,7 @@ public abstract class Vehicles implements Selectable {
     }
 
     public boolean roll() {
-        // 1. Checks if a new target or path needs to be selected
+        // 1. Check if a new target or path needs to be selected
         if (path == null || targetIntersection == null || reachedTarget || path.isEndOfPath(x, y)) {
             chooseNewTargetAndPath();
             return false;
@@ -77,7 +77,6 @@ public abstract class Vehicles implements Selectable {
                     return 0;
             }
         };
-
         currentLane.getVehicles().sort(comparator);
 
         // 3. Check front vehicle and keep safe distance
@@ -114,18 +113,23 @@ public abstract class Vehicles implements Selectable {
                 }
             }
         }
-    }
 
-    double speedTarget = Math.min(speedSignBoard, maxSpeed);
+        // 6. traffic light and intersection priority
+        Intersection end = road.getEndIntersection();
+        TrafficLight light = road.getTrafficLight();
 
-    accelerate(speedTarget);
-        move(speed);
-
-        if (path.isEndOfPath(x, y)) {
-            reachedTarget = true;
-            targetIntersection = null;
+        if (distanceTo(end) <= 5) {
+            end.addWaitingcar(this);
+            if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+                stop();
+                return false;
+            }
+            if (!end.canMove(this)) {
+                stop();
+                return false;
+            }
         }
-        return true;
+
     }
 
     protected void move(double speed) {
