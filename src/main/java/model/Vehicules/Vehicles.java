@@ -229,6 +229,10 @@ public abstract class Vehicles implements Selectable {
         return Math.sqrt(Math.pow(intersection.getX() - x, 2) + Math.pow(intersection.getY() - y, 2));
     }
 
+    public double distanceTo(Vehicles otVehicles) {
+        return Math.sqrt(Math.pow(otVehicles.getX() - x, 2) + Math.pow(otVehicles.getY() - y, 2));
+    }
+
     public boolean isTurningLeft() {
         return (currentDirection == Direction.NORTH && turnDirection == Direction.WEST) ||
                 (currentDirection == Direction.WEST && turnDirection == Direction.SOUTH) ||
