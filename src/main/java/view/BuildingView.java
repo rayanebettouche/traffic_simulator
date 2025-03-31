@@ -24,6 +24,12 @@ public class BuildingView extends JPanel {
         repaint();
     }
 
+    public void update_size(double scale) {
+        setBounds((int) (building.getX() * scale), (int) (building.getY() * scale), (int) (building.getWidth() * scale), (int) (building.getLength() * scale));
+        repaint();
+        revalidate();
+    }
+
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);

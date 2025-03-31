@@ -20,6 +20,8 @@ public class IntersectionView extends JPanel {
         this.intersection = intersection;
         setBackground(Color.DARK_GRAY);
         setBorder(BorderFactory.createLineBorder(Color.black));
+        setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
+                intersection.getHeight());
 
     }
 
@@ -27,19 +29,25 @@ public class IntersectionView extends JPanel {
         return intersection;
     }
 
+    public void update_size(double scale) {
+        setBounds((int) (intersection.getX() * scale), (int) (intersection.getY() * scale),
+                (int) (intersection.getWidth() * scale),
+                (int) (intersection.getHeight() * scale));
+        repaint();
+        revalidate();
+    }
+
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        if (!intersection.isSelected()){
+        if (!intersection.isSelected()) {
             gc.setColor(Color.GRAY);
-        }
-        else{
+        } else {
             gc.setColor(Color.RED);
         }
-        gc.drawRect((int) intersection.getX(), (int) intersection.getY(), 150, 150);
+        // gc.drawRect((int) (intersection.getX() * scale), (int) (intersection.getY() *
+        // scale), (int) (150 * scale), (int)(150 * scale));
 
     }
-
-    
 
 }
