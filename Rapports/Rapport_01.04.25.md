@@ -5,7 +5,9 @@
 ### Rayane
 
 ### Roman
-
+- Reimplémentation du systeme de zoom
+- Modification de RoadView, LaneView, BuildingView, ...
+- Modification de VehicleView
 ### Junyu
 
 ### Wenxiang
