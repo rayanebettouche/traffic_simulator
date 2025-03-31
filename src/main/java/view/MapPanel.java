@@ -61,8 +61,6 @@ public class MapPanel extends JPanel {
         }
         for (Intersection intersection : map.getIntersections()) {
             IntersectionView intersectionView = new IntersectionView(intersection);
-            intersectionView.setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
-                    intersection.getHeight());
             add(intersectionView);
 
         }
@@ -81,7 +79,7 @@ public class MapPanel extends JPanel {
     public void zoom_In() {
         if (zoom_factor < 2) {
             zoom_factor *= scale;
-            update_Model(scale);
+            update_zoom(zoom_factor);
         }
 
     }
@@ -89,12 +87,32 @@ public class MapPanel extends JPanel {
     public void zoom_Out() {
         if (zoom_factor > 0.3) {
             zoom_factor /= scale;
-            update_Model(1 / scale);
+            update_zoom(zoom_factor);
         }
 
     }
 
-    void update_Model(double scal) {
+    void update_zoom(double zoom_factor) {
+        for (Component cmp : getComponents()) {
+            if (!(cmp instanceof JLabel)) {
+                if (cmp instanceof RoadView) {
+                    RoadView view = (RoadView) cmp;
+                    view.update_size(zoom_factor);
+                }
+                if (cmp instanceof BuildingView) {
+                    BuildingView view = (BuildingView) cmp;
+                    view.update_size(zoom_factor);
+                }
+                if (cmp instanceof IntersectionView) {
+                    IntersectionView view = (IntersectionView) cmp;
+                    view.update_size(zoom_factor);
+                    
+                }
+            }
+        }
+    }
+
+    /*void update_Model(double scal) {
         if (map == null)
             return;
 
@@ -120,7 +138,7 @@ public class MapPanel extends JPanel {
         }
         Lane.LANE_WIDTH = (int) Math.round(Lane.LANE_WIDTH * scal);
         update_View(scal);
-    }
+    }*/
 
     void update_View(double scal) {
         for (Component cmp : getComponents()) {
