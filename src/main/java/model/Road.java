@@ -277,9 +277,9 @@ public class Road implements Selectable {
         Direction mainDirection;
         if(inter.equals(endIntersection)){
             //if the trafficlight is creat by the endintersection
-            mainDirection = isVertical() ? Direction.NORTH : Direction.EAST;
+            mainDirection = isVertical() ? Direction.NORTH : Direction.WEST;
         }else{
-            mainDirection = isVertical() ? Direction.SOUTH : Direction.WEST;
+            mainDirection = isVertical() ? Direction.SOUTH : Direction.EAST;
         }
         //get all the direction of the lane
         List<Lane> allLanes = new ArrayList<>();
@@ -301,26 +301,26 @@ public class Road implements Selectable {
         Direction leftDirection = null, rightDirection = null;
         switch (mainDirection) {
             case NORTH:
-                leftDirection = Direction.EAST;
-                rightDirection = Direction.WEST;
-                break;
-            case SOUTH:
                 leftDirection = Direction.WEST;
                 rightDirection = Direction.EAST;
                 break;
-            case EAST:
-                leftDirection = Direction.SOUTH;
-                rightDirection = Direction.NORTH;
+            case SOUTH:
+                leftDirection = Direction.EAST;
+                rightDirection = Direction.WEST;
                 break;
-            case WEST:
+            case EAST:
                 leftDirection = Direction.NORTH;
                 rightDirection = Direction.SOUTH;
+                break;
+            case WEST:
+                leftDirection = Direction.SOUTH;
+                rightDirection = Direction.NORTH;
                 break;
             default:
                 break;
         }
 
-        int redDuration = 5000;
+        int redDuration = 7000;
         int yellowDuration = 2000;
         int greenDuration = 5000;
 

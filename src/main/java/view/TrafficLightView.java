@@ -3,6 +3,7 @@ package view;
 import model.*;
 import model.TrafficLight.Light;
 import model.TrafficLight.LightState;
+import utils.Direction;
 
 import javax.swing.*;
 import java.awt.*;

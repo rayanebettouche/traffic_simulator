@@ -114,6 +114,7 @@ public class MapPanel extends JPanel {
                     add(startTLView);
                     setComponentZOrder(startTLView, 0);
                 }
+
             }
         }
         for (Buildings buildings : map.getBuildings()) {
