@@ -340,6 +340,7 @@ public class Road implements Selectable {
         t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, greenDuration, yellowDuration);
        }else if(hasleft){
         t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
        }else{
         t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
        }

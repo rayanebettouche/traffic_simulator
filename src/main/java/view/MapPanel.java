@@ -80,7 +80,7 @@ public class MapPanel extends JPanel {
                 if (endTL != null) {
                     int numLights = endTL.getLights().size();
                     TrafficLightView endTLView = new TrafficLightView(endTL);
-                    int tlWidth = 150;
+                    int tlWidth = 35*numLights;
                     int tlHeight = 30;
                     int x, y;
                     Intersection end = road.getEndIntersection();
