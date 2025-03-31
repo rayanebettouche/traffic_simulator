@@ -13,7 +13,11 @@ public abstract class Vehicles implements Selectable {
 
     // Vehicle position
     protected double x;
+    
+
     protected double y;
+    
+
     protected Direction currentDirection;
 
     // Speed characteristics
@@ -22,6 +26,7 @@ public abstract class Vehicles implements Selectable {
     protected double speed; // Current speed
     protected double speedSignBoard; // Speed limit from road sign
     protected String imagePath; // Path to vehicle image
+
     protected double consumption; // Fuel consumption
     // Movement metrics
     protected double distanceTraveled; // Total distance traveled
@@ -32,7 +37,6 @@ public abstract class Vehicles implements Selectable {
     protected Vehicles followVehicles; // Vehicle being followed
     protected int currentPriority = 1; // Vehicle priority level
     protected Road currentRoad; // Current road
-    protected Lane LaneCurrentLane;// current Lane
     protected Direction turnDirection; // Next turn direction
     // Current context
     protected Lane currentLane;
@@ -41,7 +45,7 @@ public abstract class Vehicles implements Selectable {
     public Vehicles(int x, int y, Lane lane, Road road) {
         this.x = x;
         this.y = y;
-        this.LaneCurrentLane = lane;
+        this.currentLane = lane;
         this.currentRoad = road;
     }
 
@@ -82,19 +86,20 @@ public abstract class Vehicles implements Selectable {
      * return false;
      * }
      * }
+     * 
+     * 
+     * double speedTarget = Math.min(speedSignBoard, maxSpeed);
+     * 
+     * accelerate(speedTarget);
+     * move(speed);
+     * 
+     * if (path.isEndOfPath(x, y)) {
+     * reachedTarget = true;
+     * targetIntersection = null;
+     * }
+     * return true;
+     * }
      */
-
-    double speedTarget = Math.min(speedSignBoard, maxSpeed);
-
-    accelerate(speedTarget);
-        move(speed);
-
-        if (path.isEndOfPath(x, y)) {
-            reachedTarget = true;
-            targetIntersection = null;
-        }
-        return true;
-    }
 
     protected void move(double speed) {
         if (speed <= 0 || path == null || path.isEndOfPath(x, y))
@@ -213,6 +218,12 @@ public abstract class Vehicles implements Selectable {
     public double getY() {
         return y;
     }
+    public void setX(double x) {
+        this.x = x;
+    }
+    public void setY(double y) {
+        this.y = y;
+    }
 
     public double getSpeed() {
         return speed;
@@ -236,6 +247,14 @@ public abstract class Vehicles implements Selectable {
 
     public double getWidth() {
         return width;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public void setWidth(double width) {

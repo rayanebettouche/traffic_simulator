@@ -30,11 +30,13 @@ public class LaneView extends JPanel {
         vehicleViews = new ArrayList<>();
         addVehicleviews();
         drawVehicles();
+        revalidate();
+        repaint();
+        System.out.println("le nombre de roadview dans la routes sont :" + vehicleViews.size());
     }
 
     public void addVehicleviews() {
         if (lane.getVehicles().isEmpty()) {
-            System.out.println("la lane n a pas de vehicules");
             return;
         }
         for (Vehicles vehicles : lane.getVehicles()) {
@@ -46,6 +48,7 @@ public class LaneView extends JPanel {
         if (vehicleViews == null)
             return;
         for (VehicleView view : vehicleViews) {
+            
             add(view);
         }
     }

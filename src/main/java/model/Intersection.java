@@ -210,7 +210,7 @@ public class Intersection implements Selectable{
         }
         for (Vehicles vehicle : new ArrayList<>(waitingcar)) { // for all the wait car
             if (canMove(vehicle)) {
-                vehicle.roll();
+                //vehicle.roll();
                 waitingcar.remove(vehicle);
                 break;
             }

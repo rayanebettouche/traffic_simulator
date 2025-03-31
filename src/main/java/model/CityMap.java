@@ -1,21 +1,10 @@
 package model;
 
-import model.Intersection;
-import model.Road;
-import model.Point;
-import java.io.*;
-import java.lang.reflect.Array;
-import java.rmi.server.RMIClassLoaderSpi;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.awt.*;
 
-import model.Vehicules.Ambulance;
-import model.Vehicules.Car;
-import model.Vehicules.Motorcycle;
-import model.Vehicules.SportCar;
-import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 
 /*Based on wenxiang's idea, I've reconstructed the map.

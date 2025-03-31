@@ -4,14 +4,15 @@ import model.Lane;
 import model.Road;
 
 public class Motorcycle extends Vehicles {
+    
 
     public Motorcycle(int x, int y, Lane lane, Road road){
         super(x, y, lane, road);
-        width = 10;
+        width = 30;
         length = 80;
         accelerationSpeed = 30;
         maxSpeed = 180;
-        imagePath = "";
+        imagePath = getImage();
         consumption = 3;
         safeDistance = 60;
     }
@@ -37,6 +38,25 @@ public class Motorcycle extends Vehicles {
     public boolean isSelected() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
+    }
+    public String getImage(){
+        if (this.currentLane == null) return null;
+        String res = "";
+        switch (currentLane.getDirection()) {
+            case EAST:
+                res = "/MotoCycleToEast.png";
+                break;
+            case WEST:
+                res = "/MotoCycleToWest.png";
+                break;
+            case NORTH:
+                res = "/MotoCycleToNorth.png";
+                break;
+            case SOUTH:
+                res = "/MotoCycleToSouth.png";
+                break;
+        }
+        return res;
     }
     
 }

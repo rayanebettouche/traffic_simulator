@@ -4,14 +4,14 @@ import model.Lane;
 import model.Road;
 
 public class SportCar extends Vehicles {
-
+   
     public SportCar(int x, int y, Lane lane, Road road) {
         super(x, y, lane, road);
-        width = 24;
+        width = 50;
         length = 100;
         accelerationSpeed = 50;
         maxSpeed = 300;
-        imagePath = "";
+        imagePath = getImage();
         consumption = 8.6;
         safeDistance = 90;
     }
@@ -39,4 +39,24 @@ public class SportCar extends Vehicles {
         throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
     }
 
+    public String getImage() {
+        if (this.currentLane == null)
+            return null;
+        String res = "";
+        switch (currentLane.getDirection()) {
+            case EAST:
+                res = "/SportCarToEast.png";
+                break;
+            case WEST:
+                res = "/SportCarToWest.png";
+                break;
+            case NORTH:
+                res = "/SportCarToNorth.png";
+                break;
+            case SOUTH:
+                res = "/SportCarToSouth.png";
+                break;
+        }
+        return res;
+    }
 }
