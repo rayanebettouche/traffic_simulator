@@ -50,6 +50,7 @@ public class TrafficLightView extends JPanel{
         Graphics2D g2d = (Graphics2D) g;
         int xoffset = 0; // let the light met horizontal
 
+
         for(Light light : lights) {
             ImageIcon iconToDraw;
             if(light.getCurrentState() == LightState.RED){

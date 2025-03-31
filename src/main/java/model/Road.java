@@ -168,15 +168,15 @@ public class Road implements Selectable {
     public TrafficLight getTrafficLightForLane(Lane lane) {
         Direction laneDir = lane.getDirection();
         if (!isVertical()) {
-            if (laneDir == Direction.EAST) {
+            if (laneDir == Direction.WEST) {
                 return EndtrafficLight;
-            } else if (laneDir == Direction.WEST) {
+            } else if (laneDir == Direction.EAST) {
                 return StarttrafficLight;
             }
         } else {
-            if (laneDir == Direction.SOUTH) {
+            if (laneDir == Direction.NORTH) {
                 return EndtrafficLight;
-            } else if (laneDir == Direction.NORTH) {
+            } else if (laneDir == Direction.SOUTH) {
                 return StarttrafficLight;
             }
         }
@@ -333,13 +333,15 @@ public class Road implements Selectable {
 
         // add trafficlight depend on the lane direction
        if(hasleft && hasstraight){
-        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
-        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
        }else if(hasleft && hasright && !hasstraight){
-        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration, greenDuration);
-        t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, yellowDuration, greenDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, greenDuration, yellowDuration);
+       }else if(hasleft){
+        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
        }else{
-        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration, greenDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
        }
 
         return t1;
