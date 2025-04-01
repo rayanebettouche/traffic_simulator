@@ -1,6 +1,7 @@
 package model.Vehicules;
 
 import model.*;
+import model.TrafficLight.Light;
 import utils.Direction;
 
 import java.util.*;
@@ -13,10 +14,8 @@ public abstract class Vehicles implements Selectable {
 
     // Vehicle position
     protected double x;
-    
 
     protected double y;
-    
 
     protected Direction currentDirection;
 
@@ -60,46 +59,42 @@ public abstract class Vehicles implements Selectable {
         this.intersectionPool = pool;
     }
 
-    /*
-     * public boolean roll() {
-     * if (path == null || targetIntersection == null || reachedTarget ||
-     * path.isEndOfPath(x, y)) {
-     * chooseNewTargetAndPath();
-     * return false;
-     * }
-     * 
-     * Road road = path.getActualRoad();
-     * if (road == null)
-     * return false;
-     * Intersection end = road.getEndIntersection();
-     * TrafficLight light = road.getTrafficLight();
-     * 
-     * if (distanceTo(end) <= 5) {
-     * end.addWaitingcar(this);
-     * if (light != null && light.getCurrentState() == TrafficLight.LightState.RED)
-     * {
-     * stop();
-     * return false;
-     * }
-     * if (!end.canMove(this)) {
-     * stop();
-     * return false;
-     * }
-     * }
-     * 
-     * 
-     * double speedTarget = Math.min(speedSignBoard, maxSpeed);
-     * 
-     * accelerate(speedTarget);
-     * move(speed);
-     * 
-     * if (path.isEndOfPath(x, y)) {
-     * reachedTarget = true;
-     * targetIntersection = null;
-     * }
-     * return true;
-     * }
-     */
+    public boolean roll() {
+        if (path == null || targetIntersection == null || reachedTarget ||
+                path.isEndOfPath(x, y)) {
+            chooseNewTargetAndPath();
+            return false;
+        }
+
+        Road road = path.getActualRoad();
+        if (road == null)
+            return false;
+        Intersection end = road.getEndIntersection();
+        TrafficLight trafficLight = road.getTrafficLight();
+        Light light = trafficLight.getLights().get(0);
+        if (distanceTo(end) <= 5) {
+            end.addWaitingcar(this);
+            if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+                stop();
+                return false;
+            }
+            if (!end.canMove(this)) {
+                stop();
+                return false;
+            }
+        }
+
+        double speedTarget = Math.min(speedSignBoard, maxSpeed);
+
+        accelerate(speedTarget);
+        move(speed);
+
+        if (path.isEndOfPath(x, y)) {
+            reachedTarget = true;
+            targetIntersection = null;
+        }
+        return true;
+    }
 
     protected void move(double speed) {
         if (speed <= 0 || path == null || path.isEndOfPath(x, y))
@@ -218,9 +213,11 @@ public abstract class Vehicles implements Selectable {
     public double getY() {
         return y;
     }
+
     public void setX(double x) {
         this.x = x;
     }
+
     public void setY(double y) {
         this.y = y;
     }
