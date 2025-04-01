@@ -68,8 +68,8 @@ public class RoadView extends JPanel {
             }
 
         }
-        repaint();
         revalidate();
+        repaint();
     }
 
     public Road getRoad() {

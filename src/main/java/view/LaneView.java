@@ -75,6 +75,8 @@ public class LaneView extends JPanel {
             int height = vehicleView.getHeight();
             vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),(int) Math.round(width * scale), (int) Math.round(height * scale));
         }
+        revalidate();
+        repaint();
     }
 
     @Override
