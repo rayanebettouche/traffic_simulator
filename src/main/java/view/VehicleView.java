@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -17,42 +18,40 @@ public class VehicleView extends JPanel {
 
     public VehicleView(Vehicles vehicles) {
         setLayout(new BorderLayout());
-
         this.vehicles = vehicles;
-        //ImageIcon image = new ImageIcon(VehicleView.class.getResource(vehicles.getImagePath()));
-        JLabel label = null;
-        if (vehicles.getCurrentRoad().isVertical()) {   
-            setPreferredSize(new Dimension((int) getWidth(), (int) 100));
+        if (vehicles.getCurrentRoad().isVertical()) {
+            setBounds((int) vehicles.getX(), (int) vehicles.getY(), (int) vehicles.getWidth(),
+                    (int) vehicles.getLength());
         } else {
-            setPreferredSize(new Dimension((int) 100, (int) getWidth()));
+            setBounds((int) vehicles.getX(), (int) vehicles.getY(), (int) vehicles.getLength(),
+                    (int) vehicles.getWidth());
+            setOpaque(false);
+
         }
-
-        // add(label, BorderLayout.CENTER);
-
-        counter++;
-        System.out.println("counter = " + counter);
-
+        setBackground(Color.BLACK);
+        revalidate();
+        repaint();
     }
 
     public void update_size(double scale) {
         if (vehicles.getCurrentRoad().isHorizontal()) {
-            setBounds();
+            setBounds((int) (vehicles.getX() * scale), (int) (vehicles.getY() * scale), (int) (vehicles.getLength() * scale),
+                    (int) (vehicles.getWidth() * scale));
         }
         if (vehicles.getCurrentRoad().isVertical()) {
-            setBounds();
+            setBounds((int) (vehicles.getX() * scale), (int) (vehicles.getY() * scale), (int) (vehicles.getWidth()* scale),
+                    (int) (vehicles.getLength()*scale));
         }
         revalidate();
         repaint();
     }
     @Override
     protected void paintComponent(Graphics gc) {
-
         super.paintComponent(gc);
         ImageIcon image = new ImageIcon(VehicleView.class.getResource(vehicles.getImagePath()));
-        gc.drawImage(image.getImage(), (int) vehicles.getX(), (int) vehicles.getY(),
-                (int) vehicles.getWidth(),
-                (int) vehicles.getLength(),
+        gc.drawImage(image.getImage(), 0, 0, (int) vehicles.getWidth(), (int) vehicles.getLength(),
                 this);
-
+        System.out.println("les position du vehiculee sont width :" + vehicles.getWidth() + " la height : "
+                + vehicles.getLength());
     }
 }

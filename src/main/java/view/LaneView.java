@@ -37,15 +37,13 @@ public class LaneView extends JPanel {
         drawVehicles();
         revalidate();
         repaint();
-        System.out.println("le nombre de roadview dans la routes sont :" + vehicleViews.size());
+
     }
 
     public void addVehicleviews() {
-        if (lane.getVehicles().isEmpty()) {
-            return;
-        }
         for (Vehicles vehicles : lane.getVehicles()) {
-            vehicleViews.add(new VehicleView(vehicles));
+            VehicleView view = new VehicleView(vehicles);
+            vehicleViews.add(view);
         }
     }
 
@@ -53,7 +51,6 @@ public class LaneView extends JPanel {
         if (vehicleViews == null)
             return;
         for (VehicleView view : vehicleViews) {
-            
             add(view);
         }
     }
@@ -64,7 +61,8 @@ public class LaneView extends JPanel {
         if (lane.getRoad().isVertical()) {
             setBounds(newX, newY, (int) (Lane.getLANE_WIDTH() * scale), (int) (lane.getRoad().getLength() * scale));
         } else {
-            setBounds(newX, newY, (int) Math.round(lane.getLength() * scale),(int) Math.round(Lane.getLANE_WIDTH() * scale));
+            setBounds(newX, newY, (int) Math.round(lane.getLength() * scale),
+                    (int) Math.round(Lane.getLANE_WIDTH() * scale));
         }
         if (vehicleViews == null)
             return;
@@ -73,7 +71,8 @@ public class LaneView extends JPanel {
             int y = vehicleView.getY();
             int width = vehicleView.getWidth();
             int height = vehicleView.getHeight();
-            vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),(int) Math.round(width * scale), (int) Math.round(height * scale));
+            vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),
+                    (int) Math.round(width * scale), (int) Math.round(height * scale));
         }
         revalidate();
         repaint();

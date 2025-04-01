@@ -43,16 +43,16 @@ public class Car extends Vehicles {
         String res = "";
         switch (currentLane.getDirection()) {
             case EAST:
-                res = "/CarToEast.png";
+                res = "/CarRight.png";
                 break;
             case WEST:
-                res = "/CarToWest.png";
+                res = "/CarLeft.png";
                 break;
             case NORTH:
-                res = "/CarToNorth.png";
+                res = "/CarUp.png";
                 break;
             case SOUTH:
-                res = "/CarToSouth.png";
+                res = "/CarDown.png";
                 break;
         }
         return res;
