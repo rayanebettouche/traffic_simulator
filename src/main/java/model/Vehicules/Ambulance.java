@@ -47,16 +47,16 @@ public class Ambulance extends Vehicles {
         String res = "";
         switch (currentLane.getDirection()) {
             case EAST:
-                res = "/AmbulanceToEast.png";
+                res = "/AmbulanceRight.png";
                 break;
             case WEST:
-                res = "/AmbulanceToWest.png";
+                res = "/AmbulanceLeft.png";
                 break;
             case NORTH:
-                res = "/AmbulanceToNorth.png";
+                res = "/AmbulanceUp.png";
                 break;
             case SOUTH:
-                res = "/AmbulanceToSouth.png";
+                res = "/AmbulanceDown.png";
                 break;
         }
         return res;

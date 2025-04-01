@@ -4,15 +4,11 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.ArrayList;
-import java.util.Random;
 
 import javax.swing.JPanel;
 
 import model.Lane;
 import model.Road;
-import model.Selectable;
 
 public class RoadView extends JPanel {
     private Road road;

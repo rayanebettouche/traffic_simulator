@@ -4,7 +4,7 @@ import model.Lane;
 import model.Road;
 
 public class Truck extends Vehicles {
-    
+
     public Truck(int x, int y, Lane lane, Road road) {
         super(x, y, lane, road);
         width = 100;
@@ -44,16 +44,16 @@ public class Truck extends Vehicles {
         String res = "";
         switch (currentLane.getDirection()) {
             case EAST:
-                res = "/TruckToEast.png";
+                res = "/TruckLeft.png";
                 break;
             case WEST:
-                res = "/TruckToWest.png";
+                res = "/TruckRight.png";
                 break;
             case NORTH:
-                res = "/TruckToNorth.png";
+                res = "/TruckUp.png";
                 break;
             case SOUTH:
-                res = "/TruckToSouth.png";
+                res = "/TruckDown.png";
                 break;
         }
         return res;
