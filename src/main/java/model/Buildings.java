@@ -9,6 +9,9 @@ import java.awt.Rectangle;
  */
 public abstract class Buildings implements Selectable{
 
+    /** Unique identifier for the building */
+    private int id; 
+
     /** Width of the building */
     protected double width;
 
@@ -82,6 +85,10 @@ public abstract class Buildings implements Selectable{
      * @return The type of the building as a string
      */
     public abstract String getBuildingType();
+
+    public int getId() {
+        return id;
+    }
 
     // returns the area where the real building is placed ;
     public Rectangle get_building_rectangle() {

@@ -14,15 +14,15 @@ public class House extends Buildings {
      * @param y         The y coordinate of the building
      * @param imagePath The path to the image representing the building
      */
-    public House(int width, int length, int x, int y) {
+    public House(int id, int width, int length, int x, int y) {
         this.width = width;
         this.length = length;
         this.x = x;
         this.y = y;
     }
 
-    public House(int width, int length, int x, int y, int roadSide) {
-        this(width, length, x, y);
+    public House(int id, int width, int length, int x, int y, int roadSide) {
+        this(id, width, length, x, y);
         this.roadSide = roadSide;
     }
 

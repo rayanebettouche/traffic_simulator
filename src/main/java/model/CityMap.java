@@ -280,6 +280,7 @@ public class CityMap implements Serializable {
     }
 
     public void generate_buildings() {
+        int id = 0;
         Intersection[] next_intersections = new Intersection[2];
         if (intersections == null) {
             return;
@@ -298,19 +299,24 @@ public class CityMap implements Serializable {
                 Buildings building = null;
                 switch (rand % 5) {
                     case 0:
-                        building = new Hospital(width, height, x, y);
+                        building = new Hospital(id, width, height, x, y);
+                        id++;
                         break;
                     case 1:
-                        building = new IndustrialBuilding(width, height, x, y);
+                        building = new IndustrialBuilding(id, width, height, x, y);
+                        id++;
                         break;
                     case 2:
-                        building = new Mall(width, height, x, y);
+                        building = new Mall(id, width, height, x, y);
+                        id++;
                         break;
                     case 3:
-                        building = new School(width, height, x, y);
+                        building = new School(id, width, height, x, y);
+                        id++;
                         break;
                     case 4:
-                        building = new Hospital(width, height, x, y);
+                        building = new Hospital(id, width, height, x, y);
+                        id++;
                         break;
 
                 }
@@ -362,6 +368,16 @@ public class CityMap implements Serializable {
         System.out.println("le nombre de routes genere est ;" + roads.size());
         System.out.println("le nombre d inetrsectoins est :" + intersections.size());
         System.out.println("le nombre de buildings generes " + buildings.size());
+    }
+
+    public void removeRoad(Road road) {
+        roads.remove(road);  // Suppression de la liste
+        System.out.println("Road removed: " + road.getId());
+    }
+
+    public void removeBuilding(Buildings building) {
+        buildings.remove(building);
+        System.out.println("Building removed: " + building.getId());
     }
 
 }

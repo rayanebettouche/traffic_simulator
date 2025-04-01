@@ -47,6 +47,7 @@ public class SelectorEditor {
 		return new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) { // Handle mouse clicks
+				System.out.println("mouse clicked");
 				if (!canSelect)
 					return; // Exit if selection is not allowed
 
@@ -56,6 +57,7 @@ public class SelectorEditor {
 						Selectable roadModel = roadView.getRoad();
 
 						if (editorSelect) {
+							System.out.println("editor select");
 							handleSelectable(roadModel, SELECTABLE.ROAD);
 						} else if (editorAdd) {
 							if (editorType == SELECTABLE.INTERSECTION) {
@@ -120,22 +122,24 @@ public class SelectorEditor {
 	 * @param selectable item selected
 	 * @param type type of the item selected 
 	 */
-	public void delete(Selectable selectable, SELECTABLE type) {
-		if (selectable == null) return;
-
-    switch (type) {
+	public void delete() {
+		if (selectedItem == null){
+			System.out.println("nothing to delete");
+			return;
+		}
+    switch (typeSelected) {
         case ROAD:
-            Road roadToRemove = (Road) selectable;
+            Road roadToRemove = (Road) selectedItem;
             city.getRoads().remove(roadToRemove);
             System.out.println("Road deleted : ID " + roadToRemove.getId());
             break;
         case INTERSECTION:
-            Intersection intersectionToRemove = (Intersection) selectable;
+            Intersection intersectionToRemove = (Intersection) selectedItem;
             city.getIntersections().remove(intersectionToRemove);
             System.out.println("Intersection deleted");
             break;
         case BUILDING:
-            city.getBuildings().remove(selectable);
+            city.getBuildings().remove(selectedItem);
             System.out.println("Building deleted");
             break;
         default:
@@ -154,13 +158,20 @@ public class SelectorEditor {
 	}
 
 	// Handles the selection of a selectable item
-	public void handleSelectable(Selectable selectable, SELECTABLE type) {
-		if (selectable == null)
-			return; // Exit if null
+	public boolean handleSelectable(Selectable selectable, SELECTABLE type) {
+		if (editorMode == false) {
+			System.out.println("not in editorMode");
+			return false; // Exit if not in editorMode
+		}
+		if (selectable == null){
+			System.out.println("selected null");
+			return false; // Exit if null
+		}
 		selectedItem = selectable; // Add to selected items
 		isSelected = true; // Set selection flag
 		typeSelected = type; // Set type of selected item
 		System.out.println("Selected : " + selectable + " Type " + type);
+		return true;
 	}
 
 	/**
@@ -221,7 +232,7 @@ public class SelectorEditor {
 			case BUILDING:
 				// add a building
 				Buildings newBuilding = new School(
-					100, 100, x, y
+					0, 100, 100, x, y
 				);
 				city.addBuilding(newBuilding);
 				System.out.println("building added (" + x + ", " + y + ")");

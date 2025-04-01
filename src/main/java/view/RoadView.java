@@ -47,13 +47,14 @@ public class RoadView extends JPanel{
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                selectorEditor.handleSelectable(road, SELECTABLE.ROAD);
-                System.out.println("Road selected: " + road.getId());
-                System.out.println(selectorEditor.isSelected());
-                repaint();
+                System.out.println("Mouse clicked on road: " + road.getId());
+                if (selectorEditor.getEditorMode() == true){
+                    System.out.println("Road selected: " + road.getId());
+                    System.out.println(selectorEditor.isSelected());
+                    repaint();
+                }
             }
         });
-        repaint();
     }
 
     private void addLanes() {
@@ -103,5 +104,11 @@ public class RoadView extends JPanel{
             }
         }
     }       
+
+    public void removeView() {
+    getParent().remove(this);  // Supprime du conteneur parent
+    getParent().revalidate();
+    getParent().repaint();
+    }
 
 }

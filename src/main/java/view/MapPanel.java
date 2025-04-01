@@ -14,6 +14,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
+import controller.SelectorEditor;
 import model.Buildings;
 import model.CityMap;
 import model.Intersection;
@@ -32,6 +34,8 @@ public class MapPanel extends JPanel {
     public MapPanel() {
         super();
         setLayout(null);
+        SelectorEditor selectorEditor = new SelectorEditor(map);
+        selectorEditor.createMouseListener(this);
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
