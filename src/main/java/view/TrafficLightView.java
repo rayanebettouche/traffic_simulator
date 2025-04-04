@@ -29,8 +29,8 @@ public class TrafficLightView extends JPanel{
     }
 
     private void loadIcons(){
-        int panelWidth = 30;
-        int panelHeight = 30;
+        int panelWidth = 10;
+        int panelHeight = 10;
         redIcon = new ImageIcon(new ImageIcon("src/main/resources/redlight.png")
         .getImage().getScaledInstance(panelWidth, panelHeight, Image.SCALE_SMOOTH));
         yellowIcon = new ImageIcon(new ImageIcon("src/main/resources/yellowlight.png")
@@ -99,7 +99,7 @@ public class TrafficLightView extends JPanel{
             iconToDraw.paintIcon(this, g2d, -w / 2, -h / 2);
             g2d.setTransform(old);
 
-            xoffset += 35;
+            xoffset += 15;
         }
     }
 

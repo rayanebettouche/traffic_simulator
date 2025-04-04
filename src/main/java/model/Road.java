@@ -320,9 +320,11 @@ public class Road implements Selectable {
                 break;
         }
 
-        int redDuration = 7000;
+        int redDuration = 10000;
         int yellowDuration = 2000;
-        int greenDuration = 5000;
+        int greenDuration = 8000;
+        int leftredDuration = 15000;
+        int leftgreenDuration = 3000;
 
         TrafficLight t1 = new TrafficLight();
 
@@ -333,14 +335,14 @@ public class Road implements Selectable {
 
         // add trafficlight depend on the lane direction
        if(hasleft && hasstraight){
-        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
-        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, leftredDuration, leftgreenDuration, yellowDuration);
        }else if(hasleft && hasright && !hasstraight){
-        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
         t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, greenDuration, yellowDuration);
        }else if(hasleft){
-        t1.addLight(TrafficLight.SignalType.LEFT, redDuration, greenDuration, yellowDuration);
-        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, leftredDuration, leftgreenDuration, yellowDuration);
        }else{
         t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
        }
