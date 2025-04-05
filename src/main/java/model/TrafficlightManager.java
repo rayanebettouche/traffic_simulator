@@ -101,9 +101,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.isHorizontal()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -111,9 +131,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getStartTrafficLight();
                     if (tl != null) {
                         if (road.isHorizontal()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -125,9 +165,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.isHorizontal()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -135,9 +195,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getStartTrafficLight();
                     if (tl != null) {
                         if (road.isHorizontal()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -148,9 +228,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.isVertical()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -158,9 +258,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getStartTrafficLight();
                     if (tl != null) {
                         if (road.isVertical()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -171,9 +291,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getendTrafficLight();
                     if (tl != null) {
                         if (road.isVertical()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }
@@ -181,9 +321,29 @@ public class TrafficlightManager{
                     TrafficLight tl = road.getStartTrafficLight();
                     if (tl != null) {
                         if (road.isVertical()) {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.GREEN, 8000));
+                            }
                         } else {
-                            tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED));
+                            if(tl.getLights().size() == 2){
+                                for(TrafficLight.Light light : tl.getLights()){
+                                    if(light.getType() == TrafficLight.SignalType.STRAIGHT){
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                    }else{
+                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                    }
+                                }
+                            }else{
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                            }
                         }
                     }
                 }

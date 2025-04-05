@@ -118,21 +118,22 @@ public class TrafficLight {
 		/*
 		 * set the state at the start
 		 */
-		public void setInitialState(LightState state) {
+		public void setInitialState(LightState state, int delay) {
 			timer.cancel(); // stop the old timer
 			timer = new Timer(); // creat a new timer
 			this.currentState = state;
-			long delay = 0;
-			switch (state) {
-				case RED:
-					delay = redDuration;
-					break;
-				case GREEN:
-					delay = greenDuration;
-					break;
-				case YELLOW:
-					delay = yellowDuration;
-					break;
+			if(delay <= 0) {
+				switch (state) {
+					case RED:
+						delay = redDuration;
+						break;
+					case GREEN:
+						delay = greenDuration;
+						break;
+					case YELLOW:
+						delay = yellowDuration;
+						break;
+				}
 			}
 			scheduleNextState((int) delay);
 		}
