@@ -39,7 +39,12 @@ public class Car extends Vehicles {
     }
 
     public String getImage(){
+        
         if (this.currentLane == null) return null;
+        if (currentLane.getDirection()==null) {
+            System.out.println("la direction est null");
+            return null;
+        }
         String res = "";
         switch (currentLane.getDirection()) {
             case EAST:

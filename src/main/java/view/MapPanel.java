@@ -16,6 +16,7 @@ import model.Buildings;
 import model.CityMap;
 import model.Intersection;
 import model.Lane;
+import model.Residences;
 import model.Road;
 import model.Vehicules.Vehicles;
 
@@ -68,11 +69,10 @@ public class MapPanel extends JPanel {
             RoadView roadView = new RoadView(road);
             add(roadView);
         }
-        for (Buildings buildings : map.getBuildings()) {
-            BuildingView buildingView = new BuildingView(buildings);
-            add(buildingView);
+        for (Residences residences : map.getResidences()) {
+            ResidenceView residenceView = new ResidenceView(residences);
+            add(residenceView);
         }
-        
 
     }
 
@@ -99,46 +99,48 @@ public class MapPanel extends JPanel {
                     RoadView view = (RoadView) cmp;
                     view.update_size(zoom_factor);
                 }
-                if (cmp instanceof BuildingView) {
-                    BuildingView view = (BuildingView) cmp;
+                if (cmp instanceof ResidenceView) {
+                    ResidenceView view = (ResidenceView) cmp;
                     view.update_size(zoom_factor);
                 }
                 if (cmp instanceof IntersectionView) {
                     IntersectionView view = (IntersectionView) cmp;
                     view.update_size(zoom_factor);
-                    
+
                 }
             }
         }
     }
 
-    /*void update_Model(double scal) {
-        if (map == null)
-            return;
-
-        for (Intersection intersection : map.getIntersections()) {
-            intersection.setX((int) Math.round(intersection.getX() * scal));
-            intersection.setY((int) Math.round(intersection.getY() * scal));
-        }
-
-        for (Buildings buildings : map.getBuildings()) {
-            buildings.setWidth((int) Math.round(buildings.getWidth() * scal));
-            buildings.setLength((int) Math.round(buildings.getLength() * scal));
-        }
-
-        for (Road road : map.getRoads()) {
-            road.setLength(Math.round(road.getLength() * scal));
-            for (Lane lane : road.getLanes()) {
-                lane.setLength((int) Math.round(lane.getLength() * scal));
-            }
-        }
-        for (Vehicles vehicles : map.getVehicles()) {
-            vehicles.setLength(vehicles.getLength() * scal);
-            vehicles.setWidth(vehicles.getWidth() * scal);
-        }
-        Lane.LANE_WIDTH = (int) Math.round(Lane.LANE_WIDTH * scal);
-        update_View(scal);
-    }*/
+    /*
+     * void update_Model(double scal) {
+     * if (map == null)
+     * return;
+     * 
+     * for (Intersection intersection : map.getIntersections()) {
+     * intersection.setX((int) Math.round(intersection.getX() * scal));
+     * intersection.setY((int) Math.round(intersection.getY() * scal));
+     * }
+     * 
+     * for (Buildings buildings : map.getBuildings()) {
+     * buildings.setWidth((int) Math.round(buildings.getWidth() * scal));
+     * buildings.setLength((int) Math.round(buildings.getLength() * scal));
+     * }
+     * 
+     * for (Road road : map.getRoads()) {
+     * road.setLength(Math.round(road.getLength() * scal));
+     * for (Lane lane : road.getLanes()) {
+     * lane.setLength((int) Math.round(lane.getLength() * scal));
+     * }
+     * }
+     * for (Vehicles vehicles : map.getVehicles()) {
+     * vehicles.setLength(vehicles.getLength() * scal);
+     * vehicles.setWidth(vehicles.getWidth() * scal);
+     * }
+     * Lane.LANE_WIDTH = (int) Math.round(Lane.LANE_WIDTH * scal);
+     * update_View(scal);
+     * }
+     */
 
     void update_View(double scal) {
         for (Component cmp : getComponents()) {

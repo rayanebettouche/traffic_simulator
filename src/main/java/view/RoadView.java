@@ -4,7 +4,9 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.util.Random;
 
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 import model.Lane;
@@ -16,19 +18,19 @@ public class RoadView extends JPanel {
     public RoadView(Road road) {
         setLayout(null);
         this.road = road;
-        setSize(new Dimension(road.getNumLanes() * Lane.getLANE_WIDTH(), (int) road.getLength()));
         if (road.isHorizontal()) {
-            setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
-                    (int) road.getStartIntersection().getY(), (int) road.getLength(), (int) road.getWidth());
-
+            setBounds((int) road.getStartIntersection().getX(), (int) road.getStartIntersection().getY(),
+                    (int) road.getLength(), (int) road.getWidth());  
         }
         if (road.isVertical()) {
             setBounds((int) road.getStartIntersection().getX(),
-                    (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
+                    (int) road.getStartIntersection().getY(),
                     (int) road.getWidth(), (int) road.getLength());
 
         }
-
+        Random rand = new Random();
+        setBorder(
+                BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
         addLanes();
         repaint();
     }
@@ -48,7 +50,8 @@ public class RoadView extends JPanel {
 
         if (road.isHorizontal()) {
             setBounds((int) ((road.getStartIntersection().getX() + road.getStartIntersection().getWidth()) * scale),
-                    (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale), (int) (road.getWidth() * scale));
+                    (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale),
+                    (int) (road.getWidth() * scale));
 
         }
         if (road.isVertical()) {

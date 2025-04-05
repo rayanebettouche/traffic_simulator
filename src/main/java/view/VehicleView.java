@@ -28,7 +28,7 @@ public class VehicleView extends JPanel {
             setOpaque(false);
 
         }
-        setBackground(Color.BLACK);
+        //setBackground(Color.BLACK);
         revalidate();
         repaint();
     }
@@ -37,8 +37,8 @@ public class VehicleView extends JPanel {
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
         ImageIcon image = new ImageIcon(VehicleView.class.getResource(vehicles.getImagePath()));
-        gc.drawImage(image.getImage(), 0, 0, (int) vehicles.getWidth(), (int) vehicles.getLength(),
-                this);
+        //gc.drawImage(image.getImage(), 0, 0, (int) vehicles.getWidth(), (int) vehicles.getLength(),
+               // this);
         System.out.println("les position du vehiculee sont width :" + vehicles.getWidth() + " la height : "
                 + vehicles.getLength());
     }

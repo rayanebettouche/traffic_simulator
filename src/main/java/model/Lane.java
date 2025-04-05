@@ -18,7 +18,6 @@ public class Lane {
     private int length;
     public static int LANE_WIDTH = 65;
     private String directionpath;
-
     private int id;
 
     public Lane(Road road, int id) {
@@ -26,37 +25,12 @@ public class Lane {
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
-        if (road.isVertical()) {
-            switch (id) {
-                case 1:
-                    direction = Direction.SOUTH;
-                    directionpath = "/DownArrow.png";
-                    break;
-                case 2:
-                    direction = Direction.SOUTH;
-                    directionpath = "/DownArrow.png";
-                    break;
-                case 3:
-                    direction = Direction.NORTH;
-                    directionpath = "/UpArrow.png";
-                    break;
-            }
-        } else {
-            switch (id) {
-                case 1:
-                    direction = Direction.EAST;
-                    directionpath = "/RightArrow.png";
-                    break;
-                case 2:
-                    direction = Direction.EAST;
-                    directionpath = "/RightArrow.png";
-                    break;
-                case 3:
-                    direction = Direction.WEST;
-                    directionpath = "/LeftArrow.png";
-                    break;
-            }
-
+        direction();
+        if (direction == null) {
+            System.out.println("la direction na pas etet initialise ");
+            System.out.println("le nombre de vois est  :" + road.getNumLanes());
+            System.out.println("les routes sont hhorizontale :" + road.isHorizontal());
+            System.exit(1);
         }
         generate_Vehicles();
 
@@ -69,7 +43,6 @@ public class Lane {
             int rand = random.nextInt(0, 100);
             if (rand < 100) {
                 if (road.isVertical()) {
-
                     switch (rand % 5) {
                         case 0:
                             Vehicles car = new Car(getX(), counter, this, road);
@@ -113,7 +86,7 @@ public class Lane {
                             break;
                         case 1:
                             Vehicles truck = new Truck(counter, getY(), this, road);
-                        truck.setY((LANE_WIDTH - truck.getWidth()) / 2);
+                            truck.setY((LANE_WIDTH - truck.getWidth()) / 2);
                             vehicles.add(truck);
                             counter += truck.getLength() + truck.getSafeDistance();
                             break;
@@ -139,6 +112,67 @@ public class Lane {
                 }
             }
             counter += 10;
+
+        }
+    }
+
+    public void direction() {
+        if (road.getNumLanes() == 1 || road.getNumLanes() == 3) {
+            if (road.isVertical()) {
+                switch (id) {
+                    case 1:
+                        direction = Direction.SOUTH;
+                        directionpath = "/DownArrow.png";
+                        break;
+                    case 2:
+                        direction = Direction.SOUTH;
+                        directionpath = "/DownArrow.png";
+                        break;
+                    case 3:
+                        direction = Direction.NORTH;
+                        directionpath = "/UpArrow.png";
+                        break;
+                }
+            } else {
+                switch (id) {
+                    case 1:
+                        direction = Direction.EAST;
+                        directionpath = "/RightArrow.png";
+                        break;
+                    case 2:
+                        direction = Direction.EAST;
+                        directionpath = "/RightArrow.png";
+                        break;
+                    case 3:
+                        direction = Direction.WEST;
+                        directionpath = "/LeftArrow.png";
+                        break;
+                }
+            }
+        } else {
+            if (road.isVertical()) {
+                switch (id) {
+                    case 1:
+                        direction = Direction.SOUTH;
+                        directionpath = "/DownArrow.png";
+                        break;
+                    case 2:
+                        direction = Direction.NORTH;
+                        directionpath = "/UpArrow.png";
+                        break;
+                }
+            } else {
+                switch (id) {
+                    case 1:
+                        direction = Direction.EAST;
+                        directionpath = "/RightArrow.png";
+                        break;
+                    case 2:
+                        direction = Direction.WEST;
+                        directionpath = "/LeftArrow.png";
+                        break;
+                }
+            }
         }
     }
 

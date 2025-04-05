@@ -33,27 +33,14 @@ public class LaneView extends JPanel {
         setBorder(BorderFactory.createLineBorder(Color.WHITE));
         setBackground(Color.GRAY);
         vehicleViews = new ArrayList<>();
-        addVehicleviews();
-        drawVehicles();
         revalidate();
         repaint();
 
     }
 
-    public void addVehicleviews() {
-        for (Vehicles vehicles : lane.getVehicles()) {
-            VehicleView view = new VehicleView(vehicles);
-            vehicleViews.add(view);
-        }
-    }
+   
 
-    public void drawVehicles() {
-        if (vehicleViews == null)
-            return;
-        for (VehicleView view : vehicleViews) {
-            add(view);
-        }
-    }
+   
 
     public void update_size(double scale) {
         int newX = (int) Math.round(this.x * scale);
@@ -86,6 +73,12 @@ public class LaneView extends JPanel {
         int x = (getWidth() - imgWidth) / 2;
         int y = (getHeight() - imgHeight) / 2;
         gc.drawImage(ArrowImage.getImage(), x, y, imgWidth, imgHeight, this);
-
+        // voitures
+        for (Vehicles vehicles : lane.getVehicles()) {
+            ImageIcon vehicle_Image = new ImageIcon(getClass().getResource(vehicles.getImagePath()));
+            gc.drawImage(vehicle_Image.getImage(), (int) vehicles.getX(), (int) vehicles.getY(),
+                    (int) vehicles.getWidth(),
+                    (int) vehicles.getLength(), this);
+        }
     }
 }
