@@ -1,0 +1,30 @@
+package simulation;
+
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.List;
+
+import model.TrafficLight;
+import model.TrafficlightManager;
+import model.Vehicules.Vehicles;
+
+public class SimulationManager {
+    private long currentTime; // Current simulation time in milliseconds
+    private final long tickInterval; // Time interval for each simulation tick in ms
+    private Timer timer; // The main timer for the simulation
+    private boolean isRunning; // Flag to indicate if the simulation is running
+
+    private final TrafficlightManager trafficlightManager; // Manager for traffic lights
+    private final List<Vehicles> vehicles; // List of vehicles in the simulation
+
+    public SimulationManager(TrafficlightManager manager, List<Vehicles> vehicles, long tickInterval) {
+        this.trafficlightManager = manager; // Initialize the traffic light manager
+        this.vehicles = vehicles; // Initialize the list of vehicles
+
+        this.currentTime = 0; // Initialize current time to 0
+        this.isRunning = false; // Set simulation to not running initially
+        this.tickInterval = tickInterval; // Set the tick interval
+
+    }
+
+}
