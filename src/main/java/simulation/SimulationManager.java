@@ -27,4 +27,32 @@ public class SimulationManager {
 
     }
 
+    public void start() {
+        if (isRunning)
+            return;
+        isRunning = true;
+
+        timer = new Timer();
+        timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                tick();
+            }
+        }, 0, tickInterval);
+    }
+
+    private void tick() {
+        currentTime += tickInterval;
+        System.out.println("[Tick] Time = " + currentTime + "ms");
+    }
+
+    public void stop() {
+        if (timer != null)
+            timer.cancel();
+        isRunning = false;
+    }
+
+    public long getCurrentTime() {
+        return currentTime;
+    }
 }
