@@ -44,6 +44,13 @@ public class SimulationManager {
     private void tick() {
         currentTime += tickInterval;
         System.out.println("[Tick] Time = " + currentTime + "ms");
+
+        // TODO: Add logic to update the simulation state here
+        trafficlightManager.update(currentTime);
+
+        for (Vehicles v : vehicles) {
+            v.update(currentTime); // 让每辆车做决策
+        }
     }
 
     public void stop() {
