@@ -4,37 +4,32 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.ArrayList;
 import java.util.Random;
 
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 import model.Lane;
 import model.Road;
-import model.Selectable;
 
-public class RoadView extends JPanel{
+public class RoadView extends JPanel {
     private Road road;
 
     public RoadView(Road road) {
         setLayout(null);
         this.road = road;
-        setSize(new Dimension(road.getNumLanes() * Lane.getLANE_WIDTH(), (int) road.getLength()));
-        Random random = new Random();
-        setBackground(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
         if (road.isHorizontal()) {
-            setBounds((int) (road.getStartIntersection().getX() + road.getStartIntersection().getWidth()),
-                    (int) road.getStartIntersection().getY(), (int) road.getLength(), (int) road.getWidth());
-
+            setBounds((int) road.getStartIntersection().getX(), (int) road.getStartIntersection().getY(),
+                    (int) road.getLength(), (int) road.getWidth());
         }
         if (road.isVertical()) {
             setBounds((int) road.getStartIntersection().getX(),
-                    (int) (road.getStartIntersection().getY() + road.getStartIntersection().getHeight()),
+                    (int) road.getStartIntersection().getY(),
                     (int) road.getWidth(), (int) road.getLength());
 
         }
-
+        Random rand = new Random();
+        setBorder(BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
         addLanes();
         repaint();
     }
@@ -50,13 +45,29 @@ public class RoadView extends JPanel{
         }
     }
 
-    void update_size(double scale) {
-        for (Component cmp : getComponents()) {
-            cmp.setBounds((int) (cmp.getX() * scale), (int) (cmp.getY() * scale), (int) (getWidth() * scale),
-                    (int) (getHeight() * scale));
+    public void update_size(double scale) {
+
+        if (road.isHorizontal()) {
+            setBounds((int) ((road.getStartIntersection().getX() + road.getStartIntersection().getWidth()) * scale),
+                    (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale),
+                    (int) (road.getWidth() * scale));
+
         }
-        repaint();
+        if (road.isVertical()) {
+            setBounds((int) (road.getStartIntersection().getX() * scale),
+                    (int) ((road.getStartIntersection().getY() + road.getStartIntersection().getHeight()) * scale),
+                    (int) (road.getWidth() * scale), (int) (road.getLength() * scale));
+        }
+
+        for (Component cmp : getComponents()) {
+            if (cmp instanceof LaneView) {
+                LaneView laneView = (LaneView) cmp;
+                laneView.update_size(scale);
+            }
+
+        }
         revalidate();
+        repaint();
     }
 
     public Road getRoad() {
@@ -70,21 +81,6 @@ public class RoadView extends JPanel{
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
-        
-        if (!road.isSelected()){
-            gc.setColor(Color.WHITE);
-        }
-        else{
-            gc.setColor(Color.RED);
-        }
-
-        for (int i = 1; i <= road.getNumLanes(); i++) {
-            if (road.isVertical()) {
-                gc.drawLine(road.getLANE_WIDTH(), 0, road.getLANE_WIDTH(), (int) road.getLength());
-            } else {
-                gc.drawLine(0, i * road.getLANE_WIDTH(), (int) road.getLength(), i * road.getLANE_WIDTH());
-            }
-        }
     }
 
 }

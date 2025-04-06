@@ -9,11 +9,10 @@ import java.util.ArrayList;
  * Each intersection has a unique ID, a name, and maintains lists
  * of incoming and outgoing roads.
  */
-public class Intersection implements Selectable{
+public class Intersection implements Selectable {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
-    private int x, y; // Coordinates of the intersection on a 2D plane
-   
+    private int x, y; // Coordinates of thes intersection on a 2D plane
 
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
@@ -64,7 +63,10 @@ public class Intersection implements Selectable{
      * @return The distance between this intersection and the other.
      */
     public int distanceTo(Intersection other) {
-        return (int) Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+        if (this.y == other.y)
+            return Math.abs(this.x + this.getWidth() - other.x);
+        else
+            return Math.abs(this.y + this.getHeight() - other.y);
     }
 
     /**
@@ -161,14 +163,14 @@ public class Intersection implements Selectable{
     public int getHeight() {
         int height = 0;
         for (Road road : outgoingRoads) {
-            if (!road.isVertical()) {
+            if (road.isHorizontal()) {
                 height = road.getWidth();
                 break;
             }
         }
         if (height == 0) {
             for (Road road : incomingRoads) {
-                if (road.isVertical()) {
+                if (road.isHorizontal()) {
                     height = road.getWidth();
                     break;
                 }
@@ -177,11 +179,11 @@ public class Intersection implements Selectable{
         return height;
     }
 
-    public TrafficlightManager getTrafficlightManager(){
+    public TrafficlightManager getTrafficlightManager() {
         return trafficlightManager;
     }
 
-    public void setTrafficlightManager(TrafficlightManager manager){
+    public void setTrafficlightManager(TrafficlightManager manager) {
         this.trafficlightManager = manager;
     }
 
@@ -210,7 +212,7 @@ public class Intersection implements Selectable{
         }
         for (Vehicles vehicle : new ArrayList<>(waitingcar)) { // for all the wait car
             if (canMove(vehicle)) {
-                vehicle.roll();
+                // vehicle.roll();
                 waitingcar.remove(vehicle);
                 break;
             }
@@ -268,7 +270,7 @@ public class Intersection implements Selectable{
     @Override
     public boolean isSelected() {
         return selected;
-	}
+    }
 
     public void setX(int x) {
         this.x = x;

@@ -1,6 +1,7 @@
 package model.Vehicules;
 
 import model.*;
+import model.TrafficLight.Light;
 import utils.Direction;
 
 import java.util.*;
@@ -8,36 +9,44 @@ import java.util.*;
 public abstract class Vehicles implements Selectable {
     // Vehicle dimensions
     protected double width;
+
     protected double length;
 
     // Vehicle position
     protected double x;
+
     protected double y;
+
     protected Direction currentDirection;
 
     // Speed characteristics
-    protected double accelerationSpeed;
-    protected double maxSpeed;
-    protected double speed;
+    protected double accelerationSpeed; // Acceleration rate
+    protected double maxSpeed; // Maximum possible speed
+    protected double speed; // Current speed
+    protected double speedSignBoard; // Speed limit from road sign
+    protected String imagePath; // Path to vehicle image
 
-    protected double speedSignBoard;
-    protected String imagePath;
-    protected double consumption;
-
+    protected double consumption; // Fuel consumption
     // Movement metrics
-    protected double distanceTraveled;
-    protected double timeStart;
-
-    // Following
-    protected boolean followMode;
-    protected Vehicles followVehicles;
-    protected double safeDistance;
-
+    protected double distanceTraveled; // Total distance traveled
+    protected double timeStart; // Start time
+    // Following parameters
+    protected double safeDistance; // Safe distance to maintain
+    protected boolean followMode; // Following mode active
+    protected Vehicles followVehicles; // Vehicle being followed
+    protected int currentPriority = 1; // Vehicle priority level
+    protected Road currentRoad; // Current road
+    protected Direction turnDirection; // Next turn direction
     // Current context
-    protected Road currentRoad;
     protected Lane currentLane;
-    protected Direction turnDirection;
     protected Path path;
+
+    public Vehicles(int x, int y, Lane lane, Road road) {
+        this.x = x;
+        this.y = y;
+        this.currentLane = lane;
+        this.currentRoad = road;
+    }
 
     // AI-based navigation
     protected Intersection targetIntersection;
@@ -51,7 +60,8 @@ public abstract class Vehicles implements Selectable {
     }
 
     public boolean roll() {
-        if (path == null || targetIntersection == null || reachedTarget || path.isEndOfPath(x, y)) {
+        if (path == null || targetIntersection == null || reachedTarget ||
+                path.isEndOfPath(x, y)) {
             chooseNewTargetAndPath();
             return false;
         }
@@ -60,8 +70,8 @@ public abstract class Vehicles implements Selectable {
         if (road == null)
             return false;
         Intersection end = road.getEndIntersection();
-        TrafficLight light = road.getTrafficLight();
-
+        TrafficLight trafficLight = road.getTrafficLight();
+        Light light = trafficLight.getLights().get(0);
         if (distanceTo(end) <= 5) {
             end.addWaitingcar(this);
             if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
@@ -75,6 +85,7 @@ public abstract class Vehicles implements Selectable {
         }
 
         double speedTarget = Math.min(speedSignBoard, maxSpeed);
+
         accelerate(speedTarget);
         move(speed);
 
@@ -186,12 +197,29 @@ public abstract class Vehicles implements Selectable {
         this.speed = 0;
     }
 
+    // Getters
+    public double getSafeDistance() {
+        return safeDistance;
+    }
+
+    public void setSafeDistance(double safeDistance) {
+        this.safeDistance = safeDistance;
+    }
+
     public double getX() {
         return x;
     }
 
     public double getY() {
         return y;
+    }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public void setY(double y) {
+        this.y = y;
     }
 
     public double getSpeed() {
@@ -208,6 +236,30 @@ public abstract class Vehicles implements Selectable {
 
     public void setPath(Path path) {
         this.path = path;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public void setWidth(double width) {
+        this.width = width;
+    }
+
+    public void setLength(double length) {
+        this.length = length;
     }
 
     public void changeRoad(Road road) {
@@ -236,6 +288,21 @@ public abstract class Vehicles implements Selectable {
                 (currentDirection == Direction.EAST && turnDirection == Direction.NORTH);
     }
 
+    /**
+     * Determines if the vehicle is an ambulance (emergency vehicle).
+     */
+    public boolean isAmbulanceVehicle() {
+        return this instanceof Ambulance;
+    }
+
+    public double distanceToStopIntersection() {
+        return Math.sqrt(Math.pow(currentRoad.getEndIntersection().getX() - x, 2)
+                + Math.pow(currentRoad.getEndIntersection().getY() - y, 2));
+    }
+
+    /*
+     * For the car go straight
+     */
     public boolean isGoingStraight() {
         return currentDirection == turnDirection;
     }
@@ -247,7 +314,4 @@ public abstract class Vehicles implements Selectable {
                 (this.currentDirection == Direction.WEST && other.currentDirection == Direction.SOUTH);
     }
 
-    public boolean isAmbulanceVehicle() {
-        return this instanceof Ambulance;
-    }
 }

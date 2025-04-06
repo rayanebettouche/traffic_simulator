@@ -215,6 +215,7 @@ public class TraficManager {
     /**
      * Updates vehicle movement and handles task reassignment.
      */
+
     public void updateVehicle() {
         for (Vehicles vehicle : vehicles) {
             Path currentPath = vehiclePaths.get(vehicle);
@@ -226,7 +227,7 @@ public class TraficManager {
             if (vehicle.distanceToStopIntersection() <= 5) {
                 intersection.addWaitingcar(vehicle);
 
-                if (trafficLight != null && trafficLight.getCurrentState() == TrafficLight.LightState.RED) {
+                if (trafficLight != null && trafficLight.getLights().get(0).getCurrentState() == TrafficLight.LightState.RED) {
                     vehicle.stop();
                 } else {
                     intersection.handlePriority();
@@ -235,9 +236,11 @@ public class TraficManager {
                 vehicle.roll();
             }
 
-            if (currentPath != null && currentPath.isEndOfPath(vehicle.getX(), vehicle.getY())) {
+            if (currentPath != null && currentPath.isEndOfPath(vehicle.getX(),
+                    vehicle.getY())) {
                 assignTasksToIdleVehicles(3);
             }
         }
     }
+
 }

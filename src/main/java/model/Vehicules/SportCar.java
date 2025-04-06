@@ -1,18 +1,19 @@
 package model.Vehicules;
 
+import model.Lane;
 import model.Road;
 
 public class SportCar extends Vehicles {
 
-    public SportCar(Road road) {
-        width = 24;
-        length = 60;
+    public SportCar(int x, int y, Lane lane, Road road) {
+        super(x, y, lane, road);
+        width = 50;
+        length = 100;
         accelerationSpeed = 50;
         maxSpeed = 300;
-        imagePath = "";
+        imagePath = getImage();
         consumption = 8.6;
         safeDistance = 90;
-        currentRoad = road;
     }
 
     @Override
@@ -20,4 +21,46 @@ public class SportCar extends Vehicles {
         speed = speedTarget;
     }
 
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
+    @Override
+    public void deselect() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
+    }
+
+    @Override
+    public boolean isSelected() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
+    }
+
+    public String getImage() {
+        if (this.currentLane == null)
+            return null;
+        if (currentLane.getDirection() == null) {
+            System.out.println("la direction est null");
+            return null;
+        }
+        String res = "";
+        switch (currentLane.getDirection()) {
+            case EAST:
+                res = "/SportCarRight.png";
+                break;
+            case WEST:
+                res = "/SportCarLeft.png";
+                break;
+            case NORTH:
+                res = "/SportCarUp.png";
+                break;
+            case SOUTH:
+                res = "/SportCarDown.png";
+                break;
+        }
+        return res;
+    }
 }
