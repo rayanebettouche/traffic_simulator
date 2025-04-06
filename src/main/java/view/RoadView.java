@@ -20,7 +20,7 @@ public class RoadView extends JPanel {
         this.road = road;
         if (road.isHorizontal()) {
             setBounds((int) road.getStartIntersection().getX(), (int) road.getStartIntersection().getY(),
-                    (int) road.getLength(), (int) road.getWidth());  
+                    (int) road.getLength(), (int) road.getWidth());
         }
         if (road.isVertical()) {
             setBounds((int) road.getStartIntersection().getX(),
@@ -29,8 +29,7 @@ public class RoadView extends JPanel {
 
         }
         Random rand = new Random();
-        setBorder(
-                BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
+        setBorder(BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
         addLanes();
         repaint();
     }
