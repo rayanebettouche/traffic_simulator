@@ -105,7 +105,7 @@ public class MapPanel extends JPanel {
                     Intersection start = road.getStartIntersection();
                     if (road.isHorizontal()) {
                         x = start.getX() - tlWidth;
-                        y = start.getY() + start.getHeight() + tlHeight;
+                        y = start.getY() + start.getHeight() ;
                     } else { // vertical
                         x = start.getX() - tlWidth;
                         y = start.getY() - tlHeight;
