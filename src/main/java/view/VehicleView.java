@@ -33,6 +33,18 @@ public class VehicleView extends JPanel {
         repaint();
     }
 
+    public void update_size(double scale) {
+        if (vehicles.getCurrentRoad().isHorizontal()) {
+            setBounds((int) (vehicles.getX() * scale), (int) (vehicles.getY() * scale), (int) (vehicles.getLength() * scale),
+                    (int) (vehicles.getWidth() * scale));
+        }
+        if (vehicles.getCurrentRoad().isVertical()) {
+            setBounds((int) (vehicles.getX() * scale), (int) (vehicles.getY() * scale), (int) (vehicles.getWidth()* scale),
+                    (int) (vehicles.getLength()*scale));
+        }
+        revalidate();
+        repaint();
+    }
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);

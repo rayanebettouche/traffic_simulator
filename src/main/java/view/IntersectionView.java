@@ -33,8 +33,8 @@ public class IntersectionView extends JPanel {
         setBounds((int) (intersection.getX() * scale), (int) (intersection.getY() * scale),
                 (int) (intersection.getWidth() * scale),
                 (int) (intersection.getHeight() * scale));
-        repaint();
         revalidate();
+        repaint();
     }
 
     @Override
