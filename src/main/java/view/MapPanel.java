@@ -86,9 +86,9 @@ public class MapPanel extends JPanel {
                     Intersection end = road.getEndIntersection();
                     if (road.isHorizontal()) {
                         x = end.getX() + end.getWidth();
-                        y = end.getY() + (end.getHeight() - tlHeight) / 2;
+                        y = end.getY() - tlHeight;
                     } else { // vertical
-                        x = end.getX() + (end.getWidth() - tlWidth) / 2;
+                        x = end.getX() + end.getWidth() ;
                         y = end.getY() + end.getHeight();
                     }
                     endTLView.setBounds(x, y, tlWidth, tlHeight);
@@ -105,9 +105,9 @@ public class MapPanel extends JPanel {
                     Intersection start = road.getStartIntersection();
                     if (road.isHorizontal()) {
                         x = start.getX() - tlWidth;
-                        y = start.getY() + (start.getHeight() - tlHeight) / 2;
+                        y = start.getY() + start.getHeight() + tlHeight;
                     } else { // vertical
-                        x = start.getX() + (start.getWidth() - tlWidth) / 2;
+                        x = start.getX() - tlWidth;
                         y = start.getY() - tlHeight;
                     }
                     startTLView.setBounds(x, y, tlWidth, tlHeight);

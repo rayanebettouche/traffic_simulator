@@ -104,9 +104,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -116,13 +116,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -134,9 +134,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -146,13 +146,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -168,9 +168,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -180,13 +180,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -198,9 +198,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -210,13 +210,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -231,9 +231,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -243,13 +243,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -261,7 +261,7 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
                                         light.setInitialState(TrafficLight.LightState.RED, 5000);
                                     }
@@ -273,13 +273,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -294,9 +294,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -306,13 +306,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
@@ -324,9 +324,9 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.GREEN, 3000);
+                                        light.setInitialState(TrafficLight.LightState.GREEN, 8000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 5000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
                                     }
                                 }
                             }else{
@@ -336,13 +336,13 @@ public class TrafficlightManager{
                             if(tl.getLights().size() == 2){
                                 for(TrafficLight.Light light : tl.getLights()){
                                     if(light.getType() == TrafficLight.SignalType.STRAIGHT){
-                                        light.setInitialState(TrafficLight.LightState.RED, 10000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 20000);
                                     }else{
-                                        light.setInitialState(TrafficLight.LightState.RED, 15000);
+                                        light.setInitialState(TrafficLight.LightState.RED, 30000);
                                     }
                                 }
                             }else{
-                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 10000));
+                                tl.getLights().forEach(light -> light.setInitialState(TrafficLight.LightState.RED, 20000));
                             }
                         }
                     }
