@@ -3,6 +3,7 @@ package view;
 import javax.swing.*;
 import javax.swing.border.Border;
 
+import controller.Audio;
 import model.CityMap;
 import model.Save;
 
@@ -12,6 +13,14 @@ import java.awt.event.*;;
 public class EscPanel extends JPanel{
 
     private CityMap cityMap;
+    private JButton resumeButton;
+    private JButton saveButton;
+    private JButton settingsButton;
+    private JButton audioButton;
+    private JButton quitButton;
+    private JButton backButton;
+    private JPanel settingsPanel;
+    private Audio audio;
 
     public EscPanel(CityMap cityMap){
         this.cityMap = cityMap;
@@ -26,18 +35,57 @@ public class EscPanel extends JPanel{
         add(titleLabel);
         // between titre and button
         add(Box.createRigidArea(new Dimension(0, 50)));
-        // button
-        addButton("Resume", e -> resume());
-        addButton("Save", e -> save());
-        addButton("Setting", e -> settings());
-        addButton("Quit", e -> System.exit(0));
+
+        // buttons
+        resumeButton = addButton("Resume", e -> resume());
+        saveButton = addButton("Save", e -> save());
+        settingsButton = addButton("Setting", e -> settings());
+        quitButton = addButton("Quit", e -> System.exit(0));
+        audioButton = addButton("Audio", e -> toggleAudioOptions());
+        audioButton.setVisible(false);
+        backButton = addButton("Back", e -> settings());
+        backButton.setVisible(false);
+        audio = new Audio("");
+
+        // Audio settings panel
+        settingsPanel = new JPanel();
+        settingsPanel.setLayout(new BoxLayout(settingsPanel, BoxLayout.Y_AXIS));
+        settingsPanel.setVisible(false);
+
+        JCheckBox muteCheckbox = new JCheckBox("Mute", true);
+        JSlider volumeSlider = new JSlider(0, 100, 100);
+
+        // Mute checkbox action
+        muteCheckbox.addActionListener(e -> {
+            boolean muted = muteCheckbox.isSelected();
+            if (muted){
+                audio.stop();
+                System.out.println("muted");
+            }
+            else {
+                audio.play(true);
+                System.out.println("unmuted");
+            }
+        });
+
+        // Volume slider action
+        volumeSlider.addChangeListener(e -> {
+            int value = volumeSlider.getValue();
+            audio.setVolume(value);
+            System.out.println("Volume : " + value);
+        });
+
+        settingsPanel.add(muteCheckbox);
+        settingsPanel.add(volumeSlider);
+
+        add(settingsPanel);
 
         
     }
 
     
     //same fonction like welcomePanel
-    private void addButton(String text, ActionListener listener) {
+    private JButton addButton(String text, ActionListener listener) {
         JButton button = new JButton(text); // Creates a button with the given text
         button.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the button horizontally
         button.setMaximumSize(new Dimension(200, 40)); // Sets the button's maximum size
@@ -47,6 +95,7 @@ public class EscPanel extends JPanel{
         button.setFont(new Font("Arial", Font.BOLD, 15));
         add(button); // Adds the button to the panel
         add(Box.createRigidArea(new Dimension(0, 50))); // Adds space between buttons
+        return button;
     }
 
     //continue the game
@@ -94,7 +143,30 @@ public class EscPanel extends JPanel{
         }).start();
     }
 
-    private void settings(){
+    /**
+     * Toggles visibility of the main buttons and settings options
+     */
+    private void settings() {
+        resumeButton.setVisible(!resumeButton.isVisible());
+        saveButton.setVisible(!saveButton.isVisible());
+        settingsButton.setVisible(!settingsButton.isVisible());
+        audioButton.setVisible(!audioButton.isVisible());
+        backButton.setVisible(!backButton.isVisible());
+        quitButton.setVisible(!quitButton.isVisible());
+        if (!audioButton.isVisible()) {
+            settingsPanel.setVisible(false);
+        }
+        revalidate();
+        repaint();
+    }
 
+
+    /**
+     * Toggles the visibility of the audio settings panel
+     */
+    private void toggleAudioOptions() {
+        settingsPanel.setVisible(!settingsPanel.isVisible());
+        revalidate();
+        repaint();
     }
 }
