@@ -345,10 +345,35 @@ public class CityMap {
                 for (Road road1 : road.getEndIntersection().getIncomingRoads()) {
                     for (Road road3 : road.getEndIntersection().getOutgoingRoads())
                         Road.fusion(road1, road3);
-
                 }
                 roads.remove(i);
             }
+        }
+    }
+
+    Intersection get_Random_Intersection() {
+        if (intersections == null)
+            return null;
+        Random random = new Random();
+        return intersections.get(random.nextInt(intersections.size()));
+    }
+
+    ArrayList<Intersection> generate_Intersection_pool(int size) {
+        ArrayList<Intersection> result = new ArrayList<>();
+
+        for (int i = 0; i < size; i++) {
+            result.add(get_Random_Intersection());
+        }
+        return result;
+
+    }
+
+    void attribute_Paths() {
+        if (vehicles == null)
+            return;
+        for (Vehicles vehicle : vehicles) {
+            vehicle.setIntersectionPool(generate_Intersection_pool(4));
+            vehicle.roll();
         }
     }
 
@@ -357,6 +382,7 @@ public class CityMap {
         randomise_city();
         generate_buildings();
         generate_Vehicles();
+        launch_city();
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
 

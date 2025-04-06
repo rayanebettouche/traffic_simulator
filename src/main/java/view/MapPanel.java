@@ -8,17 +8,16 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
-import model.Buildings;
+
 import model.CityMap;
 import model.Intersection;
-import model.Lane;
 import model.Residences;
 import model.Road;
-import model.Vehicules.Vehicles;
 
 public class MapPanel extends JPanel {
     private CityMap map;
