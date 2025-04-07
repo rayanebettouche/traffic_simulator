@@ -226,7 +226,6 @@ public class CityMap {
                 }
             }
         }
-
     }
 
     Intersection getIntersection(int x, int y) {

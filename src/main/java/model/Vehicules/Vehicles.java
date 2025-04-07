@@ -117,8 +117,8 @@ public abstract class Vehicles implements Selectable {
             return;
         Direction dir = currentLane.getDirection();
         if (counter == 1) {
-            System.out.println("x1: " + actualRoad.getEndIntersection().getX() + "-- x2: " + this.x);
-            System.out.println("y1: " + actualRoad.getEndIntersection().getY() + "-- y2: " + y);
+            //System.out.println("actualRoad x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+            //System.out.println("actualRoad y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
         }
         switch (dir) {
             case NORTH:
@@ -135,14 +135,14 @@ public abstract class Vehicles implements Selectable {
                 break;
         }
         Intersection next = actualRoad.getEndIntersection();
-        System.out.println("distanceTo: " + distanceTo(next));
+        // System.out.println("distanceTo: " + distanceTo(next));
 
-        if ((next.getX() <= x && dir == Direction.WEST) ||
-                (next.getX() >= x && dir == Direction.EAST) ||
-                (next.getY() <= y && dir == Direction.SOUTH) ||
-                (next.getY() >= y && dir == Direction.NORTH)) {
-            System.out.println("x1: " + actualRoad.getEndIntersection().getX() + "-- x2: " + this.x);
-            System.out.println("y1: " + actualRoad.getEndIntersection().getY() + "-- y2: " + y);
+        if ((next.getX() >= x && dir == Direction.WEST) ||
+                (next.getX() <= x && dir == Direction.EAST) ||
+                (next.getY() >= y && dir == Direction.SOUTH) ||
+                (next.getY() <= y && dir == Direction.NORTH)) {
+            System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +" -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+            System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +" fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
             x = next.getX();
             y = next.getY();
             Road nextRoad = path.getNextRoad();
@@ -160,7 +160,6 @@ public abstract class Vehicles implements Selectable {
     protected void chooseNewTargetAndPath() {
         if (intersectionPool == null || intersectionPool.isEmpty())
             return;
-
         int totalWeight = intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
         // System.out.println("totalw: " + totalWeight);
         int rand = new Random().nextInt(totalWeight);
