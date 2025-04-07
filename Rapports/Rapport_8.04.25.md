@@ -9,7 +9,8 @@
 - Correction de probleme du modèle de Vehicule.
 - Réimplementation de laneView pour unifier le modèle et la vue
 ### Junyu
-
+- Implementation de la trafficlight et trafficlightmanager
+- change trafficlight view
 
 ### Wenxiang
 
