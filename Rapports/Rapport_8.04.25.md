@@ -15,4 +15,7 @@
 ### Wenxiang
 
 ### Nicolas
+- Implémentation de `Audio.java` qui gère l'audio du jeu
+- Implémentation d'un option de choix de thèmes visuels
+- Ajout des boutons Audio et Theme dans Settings pour changer les options
 
