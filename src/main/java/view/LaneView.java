@@ -19,6 +19,8 @@ public class LaneView extends JPanel {
     private int x;
     private int y;
 
+    private double scale = 1;
+
     public LaneView(Lane lane, int x, int y) {
         super();
         this.lane = lane;
@@ -43,6 +45,8 @@ public class LaneView extends JPanel {
    
 
     public void update_size(double scale) {
+        this.scale = scale;
+
         int newX = (int) Math.round(this.x * scale);
         int newY = (int) Math.round(this.y * scale);
         if (lane.getRoad().isVertical()) {
@@ -54,12 +58,7 @@ public class LaneView extends JPanel {
         if (vehicleViews == null)
             return;
         for (VehicleView vehicleView : vehicleViews) {
-            int x = vehicleView.getX();
-            int y = vehicleView.getY();
-            int width = vehicleView.getWidth();
-            int height = vehicleView.getHeight();
-            vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),
-                    (int) Math.round(width * scale), (int) Math.round(height * scale));
+            vehicleView.update_size(scale);
         }
         revalidate();
         repaint();
@@ -78,9 +77,10 @@ public class LaneView extends JPanel {
         // voitures
         for (Vehicles vehicles : lane.getVehicles()) {
             ImageIcon vehicle_Image = new ImageIcon(getClass().getResource(vehicles.getImagePath()));
-            gc.drawImage(vehicle_Image.getImage(), (int) vehicles.getX(), (int) vehicles.getY(),
-                    (int) vehicles.getWidth(),
-                    (int) vehicles.getLength(), this);
+            gc.drawImage(vehicle_Image.getImage(), (int) (vehicles.getX() * scale), (int) (vehicles.getY() * scale),
+                    (int) (vehicles.getWidth() * scale)
+                    ,
+                    (int) (vehicles.getLength() * scale), this);
         }
     }
 }

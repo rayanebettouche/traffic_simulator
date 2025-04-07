@@ -40,7 +40,7 @@ public class Lane {
         int counter = 0;
         Random random = new Random();
         while (counter <= length) {
-            int rand = random.nextInt(0, 100);
+            int rand = random.nextInt(0, 10000);
             if (rand < 100) {
                 if (road.isVertical()) {
                     switch (rand % 5) {

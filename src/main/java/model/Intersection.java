@@ -19,7 +19,7 @@ public class Intersection implements Selectable {
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
     private TrafficlightManager trafficlightManager; // the trafficlightManager
 
-    private int weight; // represents probability to be attributed as a target intersection.
+    private int weight = 1; // represents probability to be attributed as a target intersection.
 
     private boolean selected = false; // is the road selected with the mouse
 

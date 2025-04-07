@@ -91,6 +91,8 @@ public class MapPanel extends JPanel {
 
     }
 
+    
+
     void update_zoom(double zoom_factor) {
         for (Component cmp : getComponents()) {
             if (!(cmp instanceof JLabel)) {
@@ -161,6 +163,7 @@ public class MapPanel extends JPanel {
         if (timer == null)
             timer = new Timer(100, e -> {
                 repaint();
+                update_zoom(zoom_factor);
             });
         timer.start();
     }

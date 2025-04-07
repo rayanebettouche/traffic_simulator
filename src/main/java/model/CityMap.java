@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import javax.swing.Timer;
+
 import model.Vehicules.Vehicles;
 
 /*Based on wenxiang's idea, I've reconstructed the map.
@@ -21,6 +23,8 @@ public class CityMap {
     private List<Residences> residences; // list of buildings
 
     private List<TrafficlightManager> trafficlightManagers;
+
+    private Timer timer;
 
     /*
      * Constructs of the CityMap
@@ -372,7 +376,7 @@ public class CityMap {
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
-            vehicle.setIntersectionPool(generate_Intersection_pool(4));
+            vehicle.setIntersectionPool(generate_Intersection_pool(1));
             vehicle.roll();
         }
     }
@@ -382,8 +386,21 @@ public class CityMap {
         randomise_city();
         generate_buildings();
         generate_Vehicles();
+        attribute_Paths();
         launch_city();
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
+    }
+
+    public void launch_city() {
+        if (timer == null)
+            timer = new Timer(100, e -> {
+                for (Vehicles vehicle : vehicles) {
+                    //System.out.println("avant:" +  vehicle.getX() + ": x ----" + vehicle.getY() + " y" );
+                    vehicle.roll();
+                    //System.out.println("apres:" +  vehicle.getX() + ": x ----" + vehicle.getY() + " y" );
+                }
+            });
+        timer.start();
     }
 
 }

@@ -41,11 +41,14 @@ public abstract class Vehicles implements Selectable {
     protected Lane currentLane;
     protected Path path;
 
+    private int counter = 0;
+
     public Vehicles(int x, int y, Lane lane, Road road) {
         this.x = x;
         this.y = y;
         this.currentLane = lane;
         this.currentRoad = road;
+        this.speedSignBoard = road.getMaxSpeed();
     }
 
     // AI-based navigation
@@ -65,13 +68,15 @@ public abstract class Vehicles implements Selectable {
             chooseNewTargetAndPath();
             return false;
         }
-
         Road road = path.getActualRoad();
         if (road == null)
             return false;
         Intersection end = road.getEndIntersection();
         TrafficLight trafficLight = road.getTrafficLight();
-        Light light = trafficLight.getLights().get(0);
+        Light light = null;
+        if (trafficLight.getLights().size() > 0) {
+            light = trafficLight.getLights().get(0);
+        }
         if (distanceTo(end) <= 5) {
             end.addWaitingcar(this);
             if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
@@ -85,9 +90,9 @@ public abstract class Vehicles implements Selectable {
         }
 
         double speedTarget = Math.min(speedSignBoard, maxSpeed);
-
         accelerate(speedTarget);
         move(speed);
+        // System.out.println("speed: " + speed);
 
         if (path.isEndOfPath(x, y)) {
             reachedTarget = true;
@@ -96,15 +101,25 @@ public abstract class Vehicles implements Selectable {
         return true;
     }
 
+    /*
+     * public boolean roll(){
+     * x+= 5;
+     * return true;
+     * }
+     */
+
     protected void move(double speed) {
         if (speed <= 0 || path == null || path.isEndOfPath(x, y))
             return;
-
+        counter++;
         Road actualRoad = path.getActualRoad();
         if (actualRoad == null || currentLane == null)
             return;
-
         Direction dir = currentLane.getDirection();
+        if (counter == 1) {
+            System.out.println("x1: " + actualRoad.getEndIntersection().getX() + "-- x2: " + this.x);
+            System.out.println("y1: " + actualRoad.getEndIntersection().getY() + "-- y2: " + y);
+        }
         switch (dir) {
             case NORTH:
                 y -= speed;
@@ -119,13 +134,21 @@ public abstract class Vehicles implements Selectable {
                 x -= speed;
                 break;
         }
-
         Intersection next = actualRoad.getEndIntersection();
-        if (distanceTo(next) <= speed) {
+        System.out.println("distanceTo: " + distanceTo(next));
+
+        if ((next.getX() <= x && dir == Direction.WEST) ||
+                (next.getX() >= x && dir == Direction.EAST) ||
+                (next.getY() <= y && dir == Direction.SOUTH) ||
+                (next.getY() >= y && dir == Direction.NORTH)) {
+            System.out.println("x1: " + actualRoad.getEndIntersection().getX() + "-- x2: " + this.x);
+            System.out.println("y1: " + actualRoad.getEndIntersection().getY() + "-- y2: " + y);
             x = next.getX();
             y = next.getY();
             Road nextRoad = path.getNextRoad();
             if (nextRoad != null) {
+
+                System.out.println("changeRoad -> " + counter);
                 changeRoad(nextRoad);
                 path.nextPath();
             } else {
@@ -139,6 +162,7 @@ public abstract class Vehicles implements Selectable {
             return;
 
         int totalWeight = intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
+        // System.out.println("totalw: " + totalWeight);
         int rand = new Random().nextInt(totalWeight);
         int sum = 0;
         for (Intersection i : intersectionPool) {
@@ -264,6 +288,7 @@ public abstract class Vehicles implements Selectable {
 
     public void changeRoad(Road road) {
         this.currentRoad = road;
+        this.currentLane.getVehicles().remove(this);
         this.currentLane = road.getLanes().stream()
                 .filter(lane -> lane.getDirection() == this.currentDirection)
                 .findFirst()
@@ -272,6 +297,7 @@ public abstract class Vehicles implements Selectable {
         if (this.currentLane != null) {
             this.currentLane.getVehicles().add(this);
         }
+        this.speedSignBoard = road.getMaxSpeed();
 
         this.x = road.getStartIntersection().getX();
         this.y = road.getStartIntersection().getY();
