@@ -30,7 +30,6 @@ public class Lane {
             System.out.println("la direction na pas etet initialise ");
             System.out.println("le nombre de vois est  :" + road.getNumLanes());
             System.out.println("les routes sont hhorizontale :" + road.isHorizontal());
-            System.exit(1);
         }
         generate_Vehicles();
 
@@ -39,39 +38,43 @@ public class Lane {
     public void generate_Vehicles() {
         int counter = 0;
         Random random = new Random();
+        if (road.isHorizontal()) {
+            counter = getY();
+        } else {
+            counter = getX();
+        }
         while (counter <= length) {
-            int rand = random.nextInt(0, 10000);
+            int rand = random.nextInt(0, 1000);
             if (rand < 100) {
                 if (road.isVertical()) {
                     switch (rand % 5) {
                         case 0:
                             Vehicles car = new Car(getX(), counter, this, road);
-                            car.setX((LANE_WIDTH - car.getWidth()) / 2);
-
+                            car.setX(getX() + (-car.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(car);
                             counter += car.getLength() + car.getSafeDistance();
                             break;
                         case 1:
                             Vehicles truck = new Truck(getX(), counter, this, road);
-                            truck.setX((LANE_WIDTH - truck.getWidth()) / 2);
+                            truck.setX(getX() + (-truck.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(truck);
                             counter += truck.getLength() + truck.getSafeDistance();
                             break;
                         case 2:
                             Vehicles motorcycle = new Motorcycle(getX(), counter, this, road);
-                            motorcycle.setX((LANE_WIDTH - motorcycle.getWidth()) / 2);
+                            motorcycle.setX(getX() + (-motorcycle.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(motorcycle);
                             counter += motorcycle.getLength() + motorcycle.getSafeDistance();
                             break;
                         case 3:
                             Vehicles sportCar = new SportCar(getX(), counter, this, road);
-                            sportCar.setX((LANE_WIDTH - sportCar.getWidth()) / 2);
+                            sportCar.setX(getX() + (-sportCar.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(sportCar);
                             counter += sportCar.getLength() + sportCar.getSafeDistance();
                             break;
                         case 4:
                             Vehicles ambulance = new Ambulance(getX(), counter, this, road);
-                            ambulance.setX((LANE_WIDTH - ambulance.getWidth()) / 2);
+                            ambulance.setX(getX() + (-ambulance.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(ambulance);
                             counter += ambulance.getLength() + ambulance.getSafeDistance();
                             break;
@@ -80,31 +83,31 @@ public class Lane {
                     switch (rand % 5) {
                         case 0:
                             Vehicles car = new Car(counter, getY(), this, road);
-                            car.setY((LANE_WIDTH - car.getWidth()) / 2);
+                            car.setY(getY() + (-car.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(car);
                             counter += car.getLength() + car.getSafeDistance();
                             break;
                         case 1:
                             Vehicles truck = new Truck(counter, getY(), this, road);
-                            truck.setY((LANE_WIDTH - truck.getWidth()) / 2);
+                            truck.setY(getY() + (-truck.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(truck);
                             counter += truck.getLength() + truck.getSafeDistance();
                             break;
                         case 2:
                             Vehicles motorcycle = new Motorcycle(counter, getY(), this, road);
-                            motorcycle.setY((LANE_WIDTH - motorcycle.getWidth()) / 2);
+                            motorcycle.setY(getY() + (-motorcycle.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(motorcycle);
                             counter += motorcycle.getLength() + motorcycle.getSafeDistance();
                             break;
                         case 3:
                             Vehicles sportCar = new SportCar(counter, getY(), this, road);
-                            sportCar.setY((LANE_WIDTH - sportCar.getWidth()) / 2);
+                            sportCar.setY(getY() + (-sportCar.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(sportCar);
                             counter += sportCar.getLength() + sportCar.getSafeDistance();
                             break;
                         case 4:
                             Vehicles ambulance = new Ambulance(counter, getY(), this, road);
-                            ambulance.setY((LANE_WIDTH - ambulance.getWidth()) / 2);
+                            ambulance.setY(getY() + (-ambulance.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(ambulance);
                             counter += ambulance.getLength() + ambulance.getSafeDistance();
                             break;

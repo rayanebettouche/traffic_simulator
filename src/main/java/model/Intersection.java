@@ -157,6 +157,7 @@ public class Intersection implements Selectable {
                 }
             }
         }
+        
         return width;
     }
 
