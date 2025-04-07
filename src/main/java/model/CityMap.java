@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import model.Vehicules.Vehicles;
 import utils.Direction;
@@ -353,27 +354,30 @@ public class CityMap{
         }
         for (Road road : roads) {
             // get all the direction of the road
-            //Set<Direction> laneDirections = new HashSet<>();
-            //for (Lane lane : road.getLanes()) {
-                //laneDirections.add(lane.getDirection());
-            //}
-    
-            //Direction mainDir = road.getDirection();
-            //Direction oppDir = getOpposite(mainDir);
+            Set<Direction> laneDirections = new HashSet<>();
+            for (Lane lane : road.getLanes()) {
+                laneDirections.add(lane.getDirection());
+            }
     
             TrafficLight tlEnd = null;
             TrafficLight tlStart = null;
     
-            //if the road has the same direction lane then have endtrafficlight
-            //if (laneDirections.contains(mainDir)) {
-                tlEnd = road.buildTrafficLights(road.getEndIntersection());
-            //}
-            // if the road has the opposite direction lane then have starttrafficlight
-            //if (laneDirections.contains(oppDir)) {
-                tlStart = road.buildTrafficLights(road.getStartIntersection());
-            //}
-    
-            // or it will be null
+            if (road.isHorizontal()) {
+                if (laneDirections.contains(Direction.EAST)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+                if (laneDirections.contains(Direction.WEST)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+            } else {
+                if (laneDirections.contains(Direction.NORTH)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+                if (laneDirections.contains(Direction.SOUTH)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+            }
+            
             road.setTrafficLights(tlEnd, tlStart);
         }
     }

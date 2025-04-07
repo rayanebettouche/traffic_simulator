@@ -17,9 +17,11 @@ public class TrafficLightView extends JPanel{
     private ImageIcon yellowIcon;
     private ImageIcon greenIcon;
     private TrafficLight trafficLight;
+    private boolean isHorizontal;
 
-    public TrafficLightView(TrafficLight trafficLight){
+    public TrafficLightView(TrafficLight trafficLight , boolean isHorizontal){
         this.trafficLight = trafficLight;
+        this.isHorizontal = isHorizontal;
         setLayout(null);
         setOpaque(false);
 
@@ -49,6 +51,7 @@ public class TrafficLightView extends JPanel{
         
         Graphics2D g2d = (Graphics2D) g;
         int xoffset = 0; // let the light met horizontal
+        int yoffset = 0;
 
 
         for(Light light : lights) {
@@ -94,12 +97,17 @@ public class TrafficLightView extends JPanel{
             int w = iconToDraw.getIconWidth();
             int h = iconToDraw.getIconHeight();
             java.awt.geom.AffineTransform old = g2d.getTransform();
-            g2d.translate(xoffset + w / 2, h / 2);
+            if(isHorizontal){
+                g2d.translate(xoffset + w / 2, h / 2);
+                xoffset += 15;
+            }else{
+                g2d.translate(w / 2, yoffset + h / 2);
+                yoffset += 15;
+            }
             g2d.rotate(rotationAngle);
             iconToDraw.paintIcon(this, g2d, -w / 2, -h / 2);
             g2d.setTransform(old);
 
-            xoffset += 15;
         }
     }
 
