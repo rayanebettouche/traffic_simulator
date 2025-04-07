@@ -63,10 +63,12 @@ public class Intersection implements Selectable {
      * @return The distance between this intersection and the other.
      */
     public int distanceTo(Intersection other) {
-        if (this.y == other.y)
-            return Math.abs(this.x + this.getWidth() - other.x );
-        else
-            return Math.abs(this.y + this.getHeight() - other.y );
+        if (this.y == other.y) {
+            return Math.abs(other.x - (this.x + this.getWidth()));
+
+        } else {
+            return Math.abs(other.y - (this.y + this.getHeight()));
+        }
     }
 
     /**
@@ -157,7 +159,7 @@ public class Intersection implements Selectable {
                 }
             }
         }
-        
+
         return width;
     }
 
