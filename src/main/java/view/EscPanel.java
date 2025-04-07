@@ -19,7 +19,9 @@ public class EscPanel extends JPanel{
     private JButton audioButton;
     private JButton quitButton;
     private JButton backButton;
-    private JPanel settingsPanel;
+    private JButton themeButton;
+    private JPanel themePanel;
+    private JPanel audioPanel;
     private Audio audio;
 
     public EscPanel(CityMap cityMap){
@@ -43,14 +45,23 @@ public class EscPanel extends JPanel{
         quitButton = addButton("Quit", e -> System.exit(0));
         audioButton = addButton("Audio", e -> toggleAudioOptions());
         audioButton.setVisible(false);
+        themeButton = addButton("Theme", e -> toggleThemeOptions());
+        themeButton.setVisible(false);
+        
         backButton = addButton("Back", e -> settings());
         backButton.setVisible(false);
         audio = new Audio("");
 
-        // Audio settings panel
-        settingsPanel = new JPanel();
-        settingsPanel.setLayout(new BoxLayout(settingsPanel, BoxLayout.Y_AXIS));
-        settingsPanel.setVisible(false);
+
+        // audio panel
+        audioPanel = new JPanel();
+        audioPanel.setLayout(new BoxLayout(audioPanel, BoxLayout.Y_AXIS));
+        audioPanel.setVisible(false);
+
+        // theme panel
+        themePanel = new JPanel();
+        themePanel.setLayout(new BoxLayout(themePanel, BoxLayout.Y_AXIS));
+        themePanel.setVisible(false);
 
         JCheckBox muteCheckbox = new JCheckBox("Mute", true);
         JSlider volumeSlider = new JSlider(0, 100, 100);
@@ -75,10 +86,36 @@ public class EscPanel extends JPanel{
             System.out.println("Volume : " + value);
         });
 
-        settingsPanel.add(muteCheckbox);
-        settingsPanel.add(volumeSlider);
+        String[] themes = {"Nimbus", "Metal", "Motif"};
+        JComboBox<String> themeSelector = new JComboBox<>(themes);
 
-        add(settingsPanel);
+        // Action when a theme is selected
+        themeSelector.addActionListener(e -> {
+        String selectedTheme = (String) themeSelector.getSelectedItem();
+        try {
+            switch (selectedTheme) {
+                case "Nimbus":
+                    UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+                    break;
+                case "Metal":
+                    UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+                    break;
+                case "Motif":
+                    UIManager.setLookAndFeel("com.sun.java.swing.plaf.motif.MotifLookAndFeel");
+                    break;
+            }
+            SwingUtilities.updateComponentTreeUI(SwingUtilities.getWindowAncestor(this));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    });
+
+        audioPanel.add(muteCheckbox);
+        audioPanel.add(volumeSlider);
+        themePanel.add(themeSelector);
+
+        add(audioPanel);
+        add(themePanel);
 
         
     }
@@ -151,21 +188,41 @@ public class EscPanel extends JPanel{
         saveButton.setVisible(!saveButton.isVisible());
         settingsButton.setVisible(!settingsButton.isVisible());
         audioButton.setVisible(!audioButton.isVisible());
+        themeButton.setVisible(!themeButton.isVisible());
         backButton.setVisible(!backButton.isVisible());
         quitButton.setVisible(!quitButton.isVisible());
-        if (!audioButton.isVisible()) {
-            settingsPanel.setVisible(false);
+        if (audioPanel.isVisible()){
+            audioPanel.setVisible(false);
+        }
+        if (themePanel.isVisible()){
+            themePanel.setVisible(false);
         }
         revalidate();
         repaint();
     }
+    
 
 
     /**
      * Toggles the visibility of the audio settings panel
      */
     private void toggleAudioOptions() {
-        settingsPanel.setVisible(!settingsPanel.isVisible());
+        audioPanel.setVisible(!audioPanel.isVisible());
+        if (themePanel.isVisible()){
+            themePanel.setVisible(false);
+        }
+        revalidate();
+        repaint();
+    }
+
+    /**
+     * Toggles the visibility of the theme settings panel
+     */
+    private void toggleThemeOptions(){
+        themePanel.setVisible(!themePanel.isVisible());
+        if (audioPanel.isVisible()){
+            audioPanel.setVisible(false);
+        }
         revalidate();
         repaint();
     }
