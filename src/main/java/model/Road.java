@@ -50,7 +50,7 @@ public class Road implements Selectable {
         this.trafficLight = trafficLight;
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
-        this.length = endIntersection.distanceTo(startIntersection);
+        this.length = startIntersection.distanceTo(endIntersection);
         lanes = new ArrayList<>();
         this.numLanes = numLanes;
         segmentize();
