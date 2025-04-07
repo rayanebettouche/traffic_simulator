@@ -10,7 +10,7 @@ public class Truck extends Vehicles {
         width = 100;
         length = 200;
         accelerationSpeed = 15;
-        maxSpeed = 140;
+        maxSpeed = 7;
         imagePath = getImage();
         consumption = 6.1;
         safeDistance = 160;

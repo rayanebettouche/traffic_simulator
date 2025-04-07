@@ -10,7 +10,7 @@ public class Car extends Vehicles {
         width = 40;
         length = 100;
         accelerationSpeed = 20;
-        maxSpeed = 120;
+        maxSpeed = 5;
         imagePath = getImage();
         consumption = 4.6;
         safeDistance = 80;

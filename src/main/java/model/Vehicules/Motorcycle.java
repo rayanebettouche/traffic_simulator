@@ -10,7 +10,7 @@ public class Motorcycle extends Vehicles {
         width = 30;
         length = 80;
         accelerationSpeed = 30;
-        maxSpeed = 20;
+        maxSpeed = 10;
         imagePath = getImage();
         consumption = 3;
         safeDistance = 60;
