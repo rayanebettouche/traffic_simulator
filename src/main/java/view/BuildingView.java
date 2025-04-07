@@ -29,17 +29,16 @@ public class BuildingView extends JPanel {
         this.selectorEditor = new SelectorEditor(cityMap);
         setBackground(new Color(245, 245, 220));
         setBounds((int) building.getX(), (int) building.getY(), (int) building.getWidth(), (int) building.getLength());
-        // setBorder(BorderFactory.createLineBorder(Color.BLUE));
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                selectorEditor.handleSelectable(building, SELECTABLE.BUILDING);
-                System.out.println("Building selected: " + building.getBuildingType());
-                repaint();
-            }
-        });
+        setBorder(BorderFactory.createLineBorder(Color.BLUE));
         revalidate();
         repaint();
+    }
+
+    public void update_size(double scale) {
+        setBounds((int) (building.getX() * scale), (int) (building.getY() * scale), (int) (building.getWidth() * scale),
+                (int) (building.getLength() * scale));
+        repaint();
+        revalidate();
     }
 
     @Override
