@@ -7,6 +7,7 @@ import java.util.Random;
 
 import javax.swing.Timer;
 
+import model.Vehicules.Car;
 import model.Vehicules.Vehicles;
 
 /*Based on wenxiang's idea, I've reconstructed the map.
@@ -384,7 +385,12 @@ public class CityMap {
         generate_Intersections_and_Roads(width, height);
         randomise_city();
         generate_buildings();
-        generate_Vehicles();
+        //generate_Vehicles();
+        
+        Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(), roads.get(0).getLanes().get(0), roads.get(0));
+        roads.get(0).getLanes().get(0).getVehicles().add(c);
+        vehicles.add(c);
+        //
         attribute_Paths();
         launch_city();
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
