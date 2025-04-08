@@ -352,6 +352,12 @@ public class CityMap{
                 roads.remove(i);
             }
         }
+
+        for (Intersection intersection : intersections) {
+            intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
+            intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
+        }
+        
         for (Road road : roads) {
             // get all the direction of the road
             Set<Direction> laneDirections = new HashSet<>();
