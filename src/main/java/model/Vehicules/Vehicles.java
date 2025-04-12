@@ -41,7 +41,9 @@ public abstract class Vehicles implements Selectable {
     protected Lane currentLane;
     protected Path path;
 
-    private int counter = 0;
+
+    
+    private static int counter = 0;
 
     public Vehicles(int x, int y, Lane lane, Road road) {
         this.x = x;
@@ -137,10 +139,8 @@ public abstract class Vehicles implements Selectable {
         Intersection next = actualRoad.getEndIntersection();
         // System.out.println("distanceTo: " + distanceTo(next));
 
-        if (counter > 0){
-            System.out.println("vehicle x: " + x);
-            System.out.println("vehicle y: " + y);
-        }
+        System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +" -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+        System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +" fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
 
         if (Math.abs(distanceTo(next) - 3) <= speed){
             System.out.println("Actual ->");
@@ -202,7 +202,20 @@ public abstract class Vehicles implements Selectable {
             if (current.equals(end))
                 break;
 
-            for (Road road : current.getOutgoingRoads()) {
+            List<Road> roads = new ArrayList<>();
+            roads.addAll(current.getOutgoingRoads());
+            roads.addAll(current.getIncomingRoads());
+            for (Road road : roads){
+                for (Lane lane: road.getLanes()){
+                    if ((currentDirection == Direction.NORTH && lane.getDirection() != Direction.SOUTH) ||
+                    (currentDirection == Direction.WEST && lane.getDirection() != Direction.EAST) ||
+                    (currentDirection == Direction.EAST && lane.getDirection() != Direction.WEST) ||
+                    (currentDirection == Direction.SOUTH && lane.getDirection() != Direction.NORTH)){
+                        
+                    }
+                }
+            }
+            for (Road road : roads ) {
                 Intersection neighbor = road.getEndIntersection();
                 int newDist = distances.get(current) + road.getLength();
                 if (newDist < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
@@ -294,7 +307,7 @@ public abstract class Vehicles implements Selectable {
 
     public void changeRoad(Road road) {
         this.currentRoad = road;
-        this.currentDirection = road.getDirection();
+
         this.currentLane.getVehicles().remove(this);
         this.currentLane = road.getLanes().stream()
                 .filter(lane -> lane.getDirection() == this.currentDirection)
@@ -303,6 +316,7 @@ public abstract class Vehicles implements Selectable {
         System.out.println("currentLane: " + this.currentLane);
         if (this.currentLane != null) {
             this.currentLane.getVehicles().add(this);
+
         }
         this.speedSignBoard = road.getMaxSpeed();
 

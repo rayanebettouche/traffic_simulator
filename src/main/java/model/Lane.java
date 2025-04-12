@@ -31,7 +31,7 @@ public class Lane {
             System.out.println("le nombre de vois est  :" + road.getNumLanes());
             System.out.println("les routes sont hhorizontale :" + road.isHorizontal());
         }
-        generate_Vehicles();
+        //generate_Vehicles();
 
     }
 
