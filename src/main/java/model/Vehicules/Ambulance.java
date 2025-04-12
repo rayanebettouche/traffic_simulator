@@ -4,7 +4,6 @@ import model.Lane;
 import model.Road;
 
 public class Ambulance extends Vehicles {
-   
 
     public Ambulance(int x, int y, Lane lane, Road road) {
         super(x, y, lane, road);
@@ -44,12 +43,12 @@ public class Ambulance extends Vehicles {
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getDirection()==null) {
+        if (currentLane.getRoad().getDirection() == null) {
             System.out.println("la direction est null");
-            return null;
+            System.exit(1);
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/AmbulanceRight.png";
                 break;

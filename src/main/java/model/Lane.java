@@ -120,63 +120,22 @@ public class Lane {
     }
 
     public void direction() {
-        if (road.getNumLanes() == 1 || road.getNumLanes() == 3) {
-            if (road.isVertical()) {
-                switch (id) {
-                    case 1:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 3:
-                        direction = Direction.NORTH;
-                        directionpath = "/UpArrow.png";
-                        break;
-                }
-            } else {
-                switch (id) {
-                    case 1:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 3:
-                        direction = Direction.WEST;
-                        directionpath = "/LeftArrow.png";
-                        break;
-                }
-            }
-        } else {
-            if (road.isVertical()) {
-                switch (id) {
-                    case 1:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.NORTH;
-                        directionpath = "/UpArrow.png";
-                        break;
-                }
-            } else {
-                switch (id) {
-                    case 1:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.WEST;
-                        directionpath = "/LeftArrow.png";
-                        break;
-                }
-            }
+        switch (road.getDirection()) {
+            case NORTH:
+                directionpath = "/UpArrow.png";
+                break;
+            case SOUTH:
+                directionpath = "/DownArrow.png";
+                break;
+            case WEST:
+                directionpath = "/LeftArrow.png";
+                break;
+            case EAST:
+                directionpath = "/RightArrow.png";
+                break;
+
         }
+
     }
 
     public Road getRoad() {

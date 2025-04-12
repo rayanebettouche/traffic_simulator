@@ -42,12 +42,12 @@ public class SportCar extends Vehicles {
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getDirection() == null) {
+        if (currentLane.getRoad().getDirection() == null) {
             System.out.println("la direction est null");
-            return null;
+            System.exit(1);
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/SportCarRight.png";
                 break;

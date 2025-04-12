@@ -180,6 +180,7 @@ public class CityMap {
 
     void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
+        int level = 0;
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
         ArrayList<Rectangle> horizontal_roads = generate_Y_positions(width, height);
@@ -194,18 +195,29 @@ public class CityMap {
                     Intersection intersection2 = new Intersection(id, "intersction" + id, intersection.x,
                             intersection.y);
                     intersections.add(intersection2);
-                    if (lastIntersection != null) {
-                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight());
-                        roads.add(road);
 
-                        lastIntersection.addOutgoingRoad(road);
-                        intersection2.addIncomingRoad(road);
+                    if (lastIntersection != null) {
+                        if (level % 2 == 0) {
+                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+
+                            lastIntersection.addOutgoingRoad(road);
+                            intersection2.addIncomingRoad(road);
+                        } else {
+                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+
+                            lastIntersection.addIncomingRoad(road);
+                            intersection2.addOutgoingRoad(road);
+                        }
+                        lastIntersection = intersection2;
+                        id++;
                     }
-                    lastIntersection = intersection2;
-                    id++;
                 }
             }
+            level++;
         }
         for (Rectangle rect : vertical_roads) {
             int numlanes = (int) rect.getWidth() / Lane.LANE_WIDTH;
@@ -215,11 +227,20 @@ public class CityMap {
                     Rectangle intersection = rect.intersection(rect2);
                     Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
                     if (lastIntersection != null) {
-                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight());
-                        roads.add(road);
-                        lastIntersection.addOutgoingRoad(road);
-                        intersection2.addIncomingRoad(road);
+                        if (level % 2 == 0) {
+                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+                            lastIntersection.addOutgoingRoad(road);
+                            intersection2.addIncomingRoad(road);
+                        } else {
+                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+                            lastIntersection.addIncomingRoad(road);
+                            intersection2.addOutgoingRoad(road);
+                            ;
+                        }
                     }
                     lastIntersection = intersection2;
                     id++;
@@ -380,26 +401,35 @@ public class CityMap {
         }
     }
 
+    public void launch_city() {
+        if (timer == null)
+            timer = new Timer(100, e -> {
+                for (Vehicles vehicle : vehicles) {
+                    // System.out.println("avant:" + vehicle.getX() + ": x ----" + vehicle.getY() +
+                    // " y" );
+                    vehicle.roll();
+                    // System.out.println("apres:" + vehicle.getX() + ": x ----" + vehicle.getY() +
+                    // " y" );
+                }
+            });
+        timer.start();
+    }
+
+    public void attribute_lengths() {
+        for (Road road : roads) {
+            road.setLength(road.getStartIntersection().distanceTo(road.getEndIntersection()));
+        }
+    }
+
     public void genearte_city(int width, int height) {
         generate_Intersections_and_Roads(width, height);
         randomise_city();
+        attribute_lengths();
         generate_buildings();
         generate_Vehicles();
         attribute_Paths();
         launch_city();
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
-    }
-
-    public void launch_city() {
-        if (timer == null)
-            timer = new Timer(100, e -> {
-                for (Vehicles vehicle : vehicles) {
-                    //System.out.println("avant:" +  vehicle.getX() + ": x ----" + vehicle.getY() + " y" );
-                    vehicle.roll();
-                    //System.out.println("apres:" +  vehicle.getX() + ": x ----" + vehicle.getY() + " y" );
-                }
-            });
-        timer.start();
     }
 
 }

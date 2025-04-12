@@ -14,7 +14,7 @@ public class Truck extends Vehicles {
         imagePath = getImage();
         consumption = 6.1;
         safeDistance = 160;
-        currentRoad = road;
+
     }
 
     @Override
@@ -41,12 +41,12 @@ public class Truck extends Vehicles {
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getDirection() == null) {
+        if (currentLane.getRoad().getDirection() == null) {
             System.out.println("la direction est null");
-            return null;
+            System.exit(1);
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/TruckLeft.png";
                 break;

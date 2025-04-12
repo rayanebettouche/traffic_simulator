@@ -61,7 +61,9 @@ public class Road implements Selectable {
         if (lanes == null)
             return;
         for (int i = 1; i <= numLanes; i++) {
-            lanes.add(new Lane(this, i));
+            Lane lane =new Lane(this, i);
+            lane.setDirection(getDirection());
+            lanes.add(lane);
         }
     }
 
