@@ -42,16 +42,15 @@ public class Truck extends Vehicles {
         if (this.currentLane == null)
             return null;
         if (currentLane.getRoad().getDirection() == null) {
-            System.out.println("la direction est null");
-            System.exit(1);
+            return null;
         }
         String res = "";
         switch (currentLane.getRoad().getDirection()) {
             case EAST:
-                res = "/TruckLeft.png";
+                res = "/TruckRight.png";
                 break;
             case WEST:
-                res = "/TruckRight.png";
+                res = "/TruckLeft.png";
                 break;
             case NORTH:
                 res = "/TruckUp.png";

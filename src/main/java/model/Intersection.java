@@ -63,12 +63,33 @@ public class Intersection implements Selectable {
      * @return The distance between this intersection and the other.
      */
     public int distanceTo(Intersection other) {
-        if (this.y == other.y) {
-            return Math.abs(other.x - (this.x + this.getWidth()));
 
+        if (this.y == other.y) {
+            if (other.x > this.x) {
+                //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
+                  //      + this.getWidth());
+                return other.x - (this.x + this.getWidth());
+
+            } else {
+                //System.out.println(
+                  //      "je suis dans le cas ou les intersections sont inverse la width est : " + other.getWidth());
+
+                return this.x - (other.x + other.getWidth());
+            }
         } else {
-            return Math.abs(other.y - (this.y + this.getHeight()));
+            if (other.x == this.x) {
+                if (other.y > this.y) {
+                    //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
+                      //      + this.getHeight());
+                    return other.y - (this.y + this.getHeight());
+                } else {
+                    //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
+                      //      + other.getHeight());
+                    return this.y - (other.y + other.getHeight());
+                }
+            }
         }
+        return 0;
     }
 
     /**

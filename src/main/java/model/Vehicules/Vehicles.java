@@ -41,8 +41,6 @@ public abstract class Vehicles implements Selectable {
     protected Lane currentLane;
     protected Path path;
 
-
-    
     private static int counter = 0;
 
     public Vehicles(int x, int y, Lane lane, Road road) {
@@ -94,11 +92,9 @@ public abstract class Vehicles implements Selectable {
         double speedTarget = Math.min(speedSignBoard, maxSpeed);
         accelerate(speedTarget);
         move(speed);
-        // System.out.println("speed: " + speed);
-
         if (path.isEndOfPath(x, y)) {
             reachedTarget = true;
-            System.out.println("finished: " + counter);
+            // System.out.println("finished: " + counter);
             targetIntersection = null;
         }
         return true;
@@ -118,10 +114,12 @@ public abstract class Vehicles implements Selectable {
         if (actualRoad == null || currentLane == null)
             return;
         Direction dir = currentLane.getDirection();
-        if (counter == 1) {
-            //System.out.println("actualRoad x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-            //System.out.println("actualRoad y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
-        }
+        // if (counter == 1) {
+        // System.out.println("actualRoad x: " + actualRoad.getEndIntersection().getX()
+        // + "-- vehicle x: " + x);
+        // System.out.println("actualRoad y: " + actualRoad.getEndIntersection().getY()
+        // + "-- vehicle y: " + y);
+        // }
         switch (dir) {
             case NORTH:
                 y -= speed;
@@ -139,25 +137,31 @@ public abstract class Vehicles implements Selectable {
         Intersection next = actualRoad.getEndIntersection();
         // System.out.println("distanceTo: " + distanceTo(next));
 
-        System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +" -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-        System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +" fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
+        // System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
+        // -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+        // System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
+        // fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
 
-        if (Math.abs(distanceTo(next) - 3) <= speed){
-            System.out.println("Actual ->");
-            System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +" -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-            System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +" fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
+        if (Math.abs(distanceTo(next) - 3) <= speed) {
+            // System.out.println("Actual ->");
+            // System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
+            // -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+            // System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
+            // fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
             x = next.getX();
             y = next.getY();
             Road nextRoad = path.getNextRoad();
             if (nextRoad != null) {
                 System.out.println("Next ->");
-            System.out.println("debut x: " + nextRoad.getStartIntersection().getX() +" -- fin x: " + nextRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-            System.out.println("debut y: " + nextRoad.getStartIntersection().getY() +" fin y: " + nextRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
+                // System.out.println("debut x: " + nextRoad.getStartIntersection().getX() +" --
+                // fin x: " + nextRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+                // System.out.println("debut y: " + nextRoad.getStartIntersection().getY() +"
+                // fin y: " + nextRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
                 System.out.println("changeRoad -> " + counter);
                 counter++;
                 changeRoad(nextRoad);
                 path.nextPath();
-                System.out.println("index: "+ path.getActualPathIndex() );
+                /// System.out.println("index: "+ path.getActualPathIndex() );
             } else {
                 stop();
             }
@@ -205,17 +209,17 @@ public abstract class Vehicles implements Selectable {
             List<Road> roads = new ArrayList<>();
             roads.addAll(current.getOutgoingRoads());
             roads.addAll(current.getIncomingRoads());
-            for (Road road : roads){
-                for (Lane lane: road.getLanes()){
+            for (Road road : roads) {
+                for (Lane lane : road.getLanes()) {
                     if ((currentDirection == Direction.NORTH && lane.getDirection() != Direction.SOUTH) ||
-                    (currentDirection == Direction.WEST && lane.getDirection() != Direction.EAST) ||
-                    (currentDirection == Direction.EAST && lane.getDirection() != Direction.WEST) ||
-                    (currentDirection == Direction.SOUTH && lane.getDirection() != Direction.NORTH)){
-                        
+                            (currentDirection == Direction.WEST && lane.getDirection() != Direction.EAST) ||
+                            (currentDirection == Direction.EAST && lane.getDirection() != Direction.WEST) ||
+                            (currentDirection == Direction.SOUTH && lane.getDirection() != Direction.NORTH)) {
+
                     }
                 }
             }
-            for (Road road : roads ) {
+            for (Road road : roads) {
                 Intersection neighbor = road.getEndIntersection();
                 int newDist = distances.get(current) + road.getLength();
                 if (newDist < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
@@ -307,19 +311,17 @@ public abstract class Vehicles implements Selectable {
 
     public void changeRoad(Road road) {
         this.currentRoad = road;
-
         this.currentLane.getVehicles().remove(this);
         this.currentLane = road.getLanes().stream()
-                .filter(lane -> lane.getDirection() == this.currentDirection)
                 .findFirst()
                 .orElse(null);
         System.out.println("currentLane: " + this.currentLane);
         if (this.currentLane != null) {
+            this.currentDirection = currentLane.getDirection();
             this.currentLane.getVehicles().add(this);
 
         }
         this.speedSignBoard = road.getMaxSpeed();
-
         this.x = road.getStartIntersection().getX();
         this.y = road.getStartIntersection().getY();
     }

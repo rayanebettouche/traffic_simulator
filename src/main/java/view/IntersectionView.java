@@ -18,10 +18,16 @@ public class IntersectionView extends JPanel {
     public IntersectionView(Intersection intersection) {
         setLayout(new BorderLayout());
         this.intersection = intersection;
-        setBackground(Color.DARK_GRAY);
-        setBorder(BorderFactory.createLineBorder(Color.black));
+         setBackground(Color.DARK_GRAY);
+        setBorder(BorderFactory.createLineBorder(Color.black, 5));
         setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
                 intersection.getHeight());
+        //add(new JLabel(intersection.getId()+""));
+        //add(new JLabel("x:"+intersection.getX()));
+        //add(new JLabel("y:"+intersection.getY()));
+       // add(new JLabel("h:"+intersection.getHeight()));
+        //add(new JLabel("w:"+intersection.getWidth()));
+
 
     }
 
