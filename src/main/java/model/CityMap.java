@@ -10,8 +10,6 @@ import javax.swing.Timer;
 import model.Vehicules.Car;
 import model.Vehicules.Vehicles;
 
-
-
 public class CityMap {
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
@@ -176,22 +174,22 @@ public class CityMap {
         return X_positions;
     }
 
-	void generate_testMap(){
+    void generate_testMap() {
 
-		Intersection i1 = new Intersection(1, "intersection1", 0, 0);
-		Intersection i2 = new Intersection(2, "intersection2", 200, 0);
-		Intersection i3 = new Intersection(3, "intersection3", 200, 200);
-		Intersection i4 = new Intersection(4, "intersection4", 0, 200);
-		Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
-		Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
-		Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
-		Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
+        Intersection i1 = new Intersection(1, "intersection1", 0, 0);
+        Intersection i2 = new Intersection(2, "intersection2", 200, 0);
+        Intersection i3 = new Intersection(3, "intersection3", 200, 200);
+        Intersection i4 = new Intersection(4, "intersection4", 0, 200);
+        Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
+        Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
+        Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
+        Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
 
-		intersections.addAll(List.of(i1, i2, i3, i4));
-		roads.addAll(List.of(r1, r2, r3, r4));
-	}
-		
-	void generate_Intersections_and_Roads(int width, int height) {
+        intersections.addAll(List.of(i1, i2, i3, i4));
+        roads.addAll(List.of(r1, r2, r3, r4));
+    }
+
+    void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
         int level_hor = 0;
         int level_ver = 0;
@@ -374,20 +372,20 @@ public class CityMap {
                 Road road = roads.get(i);
                 road.getStartIntersection().getOutgoingRoads().remove(road);
                 road.getEndIntersection().getIncomingRoads().remove(road);
-                /*for (Road road1 : road.getStartIntersection().getIncomingRoads()) {
-                    for (Road road3 : road.getStartIntersection().getOutgoingRoads())
-                        Road.fusion(road1, road3);
-                }
-                for (Road road1 : road.getEndIntersection().getIncomingRoads()) {
-                    for (Road road3 : road.getEndIntersection().getOutgoingRoads())
-                        Road.fusion(road1, road3);
-                }*/
+                /*
+                 * for (Road road1 : road.getStartIntersection().getIncomingRoads()) {
+                 * for (Road road3 : road.getStartIntersection().getOutgoingRoads())
+                 * Road.fusion(road1, road3);
+                 * }
+                 * for (Road road1 : road.getEndIntersection().getIncomingRoads()) {
+                 * for (Road road3 : road.getEndIntersection().getOutgoingRoads())
+                 * Road.fusion(road1, road3);
+                 * }
+                 */
                 roads.remove(i);
             }
         }
     }
-
-
 
     Intersection get_Random_Intersection() {
         if (intersections == null)
@@ -410,7 +408,7 @@ public class CityMap {
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
-            vehicle.setIntersectionPool(generate_Intersection_pool(1));
+            vehicle.setIntersectionPool(generate_Intersection_pool(4));
             vehicle.roll();
         }
     }
@@ -419,9 +417,8 @@ public class CityMap {
         if (timer == null)
             timer = new Timer(100, e -> {
                 for (Vehicles vehicle : vehicles) {
-                  
                     vehicle.roll();
-                 
+
                 }
             });
         timer.start();
@@ -434,20 +431,17 @@ public class CityMap {
     }
 
     public void genearte_city(int width, int height) {
-        //generate_Intersections_and_Roads(width, height);
-		generate_testMap();
-		//
-        //randomise_city();
+        generate_Intersections_and_Roads(width, height);
+        randomise_city();
         attribute_lengths();
         generate_buildings();
-         //generate_Vehicles();
-        Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(),
-                roads.get(0).getLanes().get(0), roads.get(0));
-        roads.get(0).getLanes().get(0).getVehicles().add(c);
-        vehicles.add(c);
+        generate_Vehicles();
+        //Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(),
+               // roads.get(0).getLanes().get(0), roads.get(0));
+       // roads.get(0).getLanes().get(0).getVehicles().add(c);
+       // vehicles.add(c);
         attribute_Paths();
         launch_city();
-        System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
 
 }

@@ -188,7 +188,6 @@ public class Lane {
             if (road.getDirection() == Direction.EAST) {
                 return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
             } else {
-
                 return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
             }
         }
@@ -198,7 +197,7 @@ public class Lane {
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.NORTH) {
+            if (road.getDirection() == Direction.SOUTH) {
                 return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
             } else {
                 return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
