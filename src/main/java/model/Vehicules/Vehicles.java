@@ -191,14 +191,16 @@ public abstract class Vehicles implements Selectable {
 			pathToTarget.add(0, currentRoad);
             this.path = new Path(currentRoad.getStartIntersection(), targetIntersection, pathToTarget);
             this.reachedTarget = false;
-			
+			if (path != null){
+				printPath(path);
+			}
         }
     }
 
 	private void printPath(Path p){
 		int index = 1;
 		for (Road r: p.getPath()){
-			System.out.println("index: " + index + "  -> start: " + r.getStartIntersection().getX() + " " + r.getStartIntersection().getY() + "  ---- end: " + r.getStartIntersection().getX() + " " + r.getEndIntersection().getY());
+			System.out.println("index: " + index + "  -> start: " + r.getStartIntersection().getX() + " " + r.getStartIntersection().getY() + "  ---- end: " + r.getEndIntersection().getX() + " " + r.getEndIntersection().getY());
 			index++;
 		}
 	}
