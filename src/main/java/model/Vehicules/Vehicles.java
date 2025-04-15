@@ -144,9 +144,9 @@ public abstract class Vehicles implements Selectable {
 
 		if ((actualRoad.getDirection() == Direction.EAST && x > actualRoad.getEndIntersection().getX()) ||
 		(actualRoad.getDirection() == Direction.WEST && x < actualRoad.getEndIntersection().getX())||
-		(actualRoad.getDirection() == Direction.NORTH && y > actualRoad.getEndIntersection().getY())||
-		(actualRoad.getDirection() == Direction.SOUTH && y < actualRoad.getEndIntersection().getY())){
-            System.out.println("Actual ->");
+		(actualRoad.getDirection() == Direction.NORTH && y < actualRoad.getEndIntersection().getY())||
+		(actualRoad.getDirection() == Direction.SOUTH && y > actualRoad.getEndIntersection().getY())){
+            //System.out.println("Actual ->");
             // System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
             // -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
             // System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
@@ -155,12 +155,12 @@ public abstract class Vehicles implements Selectable {
             y = next.getY();
             Road nextRoad = path.getNextRoad();
             if (nextRoad != null) {
-                System.out.println("Next ->");
+                //System.out.println("Next ->");
                 // System.out.println("debut x: " + nextRoad.getStartIntersection().getX() +" --
                 // fin x: " + nextRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
                 // System.out.println("debut y: " + nextRoad.getStartIntersection().getY() +"
                 // fin y: " + nextRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
-                System.out.println("changeRoad -> " + counter);
+                //System.out.println("changeRoad -> " + counter);
                 counter++;
                 changeRoad(nextRoad);
                 path.nextPath();
