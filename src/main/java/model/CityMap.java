@@ -410,8 +410,8 @@ public class CityMap {
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
-            vehicle.setIntersectionPool(generate_Intersection_pool(1));
-            vehicle.roll();
+            vehicle.setIntersectionPool(intersections);
+            //vehicle.roll();
         }
     }
 
