@@ -74,9 +74,10 @@ public abstract class Vehicles implements Selectable {
         Intersection end = road.getEndIntersection();
         TrafficLight trafficLight = road.getTrafficLight();
         Light light = null;
-        if (trafficLight.getLights().size() > 0) {
+        if (trafficLight != null && trafficLight.getLights().size() > 0) {
             light = trafficLight.getLights().get(0);
         }
+
         if (distanceTo(end) <= 5) {
             end.addWaitingcar(this);
             if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
@@ -137,13 +138,15 @@ public abstract class Vehicles implements Selectable {
         Intersection next = actualRoad.getEndIntersection();
         // System.out.println("distanceTo: " + distanceTo(next));
 
-        // System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
-        // -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-        // System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
-        // fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
+        System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +" -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
+        System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
+		System.out.println("Direction: " + actualRoad.getDirection());
 
-        if (Math.abs(distanceTo(next) - 3) <= speed) {
-            // System.out.println("Actual ->");
+		if ((actualRoad.getDirection() == Direction.EAST && x > actualRoad.getEndIntersection().getX()) ||
+		(actualRoad.getDirection() == Direction.WEST && x < actualRoad.getEndIntersection().getX())||
+		(actualRoad.getDirection() == Direction.NORTH && y > actualRoad.getEndIntersection().getY())||
+		(actualRoad.getDirection() == Direction.SOUTH && y < actualRoad.getEndIntersection().getY())){
+            System.out.println("Actual ->");
             // System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
             // -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
             // System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
@@ -185,10 +188,20 @@ public abstract class Vehicles implements Selectable {
 
         if (targetIntersection != null) {
             List<Road> pathToTarget = dijkstra(currentRoad.getEndIntersection(), targetIntersection);
-            this.path = new Path(currentRoad.getEndIntersection(), targetIntersection, pathToTarget);
+			pathToTarget.add(0, currentRoad);
+            this.path = new Path(currentRoad.getStartIntersection(), targetIntersection, pathToTarget);
             this.reachedTarget = false;
+			
         }
     }
+
+	private void printPath(Path p){
+		int index = 1;
+		for (Road r: p.getPath()){
+			System.out.println("index: " + index + "  -> start: " + r.getStartIntersection().getX() + " " + r.getStartIntersection().getY() + "  ---- end: " + r.getStartIntersection().getX() + " " + r.getEndIntersection().getY());
+			index++;
+		}
+	}
 
     private List<Road> dijkstra(Intersection start, Intersection end) {
         Map<Intersection, Road> prevRoadMap = new HashMap<>();

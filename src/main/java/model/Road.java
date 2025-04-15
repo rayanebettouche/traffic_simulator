@@ -172,7 +172,7 @@ public class Road implements Selectable {
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
             return deltaX > 0 ? Direction.EAST : Direction.WEST;
         } else {
-            return deltaY > 0 ? Direction.NORTH : Direction.SOUTH;
+            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
         }
     }
 
