@@ -64,10 +64,21 @@ public class Intersection implements Selectable {
      */
     public int distanceTo(Intersection other) {
         if (this.y == other.y) {
-            return Math.abs(other.x - (this.x + this.getWidth()));
+			if (this.x > other.x){
+				return Math.abs(this.x + this.getWidth() - (other.x));
+			}
+			else{
+				return Math.abs(other.x - (this.x + this.getWidth()));
+			}
 
         } else {
-            return Math.abs(other.y - (this.y + this.getHeight()));
+			if (this.x > other.x){
+				return Math.abs((this.y + this.getHeight()) - (other.y));
+			}
+			else{
+				return Math.abs(other.y - (this.y + this.getHeight()));
+			}
+            
         }
     }
 

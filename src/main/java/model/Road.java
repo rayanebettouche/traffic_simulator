@@ -165,6 +165,10 @@ public class Road implements Selectable {
     public Direction getDirection() {
         int deltaX = endIntersection.getX() - startIntersection.getX();
         int deltaY = endIntersection.getY() - startIntersection.getY();
+		System.out.println("Road direction ->");
+		System.out.println("debut x: " + this.getStartIntersection().getX() +" fin x: " + this.getEndIntersection().getX());
+		System.out.println("debut y: " + this.getStartIntersection().getY() +" fin y: " + this.getEndIntersection().getY());
+		System.out.println("x: " + deltaX + " -- y: " + deltaY);
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
             return deltaX > 0 ? Direction.EAST : Direction.WEST;
         } else {

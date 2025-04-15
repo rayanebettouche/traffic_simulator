@@ -18,6 +18,9 @@ public class RoadView extends JPanel {
     public RoadView(Road road) {
         setLayout(null);
         this.road = road;
+		System.out.println("RooadView ->");
+		System.out.println( "x: " + road.getStartIntersection().getX() + "  - y: " + road.getStartIntersection().getY());
+		System.out.println("lenght: " + road.getLength() + " -- width: " + road.getWidth());
         if (road.isHorizontal()) {
             setBounds((int) road.getStartIntersection().getX(), (int) road.getStartIntersection().getY(),
                     (int) road.getLength(), (int) road.getWidth());

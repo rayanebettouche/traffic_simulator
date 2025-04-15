@@ -167,7 +167,7 @@ public abstract class Vehicles implements Selectable {
     protected void chooseNewTargetAndPath() {
         if (intersectionPool == null || intersectionPool.isEmpty())
             return;
-        int totalWeight = intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
+        int totalWeight = intersectionPool.size() ;//intersectionPool.stream().mapToInt(Intersection::getWeight).sum();
         // System.out.println("totalw: " + totalWeight);
         int rand = new Random().nextInt(totalWeight);
         int sum = 0;

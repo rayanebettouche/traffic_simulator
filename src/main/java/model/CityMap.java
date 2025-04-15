@@ -179,7 +179,22 @@ public class CityMap {
         return X_positions;
     }
 
-    void generate_Intersections_and_Roads(int width, int height) {
+	void generate_testMap(){
+
+		Intersection i1 = new Intersection(1, "intersection1", 0, 0);
+		Intersection i2 = new Intersection(2, "intersection2", 200, 0);
+		Intersection i3 = new Intersection(3, "intersection3", 200, 200);
+		Intersection i4 = new Intersection(4, "intersection4", 0, 200);
+		Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
+		Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
+		Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
+		Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
+
+		intersections.addAll(List.of(i1, i2, i3, i4));
+		roads.addAll(List.of(r1, r2, r3, r4));
+	}
+		
+	void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
         int level = 0;
         this.intersections = new ArrayList<>();
@@ -376,6 +391,8 @@ public class CityMap {
         }
     }
 
+
+
     Intersection get_Random_Intersection() {
         if (intersections == null)
             return null;
@@ -423,10 +440,12 @@ public class CityMap {
     }
 
     public void genearte_city(int width, int height) {
-        generate_Intersections_and_Roads(width, height);
-        randomise_city();
+        //generate_Intersections_and_Roads(width, height);
+		generate_testMap();
+		//
+        //randomise_city();
         attribute_lengths();
-        generate_buildings();
+        //generate_buildings();
         //generate_Vehicles();
         
         Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(), roads.get(0).getLanes().get(0), roads.get(0));
