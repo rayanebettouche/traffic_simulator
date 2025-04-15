@@ -10,10 +10,7 @@ import javax.swing.Timer;
 import model.Vehicules.Car;
 import model.Vehicules.Vehicles;
 
-/*Based on wenxiang's idea, I've reconstructed the map.
- *now has only three lists to store everything. 
- *List of intersections and roads
- *and a list of stop point for the car */
+
 
 public class CityMap {
     private List<Intersection> intersections;// list of intersections
@@ -196,7 +193,8 @@ public class CityMap {
 		
 	void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
-        int level = 0;
+        int level_hor = 0;
+        int level_ver = 0;
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
         ArrayList<Rectangle> horizontal_roads = generate_Y_positions(width, height);
@@ -211,29 +209,26 @@ public class CityMap {
                     Intersection intersection2 = new Intersection(id, "intersction" + id, intersection.x,
                             intersection.y);
                     intersections.add(intersection2);
-
                     if (lastIntersection != null) {
-                        if (level % 2 == 0) {
+                        if (level_hor % 2 == 0) {
                             Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
                                     new TrafficLight());
                             roads.add(road);
-
                             lastIntersection.addOutgoingRoad(road);
                             intersection2.addIncomingRoad(road);
                         } else {
                             Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
                                     new TrafficLight());
                             roads.add(road);
-
                             lastIntersection.addIncomingRoad(road);
                             intersection2.addOutgoingRoad(road);
                         }
-                        lastIntersection = intersection2;
-                        id++;
                     }
+                    lastIntersection = intersection2;
+                    id++;
                 }
             }
-            level++;
+            level_hor++;
         }
         for (Rectangle rect : vertical_roads) {
             int numlanes = (int) rect.getWidth() / Lane.LANE_WIDTH;
@@ -243,7 +238,7 @@ public class CityMap {
                     Rectangle intersection = rect.intersection(rect2);
                     Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
                     if (lastIntersection != null) {
-                        if (level % 2 == 0) {
+                        if (level_ver % 2 == 1) {
                             Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
                                     new TrafficLight());
                             roads.add(road);
@@ -262,6 +257,7 @@ public class CityMap {
                     id++;
                 }
             }
+            level_ver++;
         }
     }
 
@@ -378,14 +374,14 @@ public class CityMap {
                 Road road = roads.get(i);
                 road.getStartIntersection().getOutgoingRoads().remove(road);
                 road.getEndIntersection().getIncomingRoads().remove(road);
-                for (Road road1 : road.getStartIntersection().getIncomingRoads()) {
+                /*for (Road road1 : road.getStartIntersection().getIncomingRoads()) {
                     for (Road road3 : road.getStartIntersection().getOutgoingRoads())
                         Road.fusion(road1, road3);
                 }
                 for (Road road1 : road.getEndIntersection().getIncomingRoads()) {
                     for (Road road3 : road.getEndIntersection().getOutgoingRoads())
                         Road.fusion(road1, road3);
-                }
+                }*/
                 roads.remove(i);
             }
         }
@@ -423,11 +419,9 @@ public class CityMap {
         if (timer == null)
             timer = new Timer(100, e -> {
                 for (Vehicles vehicle : vehicles) {
-                    // System.out.println("avant:" + vehicle.getX() + ": x ----" + vehicle.getY() +
-                    // " y" );
+                  
                     vehicle.roll();
-                    // System.out.println("apres:" + vehicle.getX() + ": x ----" + vehicle.getY() +
-                    // " y" );
+                 
                 }
             });
         timer.start();
@@ -445,13 +439,12 @@ public class CityMap {
 		//
         //randomise_city();
         attribute_lengths();
-        //generate_buildings();
-        //generate_Vehicles();
-        
-        Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(), roads.get(0).getLanes().get(0), roads.get(0));
+        generate_buildings();
+         //generate_Vehicles();
+        Vehicles c = new Car(roads.get(0).getStartIntersection().getX(), roads.get(0).getStartIntersection().getY(),
+                roads.get(0).getLanes().get(0), roads.get(0));
         roads.get(0).getLanes().get(0).getVehicles().add(c);
         vehicles.add(c);
-        //
         attribute_Paths();
         launch_city();
         System.out.println("le nommbre de vehicules est :" + vehicles.size());

@@ -16,7 +16,7 @@ public class Lane {
     private ArrayList<Vehicles> vehicles;
     private Direction direction;
     private int length;
-    public static int LANE_WIDTH = 65;
+    public static int LANE_WIDTH = 75;
     private String directionpath;
     private int id;
 
@@ -26,12 +26,7 @@ public class Lane {
         this.id = id;
         vehicles = new ArrayList<>();
         direction();
-        if (direction == null) {
-            System.out.println("la direction na pas etet initialise ");
-            System.out.println("le nombre de vois est  :" + road.getNumLanes());
-            System.out.println("les routes sont hhorizontale :" + road.isHorizontal());
-        }
-        //generate_Vehicles();
+        generate_Vehicles();
 
     }
 
@@ -39,13 +34,13 @@ public class Lane {
         int counter = 0;
         Random random = new Random();
         if (road.isHorizontal()) {
-            counter = getY();
-        } else {
             counter = getX();
+        } else {
+            counter = getY();
         }
-        while (counter <= length) {
+        while (counter <= length-150) {
             int rand = random.nextInt(0, 1000);
-            if (rand < 100) {
+            if (rand < 500) {
                 if (road.isVertical()) {
                     switch (rand % 5) {
                         case 0:
@@ -187,12 +182,28 @@ public class Lane {
     }
 
     int getX() {
-        return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
+        if (road.isVertical()) {
+            return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
+        } else {
+            if (road.getDirection() == Direction.EAST) {
+                return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
+            } else {
 
+                return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
+            }
+        }
     }
 
     int getY() {
-        return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
+        if (road.isHorizontal()) {
+            return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
+        } else {
+            if (road.getDirection() == Direction.NORTH) {
+                return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
+            } else {
+                return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
+            }
+        }
     }
 
     public String getDirectionpath() {
@@ -201,6 +212,20 @@ public class Lane {
 
     public void setDirectionpath(String directionpath) {
         this.directionpath = directionpath;
+    }
+
+    public java.awt.Point getCenter(int imageWidth, int imageHeight) {
+        int x, y = 0;
+
+        if (road.isVertical()) {
+            x = this.getX() + ((Lane.getLANE_WIDTH() - imageWidth) / 2);
+            y = this.getY() + (this.getRoad().getLength() - imageHeight) / 2;
+        } else {
+            x = this.getX() + (this.getRoad().getLength() - imageWidth) / 2;
+            y = this.getY() + (Lane.getLANE_WIDTH() - imageHeight) / 2;
+        }
+        return new java.awt.Point(x, y);
+
     }
 
 }

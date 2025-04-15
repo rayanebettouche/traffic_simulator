@@ -14,8 +14,6 @@ import model.Vehicules.Vehicles;
 
 public class LaneView extends JPanel {
     private Lane lane;
-    private ArrayList<VehicleView> vehicleViews;
-
     private int x;
     private int y;
 
@@ -34,10 +32,9 @@ public class LaneView extends JPanel {
         }
         setBorder(BorderFactory.createLineBorder(Color.WHITE));
         setBackground(Color.GRAY);
-        vehicleViews = new ArrayList<>();
+        
         revalidate();
         repaint();
-
     }
 
    
@@ -51,11 +48,6 @@ public class LaneView extends JPanel {
         } else {
             setBounds(newX, newY, (int) Math.round(lane.getLength() * scale),
                     (int) Math.round(Lane.getLANE_WIDTH() * scale));
-        }
-        if (vehicleViews == null)
-            return;
-        for (VehicleView vehicleView : vehicleViews) {
-            vehicleView.update_size(scale);
         }
         revalidate();
         repaint();

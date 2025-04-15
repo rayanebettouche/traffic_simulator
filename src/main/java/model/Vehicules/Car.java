@@ -42,8 +42,7 @@ public class Car extends Vehicles {
         
         if (this.currentLane == null) return null;
         if (currentLane.getRoad().getDirection()==null) {
-            System.out.println("la direction est null");
-            System.exit(1);
+           return null;
         }
         String res = "";
         switch (currentLane.getRoad().getDirection()) {

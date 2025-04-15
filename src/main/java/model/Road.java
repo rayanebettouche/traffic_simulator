@@ -61,7 +61,7 @@ public class Road implements Selectable {
         if (lanes == null)
             return;
         for (int i = 1; i <= numLanes; i++) {
-            Lane lane =new Lane(this, i);
+            Lane lane = new Lane(this, i);
             lane.setDirection(getDirection());
             lanes.add(lane);
         }
@@ -266,6 +266,22 @@ public class Road implements Selectable {
 
     public void setLanes(ArrayList<Lane> lanes) {
         this.lanes = lanes;
+    }
+
+    public int getX() {
+        if (endIntersection.getX() == startIntersection.getX())
+            return startIntersection.getX();
+        if (endIntersection.getX() > startIntersection.getX())
+            return startIntersection.getX() + startIntersection.getWidth();
+        return endIntersection.getX() + endIntersection.getWidth();
+    }
+
+    public int getY() {
+        if (endIntersection.getY() == startIntersection.getY())
+            return startIntersection.getY();
+        if (endIntersection.getY() > startIntersection.getY())
+            return startIntersection.getY() + startIntersection.getHeight();
+        return endIntersection.getY() + endIntersection.getHeight();
     }
 
     /*

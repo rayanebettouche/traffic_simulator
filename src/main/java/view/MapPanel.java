@@ -1,9 +1,11 @@
 package view;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.Point;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
@@ -16,8 +18,11 @@ import javax.swing.Timer;
 
 import model.CityMap;
 import model.Intersection;
+import model.Lane;
 import model.Residences;
 import model.Road;
+import model.Vehicules.Vehicles;
+import utils.ImageManager;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -40,7 +45,7 @@ public class MapPanel extends JPanel {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
                     }
                     add_labels();
-                    drawMap();
+                    // drawMap();
                     loop();
                     revalidate();
                     repaint();
@@ -90,8 +95,6 @@ public class MapPanel extends JPanel {
         }
 
     }
-
-    
 
     void update_zoom(double zoom_factor) {
         for (Component cmp : getComponents()) {
@@ -202,6 +205,55 @@ public class MapPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
+        ImageManager imageManager = ImageManager.getInstance();
+        gc.setColor(Color.DARK_GRAY);
+        if (map == null)
+            return;
+        for (Intersection intersection : map.getIntersections()) {
+            gc.fillRect(intersection.getX(), intersection.getY(), intersection.getWidth(),
+                    intersection.getHeight());
+        }
+        gc.setColor(Color.GRAY);
+        for (Road road : map.getRoads()) {
+            if (road.isHorizontal()) {
+                gc.fillRect(road.getX(), road.getY(), road.getLength(), road.getWidth());
+                gc.setColor(Color.WHITE);
+                for (int i = 0; i < road.getNumLanes(); i++) {
+                    gc.drawRect(road.getX(), road.getY() + Lane.getLANE_WIDTH() * i, road.getLength(),
+                            Lane.getLANE_WIDTH());
+                    Lane lane = road.getLanes().get(i);
+                    Point point = lane.getCenter(50, 20);
+                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()), (int) point.getX(),
+                            (int) point.getY(),
+                            50, 20, this);
+                    for (Vehicles vehicles : lane.getVehicles()) {
+                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()), (int) vehicles.getX(),
+                                (int) vehicles.getY(), (int) vehicles.getLength(), (int) vehicles.getWidth(), this);
+
+                    }
+                }
+                gc.setColor(Color.GRAY);
+            } else {
+                gc.fillRect(road.getX(), road.getY(), road.getWidth(), road.getLength());
+                gc.setColor(Color.WHITE);
+                for (int i = 0; i < road.getNumLanes(); i++) {
+                    gc.drawRect(road.getX() + Lane.getLANE_WIDTH() * i, road.getY(), Lane.getLANE_WIDTH(),
+                            road.getLength());
+                    Lane lane = road.getLanes().get(i);
+                    Point point = lane.getCenter(20, 50);
+                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()), (int) point.getX(),
+                            (int) point.getY(),
+                            20, 50, this);
+                    for (Vehicles vehicles : lane.getVehicles()) {
+                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()), (int) vehicles.getX(),
+                                (int) vehicles.getY(), (int) vehicles.getWidth(), (int) vehicles.getLength(), this);
+
+                    }
+                }
+                gc.setColor(Color.GRAY);
+            }
+        }
 
     }
+
 }
