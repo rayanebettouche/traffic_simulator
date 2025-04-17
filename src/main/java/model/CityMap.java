@@ -2,17 +2,20 @@ package model;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import model.Vehicules.Vehicles;
+import utils.Direction;
 
 /*Based on wenxiang's idea, I've reconstructed the map.
  *now has only three lists to store everything. 
  *List of intersections and roads
  *and a list of stop point for the car */
 
-public class CityMap {
+public class CityMap{
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
@@ -349,6 +352,40 @@ public class CityMap {
                 roads.remove(i);
             }
         }
+
+        for (Intersection intersection : intersections) {
+            intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
+            intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
+        }
+        
+        for (Road road : roads) {
+            // get all the direction of the road
+            Set<Direction> laneDirections = new HashSet<>();
+            for (Lane lane : road.getLanes()) {
+                laneDirections.add(lane.getDirection());
+            }
+    
+            TrafficLight tlEnd = null;
+            TrafficLight tlStart = null;
+    
+            if (road.isHorizontal()) {
+                if (laneDirections.contains(Direction.EAST)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+                if (laneDirections.contains(Direction.WEST)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+            } else {
+                if (laneDirections.contains(Direction.NORTH)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+                if (laneDirections.contains(Direction.SOUTH)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+            }
+            
+            road.setTrafficLights(tlEnd, tlStart);
+        }
     }
 
     Intersection get_Random_Intersection() {
@@ -382,8 +419,16 @@ public class CityMap {
         randomise_city();
         generate_buildings();
         generate_Vehicles();
-        launch_city();
+        //launch_city();
+        trafficlightManagers = new ArrayList<>();
+        for (Intersection inter : intersections) {
+            TrafficlightManager manager = new TrafficlightManager(inter);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
+        }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
+
+
 
 }

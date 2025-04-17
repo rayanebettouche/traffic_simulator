@@ -29,7 +29,7 @@ public class EscPanel extends JPanel{
         // button
         addButton("Resume", e -> resume());
         addButton("Save", e -> save());
-        addButton("Setting", null);
+        addButton("Setting", e -> settings());
         addButton("Quit", e -> System.exit(0));
 
         
@@ -92,5 +92,9 @@ public class EscPanel extends JPanel{
             revalidate();
             repaint();
         }).start();
+    }
+
+    private void settings(){
+
     }
 }

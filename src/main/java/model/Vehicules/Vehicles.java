@@ -70,7 +70,7 @@ public abstract class Vehicles implements Selectable {
         if (road == null)
             return false;
         Intersection end = road.getEndIntersection();
-        TrafficLight trafficLight = road.getTrafficLight();
+        TrafficLight trafficLight = road.getTrafficLightForLane(currentLane);
         Light light = trafficLight.getLights().get(0);
         if (distanceTo(end) <= 5) {
             end.addWaitingcar(this);

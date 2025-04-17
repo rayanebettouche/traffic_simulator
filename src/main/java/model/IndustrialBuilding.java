@@ -30,5 +30,10 @@ public class IndustrialBuilding extends Buildings{
     public String getBuildingType() {
         return "IndustrialBuilding";
     }
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
     
 }

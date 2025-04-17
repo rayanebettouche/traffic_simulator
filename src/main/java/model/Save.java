@@ -1,52 +1,40 @@
 package model;
 
 import java.io.*;
-import model.Vehicules.Vehicles;
+
 
 /**
- * This class is responsible for saving and loading the state of the simulation
+ * Class for saving in a file and loading from the file the CityMap object 
+ * This class uses Java serialization to store and retrieve the game state
  */
 public class Save {
-    private static final String SAVE_FILE = "citymapsave.txt";
+    private static final String SAVE_FILE = "citymap.sav";
 
     /**
-     * Saves the current state of the game in text file
-     * 
-     * @param cityMap The CityMap containing the data to be saved
+     * Saves the CityMap object to a file
+     *
+     * @param cityMap cityMap object to be saved
      */
     public static void save(CityMap cityMap) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_FILE))) {
-            // Save intersections
-            writer.write("# Intersections: ID Name X Y\n");
-            for (Intersection inter : cityMap.getIntersections()) {
-                writer.write(inter.getId() + " " + inter.getName() + " " + inter.getX() + " " + inter.getY() + "\n");
-            }
-
-            // Save roads
-            writer.write("# Roads: ID Name Start_ID End_ID MaxSpeed Lanes Length Lights\n");
-            for (Road road : cityMap.getRoads()) {
-                writer.write(road.getId() + " " + road.getName() + " " + road.getStartIntersection().getId() + " " + road.getEndIntersection().getId() + " "
-                        + road.getMaxSpeed() + " " + road.getNumLanes() + " " + road.getLength() + " " + road.hasTrafficLight() + "\n");
-            }
-
-            // Save vehicles
-            writer.write("# Vehicles: X Y Speed Road_ID Type\n");
-            for (Vehicles vehicle : cityMap.getVehicles()) {
-                writer.write(vehicle.getX() + " " + vehicle.getY() + " " + vehicle.getSpeed() + " " + vehicle.getCurrentRoad().getId() + " " + vehicle.getClass().getSimpleName() + "\n");
-            }
-
-            System.out.println("Save successful in " + SAVE_FILE);
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(SAVE_FILE))) {
+            out.writeObject(cityMap);
+            System.out.println("Sauvegardé");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 
     /**
-     * Loads a saved simulation state from the text file
-     * 
-     * @return The CityMap containing the loaded data
+     * Loads the CityMap object from the save file
+     *
+     * @return loaded CityMap object
      */
-    //public static CityMap load() {
-        //return CityMap.makeExample();
-    //}
+    public static CityMap load() {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(SAVE_FILE))) {
+            return (CityMap) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println(e.getMessage());
+            return null;
+        }
+    }
 }

@@ -4,18 +4,27 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.event.MouseAdapter;
+import java.util.ArrayList;
 import java.util.Random;
 
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
+import java.awt.event.MouseEvent;
+
+import controller.Selector.SELECTABLE;
+import controller.SelectorEditor;
+import model.CityMap;
 import model.Lane;
 import model.Road;
 
 public class RoadView extends JPanel {
     private Road road;
+    private SelectorEditor selectorEditor;
 
-    public RoadView(Road road) {
+    public RoadView(Road road, CityMap cityMap) {
         setLayout(null);
         this.road = road;
         if (road.isHorizontal()) {
@@ -31,6 +40,14 @@ public class RoadView extends JPanel {
         Random rand = new Random();
         setBorder(BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
         addLanes();
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                selectorEditor.handleSelectable(road, SELECTABLE.ROAD);
+                System.out.println("Road selected: " + road.getId());
+                repaint();
+            }
+        });
         repaint();
     }
 

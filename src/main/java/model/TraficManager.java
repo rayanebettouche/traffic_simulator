@@ -222,7 +222,7 @@ public class TraficManager {
             Road currentRoad = vehicle.getCurrentRoad();
             Intersection intersection = currentRoad.getEndIntersection();
 
-            TrafficLight trafficLight = currentRoad.getTrafficLight();
+            TrafficLight trafficLight = currentRoad.getendTrafficLight();
 
             if (vehicle.distanceToStopIntersection() <= 5) {
                 intersection.addWaitingcar(vehicle);

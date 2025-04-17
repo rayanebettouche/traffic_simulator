@@ -2,11 +2,15 @@ package model;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
 import utils.Direction;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
+import javax.swing.DropMode;
 /**
  * Represents a road in a city traffic simulation.
  * Each road connects two intersections and has properties such as length, speed
@@ -21,7 +25,8 @@ public class Road implements Selectable {
     private Intersection endIntersection; // Ending intersection of the road
     private int maxSpeed; // Maximum speed limit on this road in km/h
     private int numLanes; // Number of lanes on this road
-    private TrafficLight trafficLight; // Indicates the Traffic light at the end of the road
+    private TrafficLight StarttrafficLight; // Indicates the Traffic light at the start of the road
+    private TrafficLight EndtrafficLight; // Indicates the Traffic light at the end of the road
     private double length; // Length of the road in meters
     private ArrayList<Lane> lanes;// lanes
 
@@ -47,13 +52,14 @@ public class Road implements Selectable {
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
         this.maxSpeed = maxSpeed;
-        this.trafficLight = trafficLight;
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
         this.length = endIntersection.distanceTo(startIntersection);
         lanes = new ArrayList<>();
         this.numLanes = numLanes;
         segmentize();
+        this.EndtrafficLight = buildTrafficLights(endIntersection);
+        this.StarttrafficLight = buildTrafficLights(startIntersection);
 
     }
 
@@ -107,7 +113,7 @@ public class Road implements Selectable {
      * @return The road length.
      */
     public int getLength() {
-        return (int) length;
+        return (int)length;
     }
 
     /**
@@ -134,7 +140,7 @@ public class Road implements Selectable {
      * @return True if there is a traffic light, otherwise false.
      */
     public boolean hasTrafficLight() {
-        return trafficLight != null;
+        return (StarttrafficLight != null || EndtrafficLight != null);
     }
 
     /**
@@ -142,23 +148,41 @@ public class Road implements Selectable {
      * 
      * @return The traffic light object.
      */
-    public TrafficLight getTrafficLight() {
-        return trafficLight;
+    public TrafficLight getendTrafficLight() {
+        return EndtrafficLight;
     }
 
-    /*
-     * public void setTrafficLight(TrafficLight trafficLight) {
-     * if (trafficLight == null) {
-     * this.trafficLight = buildTrafficLights();
-     * }
-     * this.trafficLight = trafficLight;
-     * }
-     */
+    public TrafficLight getStartTrafficLight(){
+        return StarttrafficLight;
+    }
+
+    public TrafficLight getTrafficLightForLane(Lane lane) {
+        Direction laneDir = lane.getDirection();
+        if (!isVertical()) {
+            if (laneDir == Direction.WEST) {
+                return EndtrafficLight;
+            } else if (laneDir == Direction.EAST) {
+                return StarttrafficLight;
+            }
+        } else {
+            if (laneDir == Direction.NORTH) {
+                return EndtrafficLight;
+            } else if (laneDir == Direction.SOUTH) {
+                return StarttrafficLight;
+            }
+        }
+        return EndtrafficLight;
+    }
+
+    public void setTrafficLights(TrafficLight tlEnd, TrafficLight tlStart) {
+        this.EndtrafficLight = tlEnd;
+        this.StarttrafficLight = tlStart;
+    }
 
     /**
      * Gets the direction of the road.
      * 
-     * @return le direction de road
+     * @return le direction de road 
      */
     public Direction getDirection() {
         int deltaX = endIntersection.getX() - startIntersection.getX();
@@ -190,14 +214,14 @@ public class Road implements Selectable {
         Road res = null;
         if (road.startIntersection == road1.endIntersection) {
             res = new Road(road1.id, road1.name, road1.startIntersection, road.endIntersection,
-                    Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, road.trafficLight);
+                    Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, null);
             road1.endIntersection = null;
             road = null;
             road1 = null;
             return res;
         }
         res = new Road(road1.id, road1.name, road.startIntersection, road1.endIntersection,
-                Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, road.trafficLight);
+                Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, null);
         road.endIntersection = null;
         road = null;
         road1 = null;
@@ -228,7 +252,6 @@ public class Road implements Selectable {
     public boolean isSelected() {
         return selected;
     }
-
     /*
      * @return if is the road vertical
      */
@@ -262,86 +285,105 @@ public class Road implements Selectable {
         this.lanes = lanes;
     }
 
-    /*
-     * public TrafficLight buildTrafficLights() {
-     * // get the number of the road at the end intersection
-     * int numroad = endIntersection.getOutgoingRoads().size();
-     * 
-     * int redDuration = 5000;
-     * int yellowDuration = 2000;
-     * int greenDuration = 5000;
-     * 
-     * TrafficLight t1 = new TrafficLight();
-     * 
-     * if (numroad == 4) {
-     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
-     * greenDuration);
-     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * } else if (numroad == 3) {
-     * Direction currentDir = this.getDirection();
-     * 
-     * // direction of other road
-     * Direction leftDir = null, straightDir = currentDir, rightDir = null;
-     * 
-     * switch (currentDir) {
-     * case EAST:
-     * leftDir = Direction.NORTH;
-     * rightDir = Direction.SOUTH;
-     * break;
-     * case WEST:
-     * leftDir = Direction.SOUTH;
-     * rightDir = Direction.NORTH;
-     * break;
-     * case NORTH:
-     * leftDir = Direction.WEST;
-     * rightDir = Direction.EAST;
-     * break;
-     * case SOUTH:
-     * leftDir = Direction.EAST;
-     * rightDir = Direction.WEST;
-     * break;
-     * }
-     * 
-     * // check the direction of the outcoming road
-     * boolean hasLeft = false, hasStraight = false, hasRight = false;
-     * for (Road r : outgoing) {
-     * Direction d = r.getDirection();
-     * if (d == leftDir) {
-     * hasLeft = true;
-     * } else if (d == straightDir) {
-     * hasStraight = true;
-     * } else if (d == rightDir) {
-     * hasRight = true;
-     * }
-     * }
-     * 
-     * // add different type de light
-     * if (hasLeft && hasStraight) { // left and straight
-     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
-     * greenDuration);
-     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * } else if (hasLeft && hasRight) { // T intersection
-     * t1.addLight(TrafficLight.SignalType.LEFT, redDuration, yellowDuration,
-     * greenDuration);
-     * t1.addLight(TrafficLight.SignalType.RIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * } else if (hasStraight && hasRight) { // right and straight
-     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * } else {
-     * // if don't konw the type
-     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * }
-     * } else {
-     * // the other situation+
-     * t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, yellowDuration,
-     * greenDuration);
-     * }
-     * 
-     * return t1;
-     * }
-     */
+    public TrafficLight buildTrafficLights(Intersection inter){
+        //get the direction of the lane 
+        Direction mainDirection;
+        if(inter.equals(endIntersection)){
+            //if the trafficlight is creat by the endintersection
+            mainDirection = isVertical() ? Direction.SOUTH : Direction.EAST;
+        }else{
+            mainDirection = isVertical() ? Direction.NORTH : Direction.WEST;
+        }
+        //get if need left turn 
+
+        boolean hasleft = false;
+        boolean hasstraigth = false;
+        // different situation for different road
+        if(isHorizontal()){
+            if(inter.equals(endIntersection)){
+                for(Road r : inter.getIncomingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.NORTH){
+                            hasleft = true;
+                        }
+                    }
+                }
+                for(Road r : inter.getOutgoingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.EAST){
+                            hasstraigth = true;
+                        }
+                    }
+                }
+            }else{
+                for(Road r : inter.getOutgoingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.SOUTH){
+                            hasleft = true;
+                        }
+                    }
+                }
+                for(Road r : inter.getIncomingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.WEST){
+                            hasstraigth = true;
+                        }
+                    }
+                }
+            }
+        }else{
+            if(inter.equals(endIntersection)){
+                for(Road r : inter.getOutgoingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.EAST){
+                            hasleft = true;
+                        }
+                    }
+                }
+                for(Road r : inter.getOutgoingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.SOUTH){
+                            hasstraigth = true;
+                        }
+                    }
+                }
+            }else{
+                for(Road r : inter.getIncomingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.WEST){
+                            hasleft = true;
+                        }
+                    }
+                }
+                for(Road r : inter.getIncomingRoads()){
+                    for(Lane lane : r.getLanes()){
+                        if(lane.getDirection() == Direction.NORTH){
+                            hasstraigth = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        int redDuration = 30000;
+        int yellowDuration = 2000;
+        int greenDuration = 8000;
+        int leftredDuration = 30000;
+        int leftgreenDuration = 8000;
+
+        TrafficLight t1 = new TrafficLight();
+
+
+        // add trafficlight depend on the lane direction
+       if(hasleft && hasstraigth){
+        t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+       }else if(hasleft){
+        t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
+       }else{
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+       }
+
+        return t1;
+    }
 }
