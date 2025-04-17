@@ -64,4 +64,9 @@ public class Ambulance extends Vehicles {
         }
         return res;
     }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
+    }
 }

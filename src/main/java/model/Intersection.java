@@ -66,25 +66,29 @@ public class Intersection implements Selectable {
 
         if (this.y == other.y) {
             if (other.x > this.x) {
-                //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
-                  //      + this.getWidth());
+                // System.out.println("je suis dans le cas ou les intersections sont bien
+                // ordonne la width est : "
+                // + this.getWidth());
                 return other.x - (this.x + this.getWidth());
 
             } else {
-                //System.out.println(
-                  //      "je suis dans le cas ou les intersections sont inverse la width est : " + other.getWidth());
+                // System.out.println(
+                // "je suis dans le cas ou les intersections sont inverse la width est : " +
+                // other.getWidth());
 
                 return this.x - (other.x + other.getWidth());
             }
         } else {
             if (other.x == this.x) {
                 if (other.y > this.y) {
-                    //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
-                      //      + this.getHeight());
+                    // System.out.println("je suis dans le cas ou les intersections sont bien
+                    // ordonne la width est : "
+                    // + this.getHeight());
                     return other.y - (this.y + this.getHeight());
                 } else {
-                    //System.out.println("je suis dans le cas ou les intersections sont bien ordonne  la width est : "
-                      //      + other.getHeight());
+                    // System.out.println("je suis dans le cas ou les intersections sont bien
+                    // ordonne la width est : "
+                    // + other.getHeight());
                     return this.y - (other.y + other.getHeight());
                 }
             }
@@ -153,6 +157,7 @@ public class Intersection implements Selectable {
      */
     public void addIncomingRoad(Road road) {
         incomingRoads.add(road);
+        System.out.println("incoming added " + id + " Road id :" + road.getId());
     }
 
     /**
@@ -162,6 +167,8 @@ public class Intersection implements Selectable {
      */
     public void addOutgoingRoad(Road road) {
         outgoingRoads.add(road);
+        System.out.println("outgoing added " + id + " Road id :" + road.getId());
+
     }
 
     public int getWidth() {

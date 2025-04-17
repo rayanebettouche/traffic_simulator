@@ -64,4 +64,9 @@ public class Motorcycle extends Vehicles {
         return res;
     }
 
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
+    }
+
 }

@@ -61,4 +61,9 @@ public class Truck extends Vehicles {
         }
         return res;
     }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
+    }
 }

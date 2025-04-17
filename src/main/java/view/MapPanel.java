@@ -45,7 +45,6 @@ public class MapPanel extends JPanel {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
                     }
                     add_labels();
-                    // drawMap();
                     loop();
                     revalidate();
                     repaint();
@@ -83,7 +82,8 @@ public class MapPanel extends JPanel {
     public void zoom_In() {
         if (zoom_factor < 2) {
             zoom_factor *= scale;
-            update_zoom(zoom_factor);
+            revalidate();
+            repaint();
         }
 
     }
@@ -91,29 +91,10 @@ public class MapPanel extends JPanel {
     public void zoom_Out() {
         if (zoom_factor > 0.3) {
             zoom_factor /= scale;
-            update_zoom(zoom_factor);
+            revalidate();
+            repaint();
         }
 
-    }
-
-    void update_zoom(double zoom_factor) {
-        for (Component cmp : getComponents()) {
-            if (!(cmp instanceof JLabel)) {
-                if (cmp instanceof RoadView) {
-                    RoadView view = (RoadView) cmp;
-                    view.update_size(zoom_factor);
-                }
-                if (cmp instanceof ResidenceView) {
-                    ResidenceView view = (ResidenceView) cmp;
-                    view.update_size(zoom_factor);
-                }
-                if (cmp instanceof IntersectionView) {
-                    IntersectionView view = (IntersectionView) cmp;
-                    view.update_size(zoom_factor);
-
-                }
-            }
-        }
     }
 
     /*
@@ -166,7 +147,6 @@ public class MapPanel extends JPanel {
         if (timer == null)
             timer = new Timer(100, e -> {
                 repaint();
-                update_zoom(zoom_factor);
             });
         timer.start();
     }
@@ -210,50 +190,70 @@ public class MapPanel extends JPanel {
         if (map == null)
             return;
         for (Intersection intersection : map.getIntersections()) {
-            gc.fillRect(intersection.getX(), intersection.getY(), intersection.getWidth(),
-                    intersection.getHeight());
+            gc.fillRect((int) Math.round(intersection.getX() * zoom_factor),
+                    (int) Math.round(intersection.getY() * zoom_factor),
+                    (int) Math.round(intersection.getWidth() * zoom_factor),
+                    (int) Math.round(intersection.getHeight() * zoom_factor));
         }
         gc.setColor(Color.GRAY);
         for (Road road : map.getRoads()) {
             if (road.isHorizontal()) {
-                gc.fillRect(road.getX(), road.getY(), road.getLength(), road.getWidth());
+                gc.fillRect((int) Math.round(road.getX() * zoom_factor), (int) Math.round(road.getY() * zoom_factor),
+                        (int) Math.round(road.getLength() * zoom_factor),
+                        (int) Math.round(road.getWidth() * zoom_factor));
                 gc.setColor(Color.WHITE);
                 for (int i = 0; i < road.getNumLanes(); i++) {
-                    gc.drawRect(road.getX(), road.getY() + Lane.getLANE_WIDTH() * i, road.getLength(),
-                            Lane.getLANE_WIDTH());
+                    gc.drawRect((int) Math.round(road.getX() * zoom_factor),
+                            (int) Math.round((road.getY() + Lane.getLANE_WIDTH() * i) * zoom_factor),
+                            (int) Math.round(road.getLength() * zoom_factor),
+                            (int) Math.round(Lane.getLANE_WIDTH() * zoom_factor));
                     Lane lane = road.getLanes().get(i);
                     Point point = lane.getCenter(50, 20);
-                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()), (int) point.getX(),
-                            (int) point.getY(),
-                            50, 20, this);
+                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()),
+                            (int) Math.round(point.getX() * zoom_factor),
+                            (int) Math.round(point.getY() * zoom_factor), (int) (50 * zoom_factor),
+                            (int) (20 * zoom_factor), this);
                     for (Vehicles vehicles : lane.getVehicles()) {
-                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()), (int) vehicles.getX(),
-                                (int) vehicles.getY(), (int) vehicles.getLength(), (int) vehicles.getWidth(), this);
+                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()),
+                                (int) (vehicles.getX() * zoom_factor),
+                                (int) (vehicles.getY() * zoom_factor), (int) (vehicles.getLength() * zoom_factor),
+                                (int) (vehicles.getWidth() * zoom_factor), this);
 
                     }
                 }
                 gc.setColor(Color.GRAY);
             } else {
-                gc.fillRect(road.getX(), road.getY(), road.getWidth(), road.getLength());
+                gc.fillRect((int) Math.round(road.getX() * zoom_factor), (int) Math.round(road.getY() * zoom_factor),
+                        (int) Math.round(road.getWidth() * zoom_factor),
+                        (int) Math.round(road.getLength() * zoom_factor));
                 gc.setColor(Color.WHITE);
                 for (int i = 0; i < road.getNumLanes(); i++) {
-                    gc.drawRect(road.getX() + Lane.getLANE_WIDTH() * i, road.getY(), Lane.getLANE_WIDTH(),
-                            road.getLength());
+                    gc.drawRect((int) Math.round((road.getX() + Lane.getLANE_WIDTH() * i) * zoom_factor),
+                            (int) Math.round(road.getY() * zoom_factor),
+                            (int) Math.round(Lane.getLANE_WIDTH() * zoom_factor),
+                            (int) Math.round(road.getLength() * zoom_factor));
                     Lane lane = road.getLanes().get(i);
                     Point point = lane.getCenter(20, 50);
-                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()), (int) point.getX(),
-                            (int) point.getY(),
-                            20, 50, this);
+                    gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()),
+                            (int) Math.round(point.getX() * zoom_factor),
+                            (int) Math.round(point.getY() * zoom_factor),
+                            (int) (20 * zoom_factor), (int) (50 * zoom_factor), this);
                     for (Vehicles vehicles : lane.getVehicles()) {
-                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()), (int) vehicles.getX(),
-                                (int) vehicles.getY(), (int) vehicles.getWidth(), (int) vehicles.getLength(), this);
+                        gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()),
+                                (int) Math.round(vehicles.getX() * zoom_factor),
+                                (int) (vehicles.getY() * zoom_factor), (int) (vehicles.getWidth() * zoom_factor),
+                                (int) (vehicles.getLength() * zoom_factor), this);
 
                     }
                 }
                 gc.setColor(Color.GRAY);
             }
         }
+        gc.setColor(Color.BLUE);
+        for (Residences residences : map.getResidences()) {
+            gc.drawLine(residences.getX(), residences.getY(), residences.getWidth(), residences.getHeight());
 
+        }
     }
 
 }

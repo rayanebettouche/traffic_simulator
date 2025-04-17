@@ -165,10 +165,12 @@ public class Road implements Selectable {
     public Direction getDirection() {
         int deltaX = endIntersection.getX() - startIntersection.getX();
         int deltaY = endIntersection.getY() - startIntersection.getY();
-		//System.out.println("Road direction ->");
-		//System.out.println("debut x: " + this.getStartIntersection().getX() +" fin x: " + this.getEndIntersection().getX());
-		//System.out.println("debut y: " + this.getStartIntersection().getY() +" fin y: " + this.getEndIntersection().getY());
-		//System.out.println("x: " + deltaX + " -- y: " + deltaY);
+        // System.out.println("Road direction ->");
+        // System.out.println("debut x: " + this.getStartIntersection().getX() +" fin x:
+        // " + this.getEndIntersection().getX());
+        // System.out.println("debut y: " + this.getStartIntersection().getY() +" fin y:
+        // " + this.getEndIntersection().getY());
+        // System.out.println("x: " + deltaX + " -- y: " + deltaY);
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
             return deltaX > 0 ? Direction.EAST : Direction.WEST;
         } else {
@@ -187,12 +189,7 @@ public class Road implements Selectable {
     }
 
     public static Road fusion(Road road, Road road1) {
-        if (road == null)
-            return null;
-        if (road1.isVertical() && road.isHorizontal() || road1.isHorizontal() && road.isVertical())
-            return null;
-        if (road.startIntersection != road1.endIntersection || road.endIntersection != road1.startIntersection)
-            return null;
+        System.out.println("methode fusion appelee");
         Road res = null;
         if (road.startIntersection == road1.endIntersection) {
             res = new Road(road1.id, road1.name, road1.startIntersection, road.endIntersection,
@@ -200,6 +197,7 @@ public class Road implements Selectable {
             road1.endIntersection = null;
             road = null;
             road1 = null;
+            System.out.println("fusion efffectue avec succes");
             return res;
         }
         res = new Road(road1.id, road1.name, road.startIntersection, road1.endIntersection,
@@ -207,8 +205,9 @@ public class Road implements Selectable {
         road.endIntersection = null;
         road = null;
         road1 = null;
-        return res;
+        System.out.println("fusion efffectue avec succes");
 
+        return res;
     }
 
     /**

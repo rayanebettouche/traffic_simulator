@@ -35,11 +35,7 @@ public class BuildingView extends JPanel {
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
         ImageIcon image = new ImageIcon(BuildingView.class.getResource(building.getImagePath()));
-        // System.out.println("je suis dans la methode paint component de building
-        // view");
-        // System.out.println("il ya un building de (x;y): " + building.getX() + " " +
-        // building.getY()
-        // + "width ; height : " + building.getWidth() + " " + building.getLength());
+       
         gc.drawImage(image.getImage(), 0, 0, (int) building.getWidth(),
                 (int) building.getLength(),
                 this);

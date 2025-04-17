@@ -43,7 +43,7 @@ public class SportCar extends Vehicles {
         if (this.currentLane == null)
             return null;
         if (currentLane.getRoad().getDirection() == null) {
-           return null;
+            return null;
         }
         String res = "";
         switch (currentLane.getRoad().getDirection()) {
@@ -61,5 +61,10 @@ public class SportCar extends Vehicles {
                 break;
         }
         return res;
+    }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
     }
 }
