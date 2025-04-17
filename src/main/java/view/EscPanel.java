@@ -23,6 +23,8 @@ public class EscPanel extends JPanel{
     private JPanel themePanel;
     private JPanel audioPanel;
     private Audio audio;
+    private String selectedTheme;
+    private JComboBox<String> themeSelector;
 
     public EscPanel(CityMap cityMap){
         this.cityMap = cityMap;
@@ -87,11 +89,12 @@ public class EscPanel extends JPanel{
         });
 
         String[] themes = {"Nimbus", "Metal", "Motif"};
-        JComboBox<String> themeSelector = new JComboBox<>(themes);
+        themeSelector = new JComboBox<>(themes);
+        themeSelector.setSelectedItem(selectedTheme); 
 
         // Action when a theme is selected
         themeSelector.addActionListener(e -> {
-        String selectedTheme = (String) themeSelector.getSelectedItem();
+        selectedTheme = (String) themeSelector.getSelectedItem();
         try {
             switch (selectedTheme) {
                 case "Nimbus":
@@ -220,6 +223,9 @@ public class EscPanel extends JPanel{
      */
     private void toggleThemeOptions(){
         themePanel.setVisible(!themePanel.isVisible());
+        if (themePanel.isVisible()) {
+            themeSelector.setSelectedItem(selectedTheme);
+        }
         if (audioPanel.isVisible()){
             audioPanel.setVisible(false);
         }
