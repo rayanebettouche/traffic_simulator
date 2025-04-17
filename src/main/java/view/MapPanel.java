@@ -251,7 +251,7 @@ public class MapPanel extends JPanel {
         }
         gc.setColor(Color.BLUE);
         for (Residences residences : map.getResidences()) {
-            gc.drawLine(residences.getX(), residences.getY(), residences.getWidth(), residences.getHeight());
+            //gc.drawLine(residences.getX(), residences.getY(), residences.getWidth(), residences.getHeight());
 
         }
     }

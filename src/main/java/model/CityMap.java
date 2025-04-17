@@ -137,16 +137,16 @@ public class CityMap {
         ArrayList<Rectangle> Y_positions = new ArrayList<>();
         int acc = 0;
         Random random = new Random();
-        // Générer les positions Y avec un espacement uniforme
         while (true) {
             int rand = random.nextInt(150, 450);
             int nblanes = random.nextInt(1, 4);
             int Road_height = nblanes * Lane.LANE_WIDTH;
-            if (acc + rand < height) {
+            if (acc + rand + Road_height < height) {
                 Y_positions.add(new Rectangle(0, acc, width, Road_height));
                 acc += rand + Road_height;
             } else {
-                Y_positions.add(new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_height));
+                if (acc + Road_height < height)
+                    Y_positions.add(new Rectangle(0, acc, width, Road_height));
                 break;
             }
 
@@ -202,6 +202,7 @@ public class CityMap {
         for (Rectangle rect : horizontal_roads) {
             int numlanes = (int) rect.getHeight() / Lane.LANE_WIDTH;
             lastIntersection = null;
+
             for (Rectangle rect2 : vertical_roads) {
                 if (rect.intersects(rect2)) {
                     Rectangle intersection = rect.intersection(rect2);
@@ -218,11 +219,9 @@ public class CityMap {
                             Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
                                     new TrafficLight());
                             roads.add(road);
-
                         }
                     }
                     lastIntersection = intersection2;
-
                     id++;
                 }
             }
@@ -254,7 +253,6 @@ public class CityMap {
             level_ver++;
         }
     }
-
     Intersection getIntersection(int x, int y) {
         if (intersections == null)
             return null;
