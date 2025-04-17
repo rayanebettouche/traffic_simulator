@@ -40,6 +40,7 @@ public class RoadView extends JPanel {
                         5));
          addLanes();
        //add(new JLabel(
+	   
          //       "start :" + road.getStartIntersection().getId() + "\n end " + road.getEndIntersection().getId()));
         //add(new JLabel("Len:" + road.getLength()));
         repaint();
