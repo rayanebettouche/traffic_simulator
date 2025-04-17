@@ -1,23 +1,68 @@
 package model.Vehicules;
 
+import model.Lane;
 import model.Road;
 
 public class Motorcycle extends Vehicles {
 
-    public Motorcycle(Road road){
-        width = 10;
-        length = 40;
+    public Motorcycle(int x, int y, Lane lane, Road road) {
+        super(x, y, lane, road);
+        width = 30;
+        length = 80;
         accelerationSpeed = 30;
         maxSpeed = 180;
-        imagePath = "";
+        imagePath = getImage();
         consumption = 3;
         safeDistance = 60;
-        currentRoad = road;
     }
 
     @Override
     public void accelerate(double speedTarget) {
         speed = speedTarget;
     }
-    
+
+    @Override
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    }
+
+    @Override
+    public void deselect() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
+    }
+
+    @Override
+    public boolean isSelected() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
+    }
+
+    public String getImage() {
+        
+        if (this.currentLane == null)
+            return null;
+            if (currentLane.getDirection()==null) {
+                System.out.println("la direction est null");
+                return null;
+            }
+        String res = "";
+        switch (currentLane.getDirection()) {
+            case EAST:
+                res = "/MotoCycleRight.png";
+                break;
+            case WEST:
+                res = "/MotoCycleLeft.png";
+                break;
+            case NORTH:
+                res = "/MotoCycleUp.png";
+                break;
+            case SOUTH:
+                res = "/MotoCycleDown.png";
+                break;
+        }
+        return res;
+    }
+
 }

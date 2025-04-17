@@ -234,7 +234,7 @@ public class SelectorEditor {
 				Buildings newBuilding = new School(
 					0, 100, 100, x, y
 				);
-				city.addBuilding(newBuilding);
+				//city.addBuilding(newBuilding);
 				System.out.println("building added (" + x + ", " + y + ")");
 				break;
 	
