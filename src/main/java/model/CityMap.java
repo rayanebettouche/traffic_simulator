@@ -9,6 +9,8 @@ import java.util.Random;
 import javax.swing.Timer;
 
 import model.Vehicules.Car;
+import model.Vehicules.SportCar;
+import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 
 public class CityMap {
@@ -178,9 +180,9 @@ public class CityMap {
     void generate_testMap() {
 
         Intersection i1 = new Intersection(1, "intersection1", 0, 0);
-        Intersection i2 = new Intersection(2, "intersection2", 200, 0);
-        Intersection i3 = new Intersection(3, "intersection3", 200, 200);
-        Intersection i4 = new Intersection(4, "intersection4", 0, 200);
+        Intersection i2 = new Intersection(2, "intersection2", 600, 0);
+        Intersection i3 = new Intersection(3, "intersection3", 600, 600);
+        Intersection i4 = new Intersection(4, "intersection4", 0, 600);
         Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
         Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
         Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
@@ -188,7 +190,23 @@ public class CityMap {
 
         intersections.addAll(List.of(i1, i2, i3, i4));
         roads.addAll(List.of(r1, r2, r3, r4));
+
+
+		Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
+		Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
+		Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
+		vehicles.add(sport);
+		vehicles.add(truck);
+		vehicles.add(car);
+		r1.getLanes().get(0).getVehicles().add(car);
+		r2.getLanes().get(0).getVehicles().add(truck);
+		r3.getLanes().get(0).getVehicles().add(sport);
     }
+
+	void generate_vehicleTest(){
+		
+
+	}
 
     void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
@@ -438,12 +456,14 @@ public class CityMap {
     }
 
     public void genearte_city(int width, int height) {
-        generate_Intersections_and_Roads(width, height);
-        randomise_city();
-        fusion_roads();
+        //generate_Intersections_and_Roads(width, height);
+        //randomise_city();
+        ///fusion_roads();
+		/// 
+		generate_testMap();
         attribute_lengths();
-        generate_buildings();
-        generate_Vehicles();
+        //generate_buildings();
+        //generate_Vehicles();
         attribute_Paths();
         launch_city();
     }
