@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * Class for the statistics model of the traffic
@@ -48,6 +49,8 @@ public class Statistics {
 
     private List<Integer> trafficOverTime;
 
+    Random random = new Random();
+
 
 
     /**
@@ -66,6 +69,9 @@ public class Statistics {
         this.roadTraversalTimes = new HashMap<>();
         this.roadTrafficJam = new ArrayList<>();
         this.trafficOverTime = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            trafficOverTime.add(5 + random.nextInt(20)); 
+        }
     }
 
     /**
