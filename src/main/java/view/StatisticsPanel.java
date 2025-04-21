@@ -134,6 +134,24 @@ class StatisticsPanel extends JPanel {
         menuButton.setForeground(Color.BLACK);
         menuButton.addActionListener(e -> returnToMenu());
 
+        JButton graphButton = new JButton("Show Traffic Graph");
+        graphButton.setFont(new Font("Arial", Font.BOLD, 15));
+        graphButton.setBackground(Color.YELLOW);
+        graphButton.setForeground(Color.BLACK);
+        graphButton.setAlignmentX(CENTER_ALIGNMENT);
+        graphButton.addActionListener(e -> {
+            List<Integer> trafficData = statistics.getTrafficOverTime();
+        
+            JFrame graphFrame = new JFrame("Traffic Graph");
+            graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            graphFrame.getContentPane().add(new GraphPanel(trafficData));
+            graphFrame.pack();
+            graphFrame.setLocationRelativeTo(this);
+            graphFrame.setVisible(true);
+        });
+
+       
+        buttonPanel.add(graphButton);
         buttonPanel.add(editButton);
         buttonPanel.add(menuButton);
         add(buttonPanel, BorderLayout.SOUTH);
@@ -232,5 +250,9 @@ class StatisticsPanel extends JPanel {
 
     private void saveMap(){
 
+    }
+
+    public Statistics getStatistics() {
+        return statistics;
     }
 }

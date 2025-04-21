@@ -46,6 +46,8 @@ public class Statistics {
     /** List of roads experiencing traffic jam */
     private List<String> roadTrafficJam;
 
+    private List<Integer> trafficOverTime;
+
 
 
     /**
@@ -63,6 +65,7 @@ public class Statistics {
         this.averageWaitingTime = 0;
         this.roadTraversalTimes = new HashMap<>();
         this.roadTrafficJam = new ArrayList<>();
+        this.trafficOverTime = new ArrayList<>();
     }
 
     /**
@@ -256,5 +259,17 @@ public class Statistics {
         for (String road : roadTrafficJam) {
             System.out.println(road);
         }
+    }
+
+    public int getTotalVehicles() {
+        return totalVehicles;
+    }
+
+    public void trafficVehicleData(int currentVehicleCount) {
+        trafficOverTime.add(currentVehicleCount);
+    }
+
+    public List<Integer> getTrafficOverTime() {
+        return trafficOverTime;
     }
 }
