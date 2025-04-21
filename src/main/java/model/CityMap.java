@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Rectangle;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -15,7 +16,7 @@ import utils.Direction;
  *List of intersections and roads
  *and a list of stop point for the car */
 
-public class CityMap{
+public class CityMap implements Serializable{
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
@@ -427,6 +428,7 @@ public class CityMap{
             trafficlightManagers.add(manager);
         }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
+        Autosave.startAutoSave(this);
     }
 
 

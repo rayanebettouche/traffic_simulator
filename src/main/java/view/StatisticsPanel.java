@@ -15,6 +15,7 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
+import model.Autosave;
 import model.Statistics;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
@@ -201,6 +202,7 @@ class StatisticsPanel extends JPanel {
             topFrame.revalidate();
             topFrame.repaint();
         }
+        Autosave.stopAutoSave();
     }
 
     private void toggleEditMode() {

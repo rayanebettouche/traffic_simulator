@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -10,7 +11,7 @@ import utils.Direction;
  * Manager all the trafficlight in the intersection.
  * Get all the trafficlight from the incoming road and manage thier time
  */
-public class TrafficlightManager{
+public class TrafficlightManager implements Serializable{
 
     private Intersection intersection;// the intersection 
 

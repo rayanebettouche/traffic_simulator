@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,7 +19,7 @@ import javax.swing.DropMode;
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
-public class Road implements Selectable {
+public class Road implements Selectable, Serializable{
     private int id; // Unique identifier for the road
     private String name; // Name of the road
     private Intersection startIntersection; // Starting intersection of the road

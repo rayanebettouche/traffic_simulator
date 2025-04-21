@@ -1,8 +1,9 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Residences {
+public class Residences implements Serializable{
     ArrayList<Buildings> buildings;
     private int x;
   

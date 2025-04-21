@@ -4,9 +4,10 @@ import model.*;
 import model.TrafficLight.Light;
 import utils.Direction;
 
+import java.io.Serializable;
 import java.util.*;
 
-public abstract class Vehicles implements Selectable {
+public abstract class Vehicles implements Selectable, Serializable{
     // Vehicle dimensions
     protected double width;
 
