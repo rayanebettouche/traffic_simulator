@@ -140,13 +140,13 @@ class StatisticsPanel extends JPanel {
         graphButton.setForeground(Color.BLACK);
         graphButton.setAlignmentX(CENTER_ALIGNMENT);
         graphButton.addActionListener(e -> {
-            List<Integer> trafficData = statistics.getTrafficOverTime();
+            List<Integer> trafficData = statistics.getTrafficOverTime(); 
         
             JFrame graphFrame = new JFrame("Traffic Graph");
             graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             graphFrame.getContentPane().add(new GraphPanel(trafficData));
             graphFrame.pack();
-            graphFrame.setLocationRelativeTo(this);
+            graphFrame.setLocationRelativeTo(this); 
             graphFrame.setVisible(true);
         });
 
