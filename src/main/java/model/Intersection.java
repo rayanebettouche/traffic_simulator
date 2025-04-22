@@ -13,7 +13,8 @@ public class Intersection implements Selectable {
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of thes intersection on a 2D plane
-
+    private int width;
+    private int height;
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
@@ -54,6 +55,12 @@ public class Intersection implements Selectable {
         this.name = name;
         this.incomingRoads = incomingRoads;
         this.outgoingRoads = outgoingRoads;
+    }
+
+    public Intersection(int id, String name, int x, int y, int width, int height) {
+        this(width, name, x, y);
+        this.width = width;
+        this.height = height;
     }
 
     /**
@@ -155,41 +162,10 @@ public class Intersection implements Selectable {
     }
 
     public int getWidth() {
-        int width = 0;
-        for (Road road : outgoingRoads) {
-            if (road.isVertical()) {
-                width = road.getWidth();
-                break;
-            }
-        }
-        if (width == 0) {
-            for (Road road : incomingRoads) {
-                if (road.isVertical()) {
-                    width = road.getWidth();
-                    break;
-                }
-            }
-        }
-
         return width;
     }
 
     public int getHeight() {
-        int height = 0;
-        for (Road road : outgoingRoads) {
-            if (road.isHorizontal()) {
-                height = road.getWidth();
-                break;
-            }
-        }
-        if (height == 0) {
-            for (Road road : incomingRoads) {
-                if (road.isHorizontal()) {
-                    height = road.getWidth();
-                    break;
-                }
-            }
-        }
         return height;
     }
 
