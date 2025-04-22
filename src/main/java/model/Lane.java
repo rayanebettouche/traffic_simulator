@@ -26,7 +26,7 @@ public class Lane {
         this.id = id;
         vehicles = new ArrayList<>();
         direction();
-        generate_Vehicles();
+        //generate_Vehicles();
 
     }
 
@@ -181,7 +181,7 @@ public class Lane {
         LANE_WIDTH = lANE_WIDTH;
     }
 
-    int getX() {
+    public int getX() {
         if (road.isVertical()) {
             return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
         } else {
@@ -193,7 +193,7 @@ public class Lane {
         }
     }
 
-    int getY() {
+    public int getY() {
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
         } else {
