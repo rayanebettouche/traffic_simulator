@@ -459,7 +459,7 @@ public class CityMap {
         // clean_city();
         generate_Vehicles();
         attribute_Paths();
-        // generate_Road_Sides(get_FreeArea(width, height));
+        //// generate_Road_Sides(get_FreeArea(width, height));
         launch_city();
         trafficlightManagers = new ArrayList<>();
         for (Intersection inter : intersections) {

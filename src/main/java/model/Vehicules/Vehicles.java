@@ -80,6 +80,7 @@ public abstract class Vehicles implements Selectable {
 			chooseNewTargetAndPath();
 			return false;
 		}
+
 		Road road = path.getActualRoad();
 		if (road == null)
 			return false;
@@ -127,10 +128,7 @@ public abstract class Vehicles implements Selectable {
 		if (followMode && followVehicles.getCurrentRoad() != currentRoad) {
 			followMode = false;
 		}
-
-		accelerate(speedTarget);
-
-		
+		accelerate(speedTarget);		
 		if (trafficLight != null && trafficLight.getLights().size() > 0) {
 			light = trafficLight.getLights().get(0);
 		}
