@@ -30,7 +30,11 @@ public class House extends Buildings {
     @Override
     String getRandomImage() {
               return imagePaths[new Random().nextInt(imagePaths.length)];
+    }
 
+    public void select() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'select'");
     }
 
 }

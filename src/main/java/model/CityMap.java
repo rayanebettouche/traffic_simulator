@@ -9,10 +9,14 @@ import java.awt.geom.PathIterator;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import javax.swing.Timer;
+import model.Vehicules.Vehicles;
+import utils.Direction;
 
 import model.Vehicules.Car;
 import model.Vehicules.SportCar;
@@ -24,6 +28,9 @@ public class CityMap {
     private int width;
 
     private int height;
+
+
+
 
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
@@ -349,6 +356,40 @@ public class CityMap {
 
             }
         }
+
+        for (Intersection intersection : intersections) {
+            intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
+            intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
+        }
+        
+        for (Road road : roads) {
+            // get all the direction of the road
+            Set<Direction> laneDirections = new HashSet<>();
+            for (Lane lane : road.getLanes()) {
+                laneDirections.add(lane.getDirection());
+            }
+    
+            TrafficLight tlEnd = null;
+            TrafficLight tlStart = null;
+    
+            if (road.isHorizontal()) {
+                if (laneDirections.contains(Direction.EAST)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+                if (laneDirections.contains(Direction.WEST)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+            } else {
+                if (laneDirections.contains(Direction.NORTH)) {
+                    tlStart = road.buildTrafficLights(road.getStartIntersection());
+                }
+                if (laneDirections.contains(Direction.SOUTH)) {
+                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
+                }
+            }
+            
+            road.setTrafficLights(tlEnd, tlStart);
+        }
     }
 
     Intersection get_Random_Intersection() {
@@ -387,28 +428,6 @@ public class CityMap {
         timer.start();
     }
 
-    public void clean_city() {
-        for (Road road : roads) {
-            if (road.getStartIntersection() != null && road.getEndIntersection() != null)
-                continue;
-            if (road.getStartIntersection() == null && road.getEndIntersection() == null) {
-                roads.remove(road);
-                continue;
-            }
-            if (road.getStartIntersection() == null) {
-                road.getEndIntersection().getIncomingRoads().remove(road);
-                roads.remove(road);
-                continue;
-            }
-            ;
-            if (road.getEndIntersection() == null) {
-                road.getStartIntersection().getOutgoingRoads().remove(road);
-                roads.remove(road);
-                continue;
-            }
-        }
-    }
-
     void generate_Road_Sides(Area area) {
         ArrayList<Polygon> polygons = Utils.decoup_Area(area);
         for (Polygon polygon : polygons) {
@@ -442,6 +461,13 @@ public class CityMap {
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
         launch_city();
+        trafficlightManagers = new ArrayList<>();
+        for (Intersection inter : intersections) {
+            TrafficlightManager manager = new TrafficlightManager(inter);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
+        }
+        System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
 
 }

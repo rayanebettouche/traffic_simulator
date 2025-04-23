@@ -7,7 +7,7 @@ import java.awt.Rectangle;
  * This model contains the dimensions, position, and a path to an associated
  * image of the building
  */
-public abstract class Buildings {
+public abstract class Buildings implements Selectable {
 
     /** Width of the building */
     protected double width;
@@ -31,6 +31,8 @@ public abstract class Buildings {
         this.width = width;
         this.length = length;
     }
+
+    private boolean selected = false; // is the building selected with the mouse
 
     /**
      * Get the width of the building
@@ -109,6 +111,22 @@ public abstract class Buildings {
 
     public void setLength(double length) {
         this.length = length;
+    }
+
+    /**
+     * Deselects the building
+     */
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    /*
+     * check if the building is selected
+     */
+    @Override
+    public boolean isSelected() {
+        return selected;
     }
 
 }

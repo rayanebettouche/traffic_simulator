@@ -60,6 +60,8 @@ public abstract class Vehicles implements Selectable {
 		id = idCounter;
 		idCounter++;
 	}
+        
+        
 
 	// AI-based navigation
 	protected Intersection targetIntersection;
@@ -82,12 +84,24 @@ public abstract class Vehicles implements Selectable {
 		if (road == null)
 			return false;
 		Intersection end = road.getEndIntersection();
+        TrafficLight trafficLight = road.getTrafficLightForLane(currentLane);
+        Light light = trafficLight.getLights().get(0);
+        if (distanceTo(end) <= 5) {
+            end.addWaitingcar(this);
+            if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+                stop();
+                return false;
+            }
+            if (!end.canMove(this)) {
+                stop();
+                return false;
+            }
+        }
 
 		double speedTarget = Math.min(speedSignBoard, maxSpeed);
 		if (followMode) {
 			speedTarget = Math.min(speedTarget, followVehicles.getSpeed());
 		}
-
 		if (currentLane.getVehicles().size() > 1) {
 			List<Vehicles> vehicles = currentLane.getVehicles();
 			for (Vehicles vehicle : vehicles) {
@@ -116,8 +130,7 @@ public abstract class Vehicles implements Selectable {
 
 		accelerate(speedTarget);
 
-		TrafficLight trafficLight = road.getTrafficLight();
-		Light light = null;
+		
 		if (trafficLight != null && trafficLight.getLights().size() > 0) {
 			light = trafficLight.getLights().get(0);
 		}
@@ -163,12 +176,6 @@ public abstract class Vehicles implements Selectable {
 		return true;
 	}
 
-	/*
-	 * public boolean roll(){
-	 * x+= 5;
-	 * return true;
-	 * }
-	 */
 
 	protected void move(double speed) {
 		if (speed <= 0 || path == null || path.isEndOfPath(x, y))

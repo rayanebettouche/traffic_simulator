@@ -27,6 +27,8 @@ import model.Residences;
 import model.Road;
 import model.Vehicules.Vehicles;
 import utils.ImageManager;
+import model.TrafficLight;
+import utils.Direction;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -60,6 +62,73 @@ public class MapPanel extends JPanel {
         Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void drawMap() {
+        
+        for (Road road : map.getRoads()) {
+            
+
+            // add trafficlight view
+            if(road.hasTrafficLight()){
+                TrafficLight endTL = road.getendTrafficLight();
+                if (endTL != null) {
+                    int numLights = endTL.getLights().size();
+                    TrafficLightView endTLView ;
+                    int tlWidth ;
+                    int tlHeight ;
+                    int x, y;
+                    Intersection end = road.getEndIntersection();
+                    if (road.isHorizontal()) {
+                        tlWidth = 15*numLights;
+                        tlHeight = 10;
+                        endTLView = new TrafficLightView(endTL, true);
+                        x = end.getX() -tlWidth - 15;
+                        y = end.getY() - tlHeight;
+
+                    } else { // vertical
+                        tlWidth = 10;
+                        tlHeight = 15 * numLights;
+                        endTLView = new TrafficLightView(endTL,false);
+                        x = end.getX() - tlWidth;
+                        y = end.getY() - tlHeight;
+                    }
+                    endTLView.setBounds(x, y, tlWidth, tlHeight);
+                    add(endTLView);
+                    setComponentZOrder(endTLView, 0);
+                }
+                TrafficLight startTL = road.getStartTrafficLight();
+                if (startTL != null) {
+                    int numLights = startTL.getLights().size();
+                    TrafficLightView startTLView;
+                    int tlWidth ;
+                    int tlHeight ;
+                    int x, y;
+                    Intersection start = road.getStartIntersection();
+                    if (road.isHorizontal()) {
+                        tlWidth = 15 * numLights;
+                        tlHeight = 10;
+                        startTLView = new TrafficLightView(startTL,true);
+                        x = start.getX() + start.getWidth() + 15;
+                        y = start.getY() + start.getHeight();
+
+                    } else { // vertical
+                        tlWidth = 10;
+                        tlHeight = 15 * numLights;
+                        startTLView = new TrafficLightView(startTL, false);
+                        x = start.getX() + start.getWidth();
+                        y = start.getY() + start.getHeight() + 15;
+
+                    }
+                    startTLView.setBounds(x, y, tlWidth, tlHeight);
+                    add(startTLView);
+                    setComponentZOrder(startTLView, 0);
+                }
+
+            }
+        }
+       
+
     }
 
     public void zoom_In() {
