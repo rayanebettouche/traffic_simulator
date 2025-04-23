@@ -13,7 +13,7 @@ public class SportCar extends Vehicles {
         maxSpeed = 300;
         imagePath = getImage();
         consumption = 8.6;
-        safeDistance = 90;
+        safeDistance = 200;
     }
 
     @Override
