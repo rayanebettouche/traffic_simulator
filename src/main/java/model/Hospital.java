@@ -1,9 +1,13 @@
 package model;
 
+import java.util.Random;
+
 /**
  * Represents a hospital building
  */
 public class Hospital extends Buildings {
+
+    public static String[] imagePaths = {"/Hospital1.png","/Hospital2.png","/Hospital3.png"};
 
     /**
      * Constructor for a hospital
@@ -14,17 +18,9 @@ public class Hospital extends Buildings {
      * @param y         The y coordinate of the building
      * @param imagePath The path to the image representing the building
      */
-    public Hospital(int width, int length, int x, int y) {
-        this.width = width;
-        this.length = length;
-        this.x = x;
-        this.y = y;
-        imagePath = "/hospital.png";
-    }
-
-    public Hospital(int width, int length, int x, int y, int roadSide) {
-        this(width, length, x, y);
-        this.roadSide = roadSide;
+    public Hospital(double x, double y,double width,double height) {
+        super((int) x, (int) y, width, height,null);
+        this.imagePath=getRandomImage();
     }
 
     @Override
@@ -33,9 +29,13 @@ public class Hospital extends Buildings {
     }
 
     @Override
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
+    String getRandomImage() {
+                return imagePaths[new Random().nextInt(imagePaths.length)];
     }
 
+    @Override
+    public void select() {
+    }
+
+   
 }

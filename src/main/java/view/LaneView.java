@@ -14,10 +14,10 @@ import model.Vehicules.Vehicles;
 
 public class LaneView extends JPanel {
     private Lane lane;
-    private ArrayList<VehicleView> vehicleViews;
-
     private int x;
     private int y;
+
+    private double scale = 1;
 
     public LaneView(Lane lane, int x, int y) {
         super();
@@ -32,17 +32,15 @@ public class LaneView extends JPanel {
         }
         setBorder(BorderFactory.createLineBorder(Color.WHITE));
         setBackground(Color.GRAY);
-        vehicleViews = new ArrayList<>();
+        
         revalidate();
         repaint();
-
     }
 
    
-
-   
-
     public void update_size(double scale) {
+        this.scale = scale;
+
         int newX = (int) Math.round(this.x * scale);
         int newY = (int) Math.round(this.y * scale);
         if (lane.getRoad().isVertical()) {
@@ -50,16 +48,6 @@ public class LaneView extends JPanel {
         } else {
             setBounds(newX, newY, (int) Math.round(lane.getLength() * scale),
                     (int) Math.round(Lane.getLANE_WIDTH() * scale));
-        }
-        if (vehicleViews == null)
-            return;
-        for (VehicleView vehicleView : vehicleViews) {
-            int x = vehicleView.getX();
-            int y = vehicleView.getY();
-            int width = vehicleView.getWidth();
-            int height = vehicleView.getHeight();
-            vehicleView.setBounds((int) Math.round(x * scale), (int) Math.round(y * scale),
-                    (int) Math.round(width * scale), (int) Math.round(height * scale));
         }
         revalidate();
         repaint();
@@ -78,9 +66,13 @@ public class LaneView extends JPanel {
         // voitures
         for (Vehicles vehicles : lane.getVehicles()) {
             ImageIcon vehicle_Image = new ImageIcon(getClass().getResource(vehicles.getImagePath()));
-            gc.drawImage(vehicle_Image.getImage(), (int) vehicles.getX(), (int) vehicles.getY(),
-                    (int) vehicles.getWidth(),
-                    (int) vehicles.getLength(), this);
+
+            imgWidth = lane.getRoad().isVertical() ?(int) (vehicles.getWidth() * scale)  :(int) (vehicles.getLength() * scale);
+            imgHeight = lane.getRoad().isVertical() ?(int) (vehicles.getLength() * scale) :(int) (vehicles.getWidth() * scale);
+            x = (int) ((vehicles.getX() - lane.getRoad().getStartIntersection().getX()) * scale);
+            y = (int) ((vehicles.getY() - lane.getRoad().getStartIntersection().getY()) * scale);
+
+            gc.drawImage(vehicle_Image.getImage(), x, y, imgWidth, imgHeight, this);
         }
     }
 }

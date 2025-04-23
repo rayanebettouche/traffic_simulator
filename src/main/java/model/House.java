@@ -1,9 +1,12 @@
 package model;
 
+import java.util.Random;
+
 /**
  * Represents a house building
  */
 public class House extends Buildings {
+    public static String[] imagePaths = {"/House1.png","/House2.png"};
 
     /**
      * Constructor for a house
@@ -14,16 +17,9 @@ public class House extends Buildings {
      * @param y         The y coordinate of the building
      * @param imagePath The path to the image representing the building
      */
-    public House(int width, int length, int x, int y) {
-        this.width = width;
-        this.length = length;
-        this.x = x;
-        this.y = y;
-    }
-
-    public House(int width, int length, int x, int y, int roadSide) {
-        this(width, length, x, y);
-        this.roadSide = roadSide;
+    public House(double x, double y,double width,double height) {
+        super((int) x, (int) y, width ,height, null);
+        this.imagePath=getRandomImage();
     }
 
     @Override
@@ -32,6 +28,10 @@ public class House extends Buildings {
     }
 
     @Override
+    String getRandomImage() {
+              return imagePaths[new Random().nextInt(imagePaths.length)];
+    }
+
     public void select() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'select'");
