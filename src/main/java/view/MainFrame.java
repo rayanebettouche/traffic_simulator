@@ -6,6 +6,9 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
+
+import controller.SelectorEditor;
+
 import javax.swing.KeyStroke;
 
 import java.awt.*;
@@ -25,6 +28,8 @@ public class MainFrame {
             e.printStackTrace();
         }
         CityMap cityMap = new CityMap();
+        SelectorEditor selectorEditor = new SelectorEditor(cityMap);
+        SelectorEditor.setInstance(selectorEditor);
         Statistics statistics = new Statistics();
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();

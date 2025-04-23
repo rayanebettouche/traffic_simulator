@@ -26,6 +26,7 @@ import utils.Direction;
 
 public class MapPanel extends JPanel {
     private CityMap map;
+    private SelectorEditor selectorEditor;
     private double zoom_factor = 1.0;
     int counter = 0;
     final double scale = 0.9;
@@ -34,8 +35,7 @@ public class MapPanel extends JPanel {
     public MapPanel() {
         super();
         setLayout(null);
-        SelectorEditor selectorEditor = new SelectorEditor(map);
-        selectorEditor.createMouseListener(this);
+        this.selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
@@ -45,7 +45,6 @@ public class MapPanel extends JPanel {
 
                     if (map == null) {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
-
                     }
                     add_labels();
                     drawMap();
@@ -69,6 +68,7 @@ public class MapPanel extends JPanel {
         }
         for (Intersection intersection : map.getIntersections()) {
             IntersectionView intersectionView = new IntersectionView(intersection);
+            intersectionView.addMouseListener(selectorEditor.createMouseListener(intersectionView));
             intersectionView.setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
                     intersection.getHeight());
             add(intersectionView);
@@ -76,6 +76,7 @@ public class MapPanel extends JPanel {
         }
         for (Road road : map.getRoads()) {
             RoadView roadView = new RoadView(road, map);
+            roadView.addMouseListener(selectorEditor.createMouseListener(roadView));
             add(roadView);
 
             // add trafficlight view
@@ -109,6 +110,7 @@ public class MapPanel extends JPanel {
         }
         for (Buildings buildings : map.getBuildings()) {
             BuildingView buildingView = new BuildingView(buildings, map);
+            buildingView.addMouseListener(selectorEditor.createMouseListener(buildingView));
             add(buildingView);
         }
 

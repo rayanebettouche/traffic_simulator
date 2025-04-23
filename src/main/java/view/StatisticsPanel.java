@@ -57,7 +57,7 @@ class StatisticsPanel extends JPanel {
     public StatisticsPanel(Statistics statistics, CityMap citymap) {
         this.statistics = statistics;
         this.citymap = citymap;
-        this.selectorEditor = new SelectorEditor(citymap);
+        this.selectorEditor = SelectorEditor.getInstance();
 
         setBackground(new Color(45, 59, 80));
         setLayout(new BorderLayout());

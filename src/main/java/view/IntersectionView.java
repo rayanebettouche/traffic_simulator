@@ -10,13 +10,16 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
 
+import controller.SelectorEditor;
 import model.Intersection;
 
 public class IntersectionView extends JPanel {
     Intersection intersection;
+    private SelectorEditor selectorEditor;
 
     public IntersectionView(Intersection intersection) {
         setLayout(new BorderLayout());
+        this.selectorEditor = SelectorEditor.getInstance();
         this.intersection = intersection;
         setBackground(Color.DARK_GRAY);
         setBorder(BorderFactory.createLineBorder(Color.black));

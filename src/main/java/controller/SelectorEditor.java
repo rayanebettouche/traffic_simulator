@@ -37,10 +37,23 @@ public class SelectorEditor {
 	private boolean editorSelect = true;
 	private boolean editorDelete = false;
 
+	private static SelectorEditor INSTANCE;
+
 	// Constructor for the Selector class
 	public SelectorEditor(CityMap city) {
 		this.city = city; // Initialize the city map
 	}
+
+	public static SelectorEditor getInstance() {
+        if (INSTANCE == null) {
+            throw new IllegalStateException("SelectorEditor null");
+        }
+        return INSTANCE;
+    }
+
+	public static void setInstance(SelectorEditor editor) {
+        INSTANCE = editor;
+    }
 
 	// Creates a mouse listener for a given component
 	public MouseAdapter createMouseListener(JComponent component) {

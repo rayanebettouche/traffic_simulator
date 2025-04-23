@@ -27,7 +27,7 @@ public class RoadView extends JPanel{
     public RoadView(Road road, CityMap cityMap) {
         setLayout(null);
         this.road = road;
-        this.selectorEditor = new SelectorEditor(cityMap);
+        this.selectorEditor = SelectorEditor.getInstance();
         setSize(new Dimension(road.getNumLanes() * Lane.getLANE_WIDTH(), (int) road.getLength()));
         Random random = new Random();
         setBackground(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
