@@ -1,9 +1,12 @@
 package model;
 
+import java.util.Random;
+
 /**
  * Represents an industrial building
  */
-public class IndustrialBuilding extends Buildings{
+public class IndustrialBuilding extends Buildings {
+    public static String[] imagePaths = {"/Factory1.png","/Factory2.png","/Factory3.png",};
 
     /**
      * Constructor for an industrial building
@@ -14,21 +17,20 @@ public class IndustrialBuilding extends Buildings{
      * @param y  The y coordinate of the building
      * @param imagePath   The path to the image representing the building
      */
-    public IndustrialBuilding(int width, int length, int x, int y){
-        this.width = width;
-        this.length = length;
-        this.x = x;
-        this.y = y;
-        imagePath = "/factory.png";
-    }
-    public IndustrialBuilding(int width, int length, int x, int y, int roadSide) {
-        this(width, length, x, y);
-        this.roadSide = roadSide;
+    public IndustrialBuilding( double x, double y,double width,double height){
+        super(x,y,width,height,null);
+        this.imagePath=getRandomImage();
     }
 
     @Override
     public String getBuildingType() {
         return "IndustrialBuilding";
     }
-    
+
+    @Override
+    String getRandomImage() {
+              return imagePaths[new Random().nextInt(imagePaths.length)];
+
+    }
+
 }

@@ -188,7 +188,7 @@ public class Road implements Selectable {
         return road.id == id;
     }
 
-    public static Road fusion(Road road, Road road1) {
+   /*  public static Road fusion(Road road, Road road1) {
         System.out.println("methode fusion appelee");
         Road res = null;
         if (road.startIntersection == road1.endIntersection) {
@@ -208,7 +208,7 @@ public class Road implements Selectable {
         System.out.println("fusion efffectue avec succes");
 
         return res;
-    }
+    }*/
 
     /**
      * Selects the road

@@ -12,11 +12,8 @@ public abstract class Buildings {
     /** Width of the building */
     protected double width;
 
-   
     /** Length of the building */
     protected double length;
-
-   
 
     /** x coordinate of the building's position on the map */
     protected double x;
@@ -26,8 +23,14 @@ public abstract class Buildings {
 
     /** Path to the image file representing the building */
     protected String imagePath;
-    /** the space between the real building and the road */
     protected int roadSide;
+
+    public Buildings(double x, double y, double width, double length, String Imagepath) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.length = length;
+    }
 
     /**
      * Get the width of the building
@@ -74,6 +77,8 @@ public abstract class Buildings {
         return imagePath;
     }
 
+    abstract String getRandomImage();
+
     /**
      * Abstract method to retrieve the type of the building
      *
@@ -97,9 +102,11 @@ public abstract class Buildings {
     public void setY(double y) {
         this.y = y;
     }
+
     public void setWidth(double width) {
         this.width = width;
     }
+
     public void setLength(double length) {
         this.length = length;
     }
