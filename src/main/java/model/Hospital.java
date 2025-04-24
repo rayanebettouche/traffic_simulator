@@ -31,7 +31,11 @@ public class Hospital extends Buildings {
     @Override
     String getRandomImage() {
                 return imagePaths[new Random().nextInt(imagePaths.length)];
-
     }
 
+    @Override
+    public void select() {
+    }
+
+   
 }

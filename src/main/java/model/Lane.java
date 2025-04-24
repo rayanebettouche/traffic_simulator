@@ -19,14 +19,13 @@ public class Lane {
     public static int LANE_WIDTH = 75;
     private String directionpath;
     private int id;
-
     public Lane(Road road, int id) {
         this.road = road;
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
         direction();
-        //generate_Vehicles();
+        generate_Vehicles();
 
     }
 

@@ -269,4 +269,8 @@ public class Intersection implements Selectable {
     public void setY(int y) {
         this.y = y;
     }
+
+    public java.awt.Point getCenter() {
+        return new java.awt.Point(x + width, y + height);
+    }
 }

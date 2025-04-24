@@ -68,7 +68,6 @@ public class MainFrame {
                     JOptionPane.YES_NO_CANCEL_OPTION,
                     JOptionPane.WARNING_MESSAGE
                 );
-
                 if (choice == JOptionPane.YES_OPTION) {
                     Save.save(cityMap);
                     System.exit(0);

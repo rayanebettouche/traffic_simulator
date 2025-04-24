@@ -21,23 +21,6 @@ public class Car extends Vehicles {
     public void accelerate(double speedTarget) {
         speed = speedTarget;
     }
-
-    @Override
-    public void select() {
-       
-    }
-
-    @Override
-    public void deselect() {
-        
-    }
-
-    @Override
-    public boolean isSelected() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
-    }
-
     public String getImage(){
         
         if (this.currentLane == null) return null;
