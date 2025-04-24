@@ -316,9 +316,9 @@ public class Road implements Selectable {
         }
         
 
-        int redDuration = 30000;
+        int redDuration = 15000;
         int yellowDuration = 2000;
-        int greenDuration = 8000;
+        int greenDuration = 13000;
         int leftredDuration = 30000;
         int leftgreenDuration = 8000;
 
@@ -328,7 +328,7 @@ public class Road implements Selectable {
         // add trafficlight depend on the lane direction
        if(hasleft && hasstraigth){
         t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
-        t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, leftredDuration, leftgreenDuration, yellowDuration);
        }else if(hasleft){
         t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
        }else{
