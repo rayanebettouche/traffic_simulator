@@ -123,8 +123,8 @@ public abstract class Vehicles implements Selectable {
 		if (trafficLight != null && trafficLight.getLights().size() > 0) {
 			light = trafficLight.getLights().get(0);
 		}
-
-		if (distanceToEnd(end) <= speed) {
+		
+		if (distanceTo(end) <= speed) {
 			if (!isWaiting) {
 				end.addWaitingcar(this);
 				isWaiting = true;
@@ -153,6 +153,7 @@ public abstract class Vehicles implements Selectable {
 				}
 			}
 		}
+		
 		move(speed);
 		if (path.isEndOfPath(x, y)) {
 			System.out.println("finished: " + counter);

@@ -191,7 +191,6 @@ public class MapPanel extends JPanel {
                     
                     for (Vehicles vehicles : lane.getVehicles()) {
 						int xLane = (lane.getId() - 1) * Lane.getLANE_WIDTH();
-						
                         gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()),
                                 (int) Math.round((vehicles.getX() + xLane) * zoom_factor),
                                 (int) (vehicles.getY() * zoom_factor), (int) (vehicles.getWidth() * zoom_factor),

@@ -14,6 +14,8 @@ import java.util.Random;
 
 import javax.swing.Timer;
 
+import model.TrafficLight.LightState;
+import model.TrafficLight.SignalType;
 import model.Vehicules.Car;
 import model.Vehicules.SportCar;
 import model.Vehicules.Truck;
@@ -209,18 +211,37 @@ public class CityMap {
 
     void generate_testMap() {
 
-        Intersection i1 = new Intersection(1, "intersection1", 0, 0);
-        Intersection i2 = new Intersection(2, "intersection2", 600, 0);
-        Intersection i3 = new Intersection(3, "intersection3", 600, 600);
-        Intersection i4 = new Intersection(4, "intersection4", 0, 600);
-        Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
-        Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
-        Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
-        Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
+        Intersection i1 = new Intersection(1, "intersection1", 0, 0, 150,150);
+        Intersection i2 = new Intersection(2, "intersection2", 600, 0, 150,150);
+        Intersection i3 = new Intersection(3, "intersection3", 600, 600, 150,150);
+        Intersection i4 = new Intersection(4, "intersection4", 0, 600, 150,150);
+
+		TrafficLight t1 = new TrafficLight();
+		t1.addLight(SignalType.RIGHT, 8000, 10, 6000);
+
+		TrafficLight t2 = new TrafficLight();
+		t2.addLight(SignalType.RIGHT, 5000, 1000, 5000);
+
+		TrafficLight t3 = new TrafficLight();
+		t3.addLight(SignalType.RIGHT, 2000, 100, 8000);
+
+		TrafficLight t4 = new TrafficLight();
+		t4.addLight(SignalType.RIGHT, 1000, 100, 400);
+	
+
+        Road r1 = new Road(1, "road1", i1, i2, 50, 2, t1);
+        Road r2 = new Road(2, "road2", i2, i3, 60, 2, t2);
+        Road r3 = new Road(3, "road3", i3, i4, 30, 2, t3);
+        Road r4 = new Road(4, "road4", i4, i1, 50, 2, t4);
+
+		//TrafficlightManager tl1 = new TrafficlightManager(i1);
+		//TrafficlightManager tl2 = new TrafficlightManager(i2);
+		//TrafficlightManager tl3 = new TrafficlightManager(i3);
+		//TrafficlightManager tl4 = new TrafficlightManager(i4);
+
 
         intersections.addAll(List.of(i1, i2, i3, i4));
         roads.addAll(List.of(r1, r2, r3, r4));
-
 
 		Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
 		Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
