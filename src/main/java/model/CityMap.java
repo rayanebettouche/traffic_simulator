@@ -470,12 +470,12 @@ public class CityMap {
     public void genearte_city(int width, int height) {
         this.width = width;
         this.height = height;
-        generate_Intersections_and_Roads(width, height);
-        genreate_buildings(get_FreeArea(width, height));
-        randomise_city();
+        //generate_Intersections_and_Roads(width, height);
+        //genreate_buildings(get_FreeArea(width, height));
+        //randomise_city();
         // clean_city();
-		//generate_testMap();
-        generate_Vehicles();
+		generate_testMap();
+        //generate_Vehicles();
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
         launch_city();

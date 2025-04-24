@@ -25,7 +25,7 @@ public class Lane {
         this.id = id;
         vehicles = new ArrayList<>();
         direction();
-        generate_Vehicles();
+        //generate_Vehicles();
 
     }
 
