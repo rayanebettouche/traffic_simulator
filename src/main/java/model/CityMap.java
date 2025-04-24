@@ -365,26 +365,11 @@ public class CityMap {
                 laneDirections.add(lane.getDirection());
             }
     
-            TrafficLight tlEnd = null;
-            TrafficLight tlStart = null;
+            TrafficLight tl = null;
     
-            if (road.isHorizontal()) {
-                if (laneDirections.contains(Direction.EAST)) {
-                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
-                }
-                if (laneDirections.contains(Direction.WEST)) {
-                    tlStart = road.buildTrafficLights(road.getStartIntersection());
-                }
-            } else {
-                if (laneDirections.contains(Direction.NORTH)) {
-                    tlStart = road.buildTrafficLights(road.getStartIntersection());
-                }
-                if (laneDirections.contains(Direction.SOUTH)) {
-                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
-                }
-            }
+            tl = road.buildTrafficLights(road.getEndIntersection());
             
-            road.setTrafficLights(tlEnd, tlStart);
+            road.setTrafficLights(tl);
         }
     }
 
