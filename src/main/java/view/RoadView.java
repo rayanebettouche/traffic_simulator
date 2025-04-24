@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import java.awt.event.MouseEvent;
@@ -27,17 +28,30 @@ public class RoadView extends JPanel {
     public RoadView(Road road, CityMap cityMap) {
         setLayout(null);
         this.road = road;
+		System.out.println("RooadView ->");
+		System.out.println( "x: " + road.getStartIntersection().getX() + "  - y: " + road.getStartIntersection().getY());
+		System.out.println("lenght: " + road.getLength() + " -- width: " + road.getWidth());
         if (road.isHorizontal()) {
-            setBounds((int) road.getStartIntersection().getX(), (int) road.getStartIntersection().getY(),
+            int x = (int) Math.min(road.getStartIntersection().getX(), road.getEndIntersection().getX());
+            setBounds(x - 1000, (int) road.getStartIntersection().getY(),
                     (int) road.getLength(), (int) road.getWidth());
+
         }
         if (road.isVertical()) {
-            setBounds((int) road.getStartIntersection().getX(),
-                    (int) road.getStartIntersection().getY(),
+            int y = (int) Math.min(road.getStartIntersection().getY(), road.getEndIntersection().getY());
+            setBounds((int) road.getEndIntersection().getX(), y,
                     (int) road.getWidth(), (int) road.getLength());
 
         }
         Random rand = new Random();
+        setBorder(
+                BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)),
+                        5));
+         addLanes();
+       //add(new JLabel(
+	   
+         //       "start :" + road.getStartIntersection().getId() + "\n end " + road.getEndIntersection().getId()));
+        //add(new JLabel("Len:" + road.getLength()));
         setBorder(BorderFactory.createLineBorder(new Color(rand.nextInt(255), rand.nextInt(255), rand.nextInt(255)), 5));
         addLanes();
         addMouseListener(new MouseAdapter() {
@@ -65,16 +79,28 @@ public class RoadView extends JPanel {
     public void update_size(double scale) {
 
         if (road.isHorizontal()) {
-            setBounds((int) ((road.getStartIntersection().getX() + road.getStartIntersection().getWidth()) * scale),
-                    (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale),
-                    (int) (road.getWidth() * scale));
+            if (road.getStartIntersection().getX() < road.getEndIntersection().getX()) {
+                setBounds((int) ((road.getStartIntersection().getX() + road.getStartIntersection().getWidth()) * scale),
+                        (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale),
+                        (int) (road.getWidth() * scale));
 
+            }else{
+                setBounds((int) ((road.getEndIntersection().getX() + road.getEndIntersection().getWidth()) * scale),
+                        (int) (road.getStartIntersection().getY() * scale), (int) (road.getLength() * scale),
+                        (int) (road.getWidth() * scale)); 
+            }
         }
         if (road.isVertical()) {
+            if(road.getStartIntersection().getY()<road.getEndIntersection().getY()){
             setBounds((int) (road.getStartIntersection().getX() * scale),
                     (int) ((road.getStartIntersection().getY() + road.getStartIntersection().getHeight()) * scale),
                     (int) (road.getWidth() * scale), (int) (road.getLength() * scale));
+        }else{
+            setBounds((int) (road.getStartIntersection().getX() * scale),
+                    (int) ((road.getEndIntersection().getY() + road.getEndIntersection().getHeight()) * scale),
+                    (int) (road.getWidth() * scale), (int) (road.getLength() * scale));
         }
+    }
 
         for (Component cmp : getComponents()) {
             if (cmp instanceof LaneView) {

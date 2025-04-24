@@ -18,11 +18,10 @@ public class IntersectionView extends JPanel {
     public IntersectionView(Intersection intersection) {
         setLayout(new BorderLayout());
         this.intersection = intersection;
-        setBackground(Color.DARK_GRAY);
-        setBorder(BorderFactory.createLineBorder(Color.black));
+         setBackground(Color.DARK_GRAY);
+        setBorder(BorderFactory.createLineBorder(Color.black, 5));
         setBounds((int) intersection.getX(), (int) intersection.getY(), intersection.getWidth(),
                 intersection.getHeight());
-
     }
 
     public Intersection getIntersection() {
@@ -45,9 +44,7 @@ public class IntersectionView extends JPanel {
         } else {
             gc.setColor(Color.RED);
         }
-        // gc.drawRect((int) (intersection.getX() * scale), (int) (intersection.getY() *
-        // scale), (int) (150 * scale), (int)(150 * scale));
-
+       
     }
 
 }

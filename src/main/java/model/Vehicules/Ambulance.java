@@ -4,7 +4,6 @@ import model.Lane;
 import model.Road;
 
 public class Ambulance extends Vehicles {
-   
 
     public Ambulance(int x, int y, Lane lane, Road road) {
         super(x, y, lane, road);
@@ -23,33 +22,16 @@ public class Ambulance extends Vehicles {
         speed = speedTarget;
     }
 
-    @Override
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
-
-    @Override
-    public void deselect() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
-    }
-
-    @Override
-    public boolean isSelected() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
-    }
-
+    
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getDirection()==null) {
+        if (currentLane.getRoad().getDirection() == null) {
             System.out.println("la direction est null");
-            return null;
+            System.exit(1);
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/AmbulanceRight.png";
                 break;
@@ -64,5 +46,10 @@ public class Ambulance extends Vehicles {
                 break;
         }
         return res;
+    }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
     }
 }

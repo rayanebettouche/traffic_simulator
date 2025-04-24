@@ -13,6 +13,7 @@ public class TraficManager {
     private List<Intersection> intersections; // List of all intersections
     private List<TrafficLight> trafficLights; // List of all traffic lights
     private Map<Vehicles, Path> vehiclePaths; // Stores current paths assigned to vehicles
+    
 
     /**
      * Default constructor initializing empty lists.

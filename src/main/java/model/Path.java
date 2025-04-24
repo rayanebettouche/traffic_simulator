@@ -8,7 +8,7 @@ import java.util.List;
 public class Path {
     private Intersection startIntersection; // Starting intersection
     private Intersection stopIntersection; // Destination intersection
-    private List<Road> path; // List of roads forming the route
+    private List<Road> path; // List of roads forming the road
     private int actualPathIndex; // Current position in the path
 
     /**

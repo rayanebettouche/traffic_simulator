@@ -16,22 +16,15 @@ public class Lane {
     private ArrayList<Vehicles> vehicles;
     private Direction direction;
     private int length;
-    public static int LANE_WIDTH = 65;
+    public static int LANE_WIDTH = 75;
     private String directionpath;
     private int id;
-
     public Lane(Road road, int id) {
         this.road = road;
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
         direction();
-        if (direction == null) {
-            System.out.println("la direction na pas etet initialise ");
-            System.out.println("le nombre de vois est  :" + road.getNumLanes());
-            System.out.println("les routes sont hhorizontale :" + road.isHorizontal());
-            System.exit(1);
-        }
         generate_Vehicles();
 
     }
@@ -39,39 +32,43 @@ public class Lane {
     public void generate_Vehicles() {
         int counter = 0;
         Random random = new Random();
-        while (counter <= length) {
-            int rand = random.nextInt(0, 100);
-            if (rand < 100) {
+        if (road.isHorizontal()) {
+            counter = getX();
+        } else {
+            counter = getY();
+        }
+        while (counter <= length-150) {
+            int rand = random.nextInt(0, 1000);
+            if (rand < 500) {
                 if (road.isVertical()) {
                     switch (rand % 5) {
                         case 0:
                             Vehicles car = new Car(getX(), counter, this, road);
-                            car.setX((LANE_WIDTH - car.getWidth()) / 2);
-
+                            car.setX(getX() + (-car.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(car);
                             counter += car.getLength() + car.getSafeDistance();
                             break;
                         case 1:
                             Vehicles truck = new Truck(getX(), counter, this, road);
-                            truck.setX((LANE_WIDTH - truck.getWidth()) / 2);
+                            truck.setX(getX() + (-truck.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(truck);
                             counter += truck.getLength() + truck.getSafeDistance();
                             break;
                         case 2:
                             Vehicles motorcycle = new Motorcycle(getX(), counter, this, road);
-                            motorcycle.setX((LANE_WIDTH - motorcycle.getWidth()) / 2);
+                            motorcycle.setX(getX() + (-motorcycle.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(motorcycle);
                             counter += motorcycle.getLength() + motorcycle.getSafeDistance();
                             break;
                         case 3:
                             Vehicles sportCar = new SportCar(getX(), counter, this, road);
-                            sportCar.setX((LANE_WIDTH - sportCar.getWidth()) / 2);
+                            sportCar.setX(getX() + (-sportCar.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(sportCar);
                             counter += sportCar.getLength() + sportCar.getSafeDistance();
                             break;
                         case 4:
                             Vehicles ambulance = new Ambulance(getX(), counter, this, road);
-                            ambulance.setX((LANE_WIDTH - ambulance.getWidth()) / 2);
+                            ambulance.setX(getX() + (-ambulance.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(ambulance);
                             counter += ambulance.getLength() + ambulance.getSafeDistance();
                             break;
@@ -80,31 +77,31 @@ public class Lane {
                     switch (rand % 5) {
                         case 0:
                             Vehicles car = new Car(counter, getY(), this, road);
-                            car.setY((LANE_WIDTH - car.getWidth()) / 2);
+                            car.setY(getY() + (-car.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(car);
                             counter += car.getLength() + car.getSafeDistance();
                             break;
                         case 1:
                             Vehicles truck = new Truck(counter, getY(), this, road);
-                            truck.setY((LANE_WIDTH - truck.getWidth()) / 2);
+                            truck.setY(getY() + (-truck.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(truck);
                             counter += truck.getLength() + truck.getSafeDistance();
                             break;
                         case 2:
                             Vehicles motorcycle = new Motorcycle(counter, getY(), this, road);
-                            motorcycle.setY((LANE_WIDTH - motorcycle.getWidth()) / 2);
+                            motorcycle.setY(getY() + (-motorcycle.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(motorcycle);
                             counter += motorcycle.getLength() + motorcycle.getSafeDistance();
                             break;
                         case 3:
                             Vehicles sportCar = new SportCar(counter, getY(), this, road);
-                            sportCar.setY((LANE_WIDTH - sportCar.getWidth()) / 2);
+                            sportCar.setY(getY() + (-sportCar.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(sportCar);
                             counter += sportCar.getLength() + sportCar.getSafeDistance();
                             break;
                         case 4:
                             Vehicles ambulance = new Ambulance(counter, getY(), this, road);
-                            ambulance.setY((LANE_WIDTH - ambulance.getWidth()) / 2);
+                            ambulance.setY(getY() + (-ambulance.getWidth() + LANE_WIDTH) / 2);
                             vehicles.add(ambulance);
                             counter += ambulance.getLength() + ambulance.getSafeDistance();
                             break;
@@ -117,63 +114,22 @@ public class Lane {
     }
 
     public void direction() {
-        if (road.getNumLanes() == 1 || road.getNumLanes() == 3) {
-            if (road.isVertical()) {
-                switch (id) {
-                    case 1:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 3:
-                        direction = Direction.NORTH;
-                        directionpath = "/UpArrow.png";
-                        break;
-                }
-            } else {
-                switch (id) {
-                    case 1:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 3:
-                        direction = Direction.WEST;
-                        directionpath = "/LeftArrow.png";
-                        break;
-                }
-            }
-        } else {
-            if (road.isVertical()) {
-                switch (id) {
-                    case 1:
-                        direction = Direction.SOUTH;
-                        directionpath = "/DownArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.NORTH;
-                        directionpath = "/UpArrow.png";
-                        break;
-                }
-            } else {
-                switch (id) {
-                    case 1:
-                        direction = Direction.EAST;
-                        directionpath = "/RightArrow.png";
-                        break;
-                    case 2:
-                        direction = Direction.WEST;
-                        directionpath = "/LeftArrow.png";
-                        break;
-                }
-            }
+        switch (road.getDirection()) {
+            case NORTH:
+                directionpath = "/UpArrow.png";
+                break;
+            case SOUTH:
+                directionpath = "/DownArrow.png";
+                break;
+            case WEST:
+                directionpath = "/LeftArrow.png";
+                break;
+            case EAST:
+                directionpath = "/RightArrow.png";
+                break;
+
         }
+
     }
 
     public Road getRoad() {
@@ -224,13 +180,28 @@ public class Lane {
         LANE_WIDTH = lANE_WIDTH;
     }
 
-    int getX() {
-        return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
-
+    public int getX() {
+        if (road.isVertical()) {
+            return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
+        } else {
+            if (road.getDirection() == Direction.EAST) {
+                return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
+            } else {
+                return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
+            }
+        }
     }
 
-    int getY() {
-        return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
+    public int getY() {
+        if (road.isHorizontal()) {
+            return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
+        } else {
+            if (road.getDirection() == Direction.SOUTH) {
+                return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
+            } else {
+                return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
+            }
+        }
     }
 
     public String getDirectionpath() {
@@ -239,6 +210,20 @@ public class Lane {
 
     public void setDirectionpath(String directionpath) {
         this.directionpath = directionpath;
+    }
+
+    public java.awt.Point getCenter(int imageWidth, int imageHeight) {
+        int x, y = 0;
+
+        if (road.isVertical()) {
+            x = this.getX() + ((Lane.getLANE_WIDTH() - imageWidth) / 2);
+            y = this.getY() + (this.getRoad().getLength() - imageHeight) / 2;
+        } else {
+            x = this.getX() + (this.getRoad().getLength() - imageWidth) / 2;
+            y = this.getY() + (Lane.getLANE_WIDTH() - imageHeight) / 2;
+        }
+        return new java.awt.Point(x, y);
+
     }
 
 }

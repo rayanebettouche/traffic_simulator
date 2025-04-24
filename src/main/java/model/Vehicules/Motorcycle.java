@@ -10,7 +10,7 @@ public class Motorcycle extends Vehicles {
         width = 30;
         length = 80;
         accelerationSpeed = 30;
-        maxSpeed = 180;
+        maxSpeed = 10;
         imagePath = getImage();
         consumption = 3;
         safeDistance = 60;
@@ -21,34 +21,16 @@ public class Motorcycle extends Vehicles {
         speed = speedTarget;
     }
 
-    @Override
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
-
-    @Override
-    public void deselect() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
-    }
-
-    @Override
-    public boolean isSelected() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
-    }
 
     public String getImage() {
-        
+
         if (this.currentLane == null)
             return null;
-            if (currentLane.getDirection()==null) {
-                System.out.println("la direction est null");
-                return null;
-            }
+        if (currentLane.getRoad().getDirection() == null) {
+            return null;
+        }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/MotoCycleRight.png";
                 break;
@@ -63,6 +45,11 @@ public class Motorcycle extends Vehicles {
                 break;
         }
         return res;
+    }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
     }
 
 }

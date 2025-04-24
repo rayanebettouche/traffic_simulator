@@ -54,7 +54,7 @@ public class Road implements Selectable {
         this.maxSpeed = maxSpeed;
         startIntersection.addOutgoingRoad(this);
         endIntersection.addIncomingRoad(this);
-        this.length = endIntersection.distanceTo(startIntersection);
+        this.length = startIntersection.distanceTo(endIntersection);
         lanes = new ArrayList<>();
         this.numLanes = numLanes;
         segmentize();
@@ -67,7 +67,9 @@ public class Road implements Selectable {
         if (lanes == null)
             return;
         for (int i = 1; i <= numLanes; i++) {
-            lanes.add(new Lane(this, i));
+            Lane lane = new Lane(this, i);
+            lane.setDirection(getDirection());
+            lanes.add(lane);
         }
     }
 
@@ -187,10 +189,11 @@ public class Road implements Selectable {
     public Direction getDirection() {
         int deltaX = endIntersection.getX() - startIntersection.getX();
         int deltaY = endIntersection.getY() - startIntersection.getY();
+        
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
             return deltaX > 0 ? Direction.EAST : Direction.WEST;
         } else {
-            return deltaY > 0 ? Direction.NORTH : Direction.SOUTH;
+            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
         }
     }
 
@@ -204,30 +207,7 @@ public class Road implements Selectable {
         return road.id == id;
     }
 
-    public static Road fusion(Road road, Road road1) {
-        if (road == null)
-            return null;
-        if (road1.isVertical() && road.isHorizontal() || road1.isHorizontal() && road.isVertical())
-            return null;
-        if (road.startIntersection != road1.endIntersection || road.endIntersection != road1.startIntersection)
-            return null;
-        Road res = null;
-        if (road.startIntersection == road1.endIntersection) {
-            res = new Road(road1.id, road1.name, road1.startIntersection, road.endIntersection,
-                    Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, null);
-            road1.endIntersection = null;
-            road = null;
-            road1 = null;
-            return res;
-        }
-        res = new Road(road1.id, road1.name, road.startIntersection, road1.endIntersection,
-                Math.min(road1.maxSpeed, road.maxSpeed), road.numLanes, null);
-        road.endIntersection = null;
-        road = null;
-        road1 = null;
-        return res;
-
-    }
+  
 
     /**
      * Selects the road
@@ -285,6 +265,23 @@ public class Road implements Selectable {
         this.lanes = lanes;
     }
 
+    public int getX() {
+        if (endIntersection.getX() == startIntersection.getX())
+            return startIntersection.getX();
+        if (endIntersection.getX() > startIntersection.getX())
+            return startIntersection.getX() + startIntersection.getWidth();
+        return endIntersection.getX() + endIntersection.getWidth();
+    }
+
+    public int getY() {
+        if (endIntersection.getY() == startIntersection.getY())
+            return startIntersection.getY();
+        if (endIntersection.getY() > startIntersection.getY())
+            return startIntersection.getY() + startIntersection.getHeight();
+        return endIntersection.getY() + endIntersection.getHeight();
+    }
+
+    
     public TrafficLight buildTrafficLights(Intersection inter){
         //get the direction of the lane 
         Direction mainDirection;
