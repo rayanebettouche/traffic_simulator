@@ -320,7 +320,7 @@ public class Road implements Selectable {
         int yellowDuration = 2000;
         int greenDuration = 13000;
         int leftredDuration = 30000;
-        int leftgreenDuration = 8000;
+        int leftgreenDuration = 13000;
 
         TrafficLight t1 = new TrafficLight();
 
