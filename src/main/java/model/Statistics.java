@@ -221,8 +221,8 @@ public class Statistics {
      * @param roadName name of the road
      * @return travel time or 0 if the road is not recorded
      */
-    public double getRoadTravelTime(String roadName) {
-        return roadTraversalTimes.getOrDefault(roadName, 0.0);
+    public double getRoadTravelTime(int roadId) {
+        return roadTraversalTimes.getOrDefault(roadId, 0.0);
     }
 
     /**
