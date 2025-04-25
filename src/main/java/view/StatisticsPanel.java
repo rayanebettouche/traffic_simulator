@@ -113,6 +113,7 @@ class StatisticsPanel extends JPanel {
         roadMaxSpeed = createStyledLabel();
         roadNumLanes = createStyledLabel();
         roadLength = createStyledLabel();
+        intersectionId = createStyledLabel();
 
         // Add labels to the statPanel
         statsPanel.add(options);
@@ -128,6 +129,7 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(roadMaxSpeed);
         statsPanel.add(roadNumLanes);
         statsPanel.add(roadLength);
+        statsPanel.add(intersectionId);
 
         // Add map edit buttons to statsPanel
         addRoadButton = new JButton("Add Road");
@@ -200,10 +202,7 @@ class StatisticsPanel extends JPanel {
         add(buttonPanel, BorderLayout.SOUTH);
         editButton.setAlignmentX(CENTER_ALIGNMENT);
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
-
-        // Map edit action
-        editButton.addActionListener(e -> toggleEditMode());
-
+        
         updateStatistics();
     }
 
@@ -274,6 +273,7 @@ class StatisticsPanel extends JPanel {
         deselectButton.setVisible(isEditMode);
         saveMapButton.setVisible(isEditMode);
 
+        System.out.println("Editor mode: " + isEditMode);
         revalidate();
         repaint();
     }

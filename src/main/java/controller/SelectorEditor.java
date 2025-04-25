@@ -32,7 +32,7 @@ public class SelectorEditor {
 
 	private Selectable selectedItem; // selected item
 
-	private boolean editorMode = true;
+	private boolean editorMode = false;
 	private SELECTABLE editorType;
 	private boolean editorAdd = true;
 	private boolean editorSelect = true;
@@ -281,6 +281,9 @@ public class SelectorEditor {
 		this.city = city;
 	}
 
+	public void setEditorMode(boolean editorMode) {
+		this.editorMode = editorMode;
+	}
 
 
 }

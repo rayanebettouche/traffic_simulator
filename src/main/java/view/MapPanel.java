@@ -216,6 +216,8 @@ public class MapPanel extends JPanel {
         for (Intersection intersection : map.getIntersections()) {
             if(intersection.isSelected()){
                 gc.setColor(Color.GREEN);
+            }else{
+                gc.setColor(Color.DARK_GRAY);
             }
             gc.fillRect((int) Math.round(intersection.getX() * zoom_factor),
                     (int) Math.round(intersection.getY() * zoom_factor),

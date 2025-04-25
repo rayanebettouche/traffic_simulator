@@ -26,9 +26,10 @@ public class Residences {
         this.y = y;
         this.width = width;
         this.height = height;
-        if (this instanceof Garden)
-            return;
-        this.buildings = genreate_buildings();
+        this.buildings = new ArrayList<>();
+        if (!(this instanceof Garden)) {
+            this.buildings.addAll( genreate_buildings() );
+        }
         this.freeArea = get_FreeArea();
     }
 
