@@ -4,6 +4,9 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.util.List;
 
 import javax.swing.JFrame;
@@ -58,7 +61,7 @@ class StatisticsPanel extends JPanel {
     public StatisticsPanel(Statistics statistics) {
         super();
         this.statistics = statistics;
-        this.selectorEditor = new SelectorEditor(null);
+        this.selectorEditor = SelectorEditor.getInstance();
 
         setBackground(new Color(45, 59, 80));
         // Title label
@@ -250,19 +253,36 @@ class StatisticsPanel extends JPanel {
     }
 
     private void addRoad(){
+        selectorEditor.setEditorType(SELECTABLE.ROAD);
+        selectorEditor.addItem(0, 0);
 
     }
 
     private void remove(){
+        if (selectorEditor.isSelected()) {
+            selectorEditor.delete(
+                selectorEditor.getSelectedItem(),
+                selectorEditor.getTypeSelected()
+            );
+            repaint();
+        }
 
     }
 
     private void addBuilding(){
-
+        selectorEditor.setEditorType(SELECTABLE.BUILDING);
+        selectorEditor.addItem(0, 0);
     }
 
     private void saveMap(){
-
+        String filename = "map.sav";
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
+            oos.writeObject(selectorEditor.getCity());
+            System.out.println("Map saved to " + filename);
+        } catch (IOException e) {
+            System.err.println("Error saving: " + e.getMessage());
+        }
+        repaint();
     }
 
     public Statistics getStatistics() {
