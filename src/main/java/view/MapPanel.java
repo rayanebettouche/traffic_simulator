@@ -25,6 +25,7 @@ import model.Intersection;
 import model.Lane;
 import model.Residences;
 import model.Road;
+import model.Selectable;
 import model.Vehicules.Vehicles;
 import utils.ImageManager;
 import model.TrafficLight;
@@ -39,6 +40,8 @@ public class MapPanel extends JPanel {
     private Timer timer;
     private boolean candraw = true;
     private Selector selector;
+    private StatisticsPanel statisticsPanel;
+
 
     public MapPanel() {
         super();
@@ -65,6 +68,10 @@ public class MapPanel extends JPanel {
                 public void mouseClicked(MouseEvent e) {
                     System.out.println("clique detecte");
                     selector.handleselction(e.getX(), e.getY());
+                    if (statisticsPanel != null && !selector.getSelectedItems().isEmpty()) {
+                        Selectable selected = selector.getSelectedItems().get(0); // premier élément sélectionné
+                        statisticsPanel.displaySelectedStats(selected);
+                    }
 
                 }
             });
@@ -302,6 +309,9 @@ public class MapPanel extends JPanel {
             }
         }
 
+    }
+    public void setStatisticsPanel(StatisticsPanel panel) {
+        this.statisticsPanel = panel;
     }
 
 }

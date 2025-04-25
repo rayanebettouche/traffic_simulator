@@ -113,6 +113,10 @@ public abstract class Buildings implements Selectable {
         this.length = length;
     }
 
+    public void select(){
+        selected = true;
+    }
+
     /**
      * Deselects the building
      */

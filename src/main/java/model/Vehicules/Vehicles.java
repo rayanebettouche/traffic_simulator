@@ -594,4 +594,20 @@ public abstract class Vehicles implements Selectable {
 		isSelected = true;
 	}
 
+	public double getDistanceTraveled() {
+		return distanceTraveled;
+	}
+
+	public double getMaxSpeed() {
+		return maxSpeed;
+	}
+
+	public double getAccelerationSpeed() {
+		return accelerationSpeed;
+	}
+
+	public double getSpeedSignBoard() {
+		return speedSignBoard;
+	}
+
 }

@@ -19,7 +19,12 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
+import model.Buildings;
+import model.Intersection;
+import model.Road;
+import model.Selectable;
 import model.Statistics;
+import model.Vehicules.Vehicles;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
 
@@ -43,6 +48,17 @@ class StatisticsPanel extends JPanel {
     private JLabel speed;
     private JLabel traveledDistance;
     private JLabel time_to_end;
+
+    private JLabel intersectionId;
+
+    private JLabel buildingWidth;
+    private JLabel buildingLength;
+
+    private JLabel roadId;
+    private JLabel roadName;
+    private JLabel roadMaxSpeed;
+    private JLabel roadNumLanes;
+    private JLabel roadLength;
    
     private JScrollPane scrollPane;
     private JButton addRoadButton;
@@ -92,6 +108,11 @@ class StatisticsPanel extends JPanel {
         averageWaitLabel = createStyledLabel();
         trafficJamLabel = createStyledLabel();
         roadTraversalTimeLabel = createStyledLabel();
+        roadId = createStyledLabel();
+        roadName = createStyledLabel();
+        roadMaxSpeed = createStyledLabel();
+        roadNumLanes = createStyledLabel();
+        roadLength = createStyledLabel();
 
         // Add labels to the statPanel
         statsPanel.add(options);
@@ -102,6 +123,11 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(averageWaitLabel);
         statsPanel.add(trafficJamLabel);
         statsPanel.add(roadTraversalTimeLabel);
+        statsPanel.add(roadId);
+        statsPanel.add(roadName);
+        statsPanel.add(roadMaxSpeed);
+        statsPanel.add(roadNumLanes);
+        statsPanel.add(roadLength);
 
         // Add map edit buttons to statsPanel
         addRoadButton = new JButton("Add Road");
@@ -248,6 +274,35 @@ class StatisticsPanel extends JPanel {
         deselectButton.setVisible(isEditMode);
         saveMapButton.setVisible(isEditMode);
 
+        revalidate();
+        repaint();
+    }
+
+    /**
+     * Display the stats of a selected element
+     * @param selected the element selected
+     */
+    public void displaySelectedStats(Selectable selected) {
+        if (selected instanceof Road) {
+            Road road = (Road) selected;
+            roadId.setText("Road id : " + road.getId());
+            roadName.setText("Road name : " + road.getName());
+            roadMaxSpeed.setText("Max speed : " + road.getMaxSpeed());
+            roadNumLanes.setText("Number of lanes : " + road.getNumLanes());
+            roadLength.setText("Road length in meters : " + road.getLength());
+        } else if (selected instanceof Vehicles) {
+            Vehicles v = (Vehicles) selected;
+            speed.setText("Speed: " + v.getSpeed());
+            width.setText("Width: " + v.getWidth());
+            traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled());
+        } else if (selected instanceof Intersection) {
+            Intersection i = (Intersection) selected;
+            intersectionId.setText("Intersection id: " + i.getId());
+        } else if (selected instanceof Buildings) {
+            Buildings b = (Buildings) selected;
+            buildingWidth.setText("Building Width: " + b.getWidth());
+            buildingLength.setText("Building Length: " + b.getLength());
+        }
         revalidate();
         repaint();
     }
