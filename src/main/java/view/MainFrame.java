@@ -33,6 +33,7 @@ public class MainFrame {
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
+        welcomePanel.setmap(cityMap);
         mainFrame.setContentPane(welcomePanel); // Sets the WelcomePanel as the
                                                                                         // content pane
     

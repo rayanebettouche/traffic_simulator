@@ -1,6 +1,7 @@
 package controller;
 
 import java.awt.Color;
+import java.awt.Rectangle;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
@@ -31,6 +32,8 @@ public class SelectorEditor {
 	private SELECTABLE typeSelected; // Type of the currently selected item
 
 	private Selectable selectedItem; // selected item
+
+	private Intersection pendingRoadStart = null;
 
 	private boolean editorMode = false;
 	private SELECTABLE editorType;
@@ -205,29 +208,54 @@ public class SelectorEditor {
 					return;
 				}	
 
-				Intersection startIntersection = (Intersection) selectedItem;
+				Intersection clicked = (Intersection) selectedItem;
+				// Start intersection
+				if (pendingRoadStart == null) {
+					pendingRoadStart = clicked;
+					System.out.println("this is your start intersection" + pendingRoadStart.getName());
+				}else{// End intersection
+					Intersection startIntersection = pendingRoadStart;
+                	Intersection endIntersection   = clicked;
+                	pendingRoadStart = null;
 
-				// End intersection
-				Intersection endIntersection = new Intersection(
-					city.getIntersections().size() + 1,
-					"Intersection " + (city.getIntersections().size() + 1),
-					x, y
-				);
-				city.addIntersection(endIntersection);
+					if (endIntersection == startIntersection) {
+						System.out.println("n'est pas le meme intersection");
+						return;
+					}
 
-				// Create road between intersections
-				Road newRoad = new Road(
-					city.getRoads().size() + 1,
-					"Road " + (city.getRoads().size() + 1),
-					startIntersection,
-					endIntersection,
-					50,  // max speed
-					2,   // number of lanes
-				null // no traffic light
-				);
-				city.addRoad(newRoad);
+					boolean sameRow = startIntersection.getY() == endIntersection.getY();
+        			boolean sameCol = startIntersection.getX() == endIntersection.getX();
+        			if (!sameRow && !sameCol) {
+            			System.out.println("creat the road between near intersection");
+            			return;
+        			}
 
-				System.out.println("new road added between " + startIntersection.getName() + " and " + endIntersection.getName());
+					// check if already have road between the road
+					for (Road r : startIntersection.getOutgoingRoads()) {
+						if(r.getEndIntersection() == endIntersection){
+							System.out.println("il existe un autre route");
+							return ;
+						}
+					}
+
+					for (Road r : startIntersection.getIncomingRoads()) {
+						if(r.getStartIntersection() == endIntersection){
+							System.out.println("il existe un autre route");
+							return ;
+						}
+					}
+
+					int newRoadId   = city.getRoads().size() + 1;
+        			String newRoadName = "Road " + newRoadId;
+        			Road newRoad = new Road(newRoadId,newRoadName,startIntersection,endIntersection,50,2,null);
+					startIntersection.addOutgoingRoad(newRoad);
+					endIntersection.addIncomingRoad(newRoad);
+        			city.addRoad(newRoad);
+
+					System.out.println("new road added between " + startIntersection.getName() + " and " + endIntersection.getName());
+
+				}
+
 				break;
 			case BUILDING:
    					Buildings newBuilding = new School (0, 100, 100, x);

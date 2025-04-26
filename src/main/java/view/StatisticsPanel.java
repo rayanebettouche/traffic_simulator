@@ -34,6 +34,7 @@ import controller.Selector.SELECTABLE;
 class StatisticsPanel extends JPanel {
 
     private Statistics statistics;
+    private MapPanel mapPanel;
     private JLabel averageDistanceLabel;
     private JLabel averageTravelTimeLabel;
     private JLabel fuelConsumptionLabel;
@@ -310,7 +311,9 @@ class StatisticsPanel extends JPanel {
     private void addRoad(){
         selectorEditor.setEditorType(SELECTABLE.ROAD);
         selectorEditor.addItem(0, 0);
-
+        if (mapPanel != null) {
+            mapPanel.repaint();
+        }
     }
 
     private void remove(){
@@ -342,5 +345,9 @@ class StatisticsPanel extends JPanel {
 
     public Statistics getStatistics() {
         return statistics;
+    }
+
+    public void setMapPanel(MapPanel mapPanel) {
+        this.mapPanel = mapPanel;
     }
 }
