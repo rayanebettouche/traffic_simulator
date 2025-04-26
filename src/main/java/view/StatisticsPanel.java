@@ -144,7 +144,7 @@ class StatisticsPanel extends JPanel {
         deselectButton.setVisible(selectorEditor.getEditorMode());
         saveMapButton.setVisible(selectorEditor.getEditorMode());
 
-        addRoadButton.addActionListener(e -> selectorEditor.addItem(0, 0));
+        addRoadButton.addActionListener(e -> addRoad());
         removeButton.addActionListener(e -> remove());
         addBuildingButton.addActionListener(e -> addBuilding());
         deselectButton.addActionListener(e -> selectorEditor.deselect());
@@ -202,7 +202,7 @@ class StatisticsPanel extends JPanel {
         add(buttonPanel, BorderLayout.SOUTH);
         editButton.setAlignmentX(CENTER_ALIGNMENT);
         menuButton.setAlignmentX(CENTER_ALIGNMENT);
-        
+
         updateStatistics();
     }
 

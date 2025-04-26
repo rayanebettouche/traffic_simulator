@@ -13,6 +13,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.geom.Area;
+import java.util.List;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -31,6 +33,7 @@ import utils.ImageManager;
 import model.TrafficLight;
 import utils.Direction;
 import controller.*;
+import controller.Selector.SELECTABLE;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -40,12 +43,14 @@ public class MapPanel extends JPanel {
     private Timer timer;
     private boolean candraw = true;
     private Selector selector;
+    private SelectorEditor selectorEditor;
     private StatisticsPanel statisticsPanel;
 
 
     public MapPanel() {
         super();
         setLayout(null);
+        selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
@@ -68,9 +73,13 @@ public class MapPanel extends JPanel {
                 public void mouseClicked(MouseEvent e) {
                     System.out.println("clique detecte");
                     selector.handleselction(e.getX(), e.getY());
-                    if (statisticsPanel != null && !selector.getSelectedItems().isEmpty()) {
-                        Selectable selected = selector.getSelectedItems().get(0); // premier élément sélectionné
-                        statisticsPanel.displaySelectedStats(selected);
+                    List<Selectable> items = selector.getSelectedItems();
+                    if (!items.isEmpty()) {
+                        Selectable picked = items.get(0);
+                        SELECTABLE type = selector.getTypeSelected();
+                        selectorEditor.handleSelectable(picked, type);
+                        statisticsPanel.displaySelectedStats(picked);
+                        repaint();
                     }
 
                 }
