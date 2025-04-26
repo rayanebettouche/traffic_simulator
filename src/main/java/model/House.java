@@ -32,9 +32,5 @@ public class House extends Buildings {
               return imagePaths[new Random().nextInt(imagePaths.length)];
     }
 
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
 
 }
