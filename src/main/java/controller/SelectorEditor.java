@@ -149,6 +149,8 @@ public class SelectorEditor {
 			case ROAD :
 				Road roadToRemove = (Road) selectedItem;
             	city.getRoads().remove(roadToRemove);
+				roadToRemove.getEndIntersection().getIncomingRoads().remove(roadToRemove);
+				roadToRemove.getStartIntersection().getOutgoingRoads().remove(roadToRemove);
             	System.out.println("Road deleted : ID " + roadToRemove.getId());
             	break;
 			case BUILDING:
