@@ -47,6 +47,11 @@ class StatisticsPanel extends JPanel {
     private JLabel time_to_end;
 
     private JLabel intersectionId;
+    private JLabel intersectionName;
+    private JLabel intersectionX;
+    private JLabel intersectionY;
+    private JLabel intersectionWidth;
+    private JLabel intersectionHeight;
 
     private JLabel buildingWidth;
     private JLabel buildingLength;
@@ -105,11 +110,22 @@ class StatisticsPanel extends JPanel {
         averageWaitLabel = createStyledLabel();
         trafficJamLabel = createStyledLabel();
         roadTraversalTimeLabel = createStyledLabel();
+
         roadId = createStyledLabel();
         roadName = createStyledLabel();
         roadMaxSpeed = createStyledLabel();
         roadNumLanes = createStyledLabel();
         roadLength = createStyledLabel();
+
+        intersectionId = createStyledLabel();
+        intersectionName = createStyledLabel();
+        intersectionX = createStyledLabel();
+        intersectionY = createStyledLabel();
+        intersectionWidth = createStyledLabel();
+        intersectionHeight = createStyledLabel();
+
+        buildingLength = createStyledLabel();
+        buildingWidth = createStyledLabel();
 
         // Add labels to the statPanel
         statsPanel.add(options);
@@ -125,6 +141,14 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(roadMaxSpeed);
         statsPanel.add(roadNumLanes);
         statsPanel.add(roadLength);
+        statsPanel.add(intersectionId);
+        statsPanel.add(intersectionName);
+        statsPanel.add(intersectionX);
+        statsPanel.add(intersectionY);
+        statsPanel.add(intersectionWidth);
+        statsPanel.add(intersectionHeight);
+        statsPanel.add(buildingLength);
+        statsPanel.add(buildingWidth);
 
         // Add map edit buttons to statsPanel
         addRoadButton = new JButton("Add Road");
@@ -280,8 +304,16 @@ class StatisticsPanel extends JPanel {
      * @param selected the element selected
      */
     public void displaySelectedStats(Selectable selected) {
+        hideAllSpecificStats();
         if (selected instanceof Road) {
             Road road = (Road) selected;
+
+            roadId.setVisible(true);
+            roadName.setVisible(true);
+            roadMaxSpeed.setVisible(true);
+            roadNumLanes.setVisible(true);
+            roadLength.setVisible(true);
+            
             roadId.setText("Road id : " + road.getId());
             roadName.setText("Road name : " + road.getName());
             roadMaxSpeed.setText("Max speed : " + road.getMaxSpeed());
@@ -289,19 +321,64 @@ class StatisticsPanel extends JPanel {
             roadLength.setText("Road length in meters : " + road.getLength());
         } else if (selected instanceof Vehicles) {
             Vehicles v = (Vehicles) selected;
+
+            speed.setVisible(true);
+            width.setVisible(true);
+            traveledDistance.setVisible(true);
+
             speed.setText("Speed: " + v.getSpeed());
             width.setText("Width: " + v.getWidth());
             traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled());
         } else if (selected instanceof Intersection) {
             Intersection i = (Intersection) selected;
+
+            intersectionId.setVisible(true);
+            intersectionName.setVisible(true);
+            intersectionX.setVisible(true);
+            intersectionY.setVisible(true);
+            intersectionWidth.setVisible(true);
+            intersectionHeight.setVisible(true);
+
             intersectionId.setText("Intersection id: " + i.getId());
+            intersectionName.setText("Intersection name : " + i.getName());
+            intersectionX.setText("Intersection x coordinate : " + i.getX());
+            intersectionY.setText("Intersection y coordinate : " + i.getY());
+            intersectionWidth.setText("Intersection width : " + i.getWidth());
+            intersectionHeight.setText("Intersection height : " + i.getHeight());
         } else if (selected instanceof Buildings) {
             Buildings b = (Buildings) selected;
+
+            buildingWidth.setVisible(true);
+            buildingLength.setVisible(true);
+
             buildingWidth.setText("Building Width: " + b.getWidth());
             buildingLength.setText("Building Length: " + b.getLength());
         }
         revalidate();
         repaint();
+    }
+
+    private void hideAllSpecificStats() {
+        roadId.setVisible(false);
+        roadName.setVisible(false);
+        roadMaxSpeed.setVisible(false);
+        roadNumLanes.setVisible(false);
+        roadLength.setVisible(false);
+    
+        //speed.setVisible(false);
+        //width.setVisible(false);
+        //traveledDistance.setVisible(false);
+        //time_to_end.setVisible(false); 
+    
+        intersectionId.setVisible(false);
+        intersectionName.setVisible(false);
+        intersectionX.setVisible(false);
+        intersectionY.setVisible(false);
+        intersectionWidth.setVisible(false);
+        intersectionHeight.setVisible(false);
+    
+        buildingWidth.setVisible(false);
+        buildingLength.setVisible(false);
     }
 
     private void addRoad(){
