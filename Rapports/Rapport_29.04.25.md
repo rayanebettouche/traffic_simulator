@@ -14,3 +14,4 @@
 - Implémentation d'un autosave qui sauvegarde chaque seconde
 - Implémentation d'un graph qui permet de visualiser les données de la map (pas encore fonctionnel)
 - Implémentation des stats pour un élément sélectionné sur la map (véhicules, bâtiments, routes, intersections)
+- Refactorisation de `StatisticsPanel.java`
