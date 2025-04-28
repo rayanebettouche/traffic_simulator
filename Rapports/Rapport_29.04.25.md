@@ -5,6 +5,9 @@
 ### Rayane
 
 ### Roman
+- Debug de `Vehicles.java`
+- Modification de `Vehicles.java` 
+- Implementation de fonction de Debug dans `CityMap.java`
 
 ### Junyu
 
