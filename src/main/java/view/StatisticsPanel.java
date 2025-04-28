@@ -49,6 +49,8 @@ class StatisticsPanel extends JPanel {
     private JLabel speed;
     private JLabel traveledDistance;
     private JLabel time_to_end;
+    private JLabel maxSpeed;
+    private JLabel accelerationSpeed;
 
     private JLabel intersectionId;
     private JLabel intersectionName;
@@ -115,6 +117,12 @@ class StatisticsPanel extends JPanel {
         trafficJamLabel = createStyledLabel();
         roadTraversalTimeLabel = createStyledLabel();
 
+        speed = createStyledLabel();
+        traveledDistance = createStyledLabel();
+        width = createStyledLabel();
+        maxSpeed = createStyledLabel();
+        accelerationSpeed = createStyledLabel();
+
         roadId = createStyledLabel();
         roadName = createStyledLabel();
         roadMaxSpeed = createStyledLabel();
@@ -141,6 +149,11 @@ class StatisticsPanel extends JPanel {
         statsPanel.add(averageWaitLabel);
         statsPanel.add(trafficJamLabel);
         statsPanel.add(roadTraversalTimeLabel);
+        statsPanel.add(speed);
+        statsPanel.add(width);
+        statsPanel.add(traveledDistance);
+        statsPanel.add(maxSpeed);
+        statsPanel.add(accelerationSpeed);
         statsPanel.add(roadId);
         statsPanel.add(roadName);
         statsPanel.add(roadMaxSpeed);
@@ -332,6 +345,8 @@ class StatisticsPanel extends JPanel {
             speed.setText("Speed: " + v.getSpeed());
             width.setText("Width: " + v.getWidth());
             traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled());
+            maxSpeed.setText("Max Speed : " + v.getMaxSpeed());
+            accelerationSpeed.setText("Acceleration Speed : " + v.getAccelerationSpeed());
         } else if (selected instanceof Intersection) {
             Intersection i = (Intersection) selected;
 
