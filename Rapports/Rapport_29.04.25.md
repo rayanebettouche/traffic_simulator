@@ -10,7 +10,9 @@
 - Implementation de fonction de Debug dans `CityMap.java`
 
 ### Junyu
-
+- Debug de `Trafficlightview.java`
+- Adapte trafficlight pour le newmap
+- Modification de `selectoreditor.java`
 ### Wenxiang
 
 ### Nicolas
