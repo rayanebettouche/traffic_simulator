@@ -79,61 +79,60 @@ public class MapPanel extends JPanel {
     public void drawMap() {
 
         for (Road road : map.getRoads()) {
-            // System.out.println("the road has a traffic light " + road.getId());
+            // System.out.println("the road has a direction " + road.getDirection());
             // add trafficlight view
             if (road.hasTrafficLight()) {
-                TrafficLight endTL = road.getendTrafficLight();
-                if (endTL != null) {
-                    int numLights = endTL.getLights().size();
-                    TrafficLightView endTLView;
+                TrafficLight TL = road.getTrafficLight();
+                if (TL != null) {
+                    int numLights = TL.getLights().size();
+                    TrafficLightView TLView;
+                    TrafficLightView TLView2;
                     int tlWidth;
                     int tlHeight;
-                    int x, y;
+                    int x, y, x2, y2;
                     Intersection end = road.getEndIntersection();
-                    if (road.isHorizontal()) {
+                    if (road.getDirection() == Direction.EAST) {
                         tlWidth = 15 * numLights;
                         tlHeight = 10;
-                        endTLView = new TrafficLightView(endTL, true);
+                        TLView = new TrafficLightView(TL, true);
+                        TLView2 = new TrafficLightView(TL, true);
                         x = end.getX() - tlWidth - 15;
                         y = end.getY() - tlHeight;
-
-                    } else { // vertical
+                        x2 = x;
+                        y2 = y + end.getHeight() + tlHeight;
+                    } else if(road.getDirection() == Direction.NORTH){ // vertical
                         tlWidth = 10;
                         tlHeight = 15 * numLights;
-                        endTLView = new TrafficLightView(endTL, false);
+                        TLView = new TrafficLightView(TL, false);
+                        TLView2 = new TrafficLightView(TL, false);
+                        x = end.getX() - tlWidth;
+                        y = end.getY() + end.getHeight() + 15;
+                        x2 = x + end.getWidth() + tlWidth;
+                        y2 = y;
+                    }else if(road.getDirection() == Direction.SOUTH){
+                        tlWidth = 10;
+                        tlHeight = 15 * numLights;
+                        TLView = new TrafficLightView(TL, false);
+                        TLView2 = new TrafficLightView(TL, false);
                         x = end.getX() - tlWidth;
                         y = end.getY() - tlHeight;
-                    }
-                    endTLView.setBounds(x, y, tlWidth, tlHeight);
-                    add(endTLView);
-                    setComponentZOrder(endTLView, 0);
-                }
-                TrafficLight startTL = road.getStartTrafficLight();
-                if (startTL != null) {
-                    int numLights = startTL.getLights().size();
-                    TrafficLightView startTLView;
-                    int tlWidth;
-                    int tlHeight;
-                    int x, y;
-                    Intersection start = road.getStartIntersection();
-                    if (road.isHorizontal()) {
+                        x2 = x + end.getWidth() + tlWidth;
+                        y2 = y;
+                    }else{
                         tlWidth = 15 * numLights;
                         tlHeight = 10;
-                        startTLView = new TrafficLightView(startTL, true);
-                        x = start.getX() + start.getWidth() + 15;
-                        y = start.getY() + start.getHeight();
-
-                    } else { // vertical
-                        tlWidth = 10;
-                        tlHeight = 15 * numLights;
-                        startTLView = new TrafficLightView(startTL, false);
-                        x = start.getX() + start.getWidth();
-                        y = start.getY() + start.getHeight() + 15;
-
+                        TLView = new TrafficLightView(TL, true);
+                        TLView2 = new TrafficLightView(TL, true);
+                        x = end.getX() + end.getWidth() + 15;
+                        y = end.getY() - tlHeight;
+                        x2 = x;
+                        y2 = y + end.getHeight() + tlHeight;
                     }
-                    startTLView.setBounds(x, y, tlWidth, tlHeight);
-                    add(startTLView);
-                    setComponentZOrder(startTLView, 0);
+                    TLView.setBounds(x, y, tlWidth, tlHeight);
+                    TLView2.setBounds(x2, y2, tlWidth, tlHeight);
+                    add(TLView);
+                    add(TLView2);
+                    setComponentZOrder(TLView, 0);
                 }
 
             }
