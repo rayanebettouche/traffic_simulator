@@ -15,8 +15,9 @@ public class Intersection implements Selectable {
     private int x, y; // Coordinates of thes intersection on a 2D plane
     private int width;
     private int height;
-    private List<Road> incomingRoads; // List of roads leading into the intersection
-    private List<Road> outgoingRoads; // List of roads leading out of the intersection
+    private List<Road> roads;
+    private List<Lane> incomingLanes; // List of roads leading into the intersection
+    private List<Lane> outgoingLanes; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
     private TrafficlightManager trafficlightManager; // the trafficlightManager
 
@@ -37,8 +38,9 @@ public class Intersection implements Selectable {
         this.name = name;
         this.x = x;
         this.y = y;
-        this.incomingRoads = new ArrayList<>();
-        this.outgoingRoads = new ArrayList<>();
+        this.incomingLanes = new ArrayList<>();
+        this.outgoingLanes = new ArrayList<>();
+        this.roads = new ArrayList<>();
         this.waitingcar = new ArrayList<>();
     }
 
@@ -50,11 +52,12 @@ public class Intersection implements Selectable {
      * @param incomingRoads List of incoming roads.
      * @param outgoingRoads List of outgoing roads.
      */
-    public Intersection(int id, String name, List<Road> incomingRoads, List<Road> outgoingRoads) {
+    public Intersection(int id, String name, List<Lane> incomingRoads, List<Lane> outgoingRoads, List<Road> roads) {
         this.id = id;
         this.name = name;
-        this.incomingRoads = incomingRoads;
-        this.outgoingRoads = outgoingRoads;
+        this.incomingLanes = incomingLanes;
+        this.outgoingLanes = outgoingLanes;
+        this.roads = roads;
     }
 
     public Intersection(int id, String name, int x, int y, int width, int height) {
@@ -129,8 +132,8 @@ public class Intersection implements Selectable {
      * 
      * @return A list of incoming roads.
      */
-    public List<Road> getIncomingRoads() {
-        return incomingRoads;
+    public List<Lane> getIncomingRoads() {
+        return incomingLanes;
     }
 
     /**
@@ -138,8 +141,8 @@ public class Intersection implements Selectable {
      * 
      * @return A list of outgoing roads.
      */
-    public List<Road> getOutgoingRoads() {
-        return outgoingRoads;
+    public List<Lane> getOutgoingRoads() {
+        return outgoingLanes;
     }
 
     /**
@@ -147,8 +150,8 @@ public class Intersection implements Selectable {
      * 
      * @param road The road leading into the intersection.
      */
-    public void addIncomingRoad(Road road) {
-        incomingRoads.add(road);
+    public void addIncomingLanes(Lane lane) {
+        incomingLanes.add(lane);
     }
 
     /**
@@ -156,8 +159,8 @@ public class Intersection implements Selectable {
      * 
      * @param road The road leading out of the intersection.
      */
-    public void addOutgoingRoad(Road road) {
-        outgoingRoads.add(road);
+    public void addOutgoingRoad(Lane lane) {
+        outgoingLanes.add(lane);
 
     }
 
@@ -273,4 +276,13 @@ public class Intersection implements Selectable {
     public java.awt.Point getCenter() {
         return new java.awt.Point(x + width, y + height);
     }
+
+    public List<Road> getRoads() {
+        return roads;
+    }
+
+    public void setRoads(List<Road> roads) {
+        this.roads = roads;
+    }
+
 }
