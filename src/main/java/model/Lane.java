@@ -29,6 +29,7 @@ public class Lane {
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
+        
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
 

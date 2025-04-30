@@ -28,7 +28,6 @@ public class Road implements Selectable {
     private TrafficLight trafficLight; // Indicates the Traffic light at the start of the road
     private double length; // Length of the road in meters
     private ArrayList<Lane> lanes;// lanes
-
     private boolean selected = false; // is the road selected with the mouse
 
     /**
@@ -56,12 +55,12 @@ public class Road implements Selectable {
         this.length = startIntersection.distanceTo(endIntersection);
         lanes = new ArrayList<>();
         this.numLanes = numLanes;
-        segmentize();
+        createLane();
         this.trafficLight = trafficLight;
 
     }
 
-    public void segmentize() {
+    public void createLane() {
         if (lanes == null)
             return;
         for (int i = 1; i <= numLanes; i++) {
@@ -239,6 +238,10 @@ public class Road implements Selectable {
 
     public ArrayList<Lane> getLanes() {
         return lanes;
+    }
+
+    public void addLane(Lane lane) {
+        lanes.add(lane);
     }
 
     public void setLanes(ArrayList<Lane> lanes) {
