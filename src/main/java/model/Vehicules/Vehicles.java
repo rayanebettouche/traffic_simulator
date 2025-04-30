@@ -265,7 +265,7 @@ public abstract class Vehicles implements Selectable {
             }
         }
         if (targetIntersection != null) {
-            List<Lane> pathToTarget = dijkstra(currentRoad.getEndIntersection(), targetIntersection);
+            List<Lane> pathToTarget = dijkstra(currentRoad.getEndIntersection(), targetIntersection, intersectionPool);
             pathToTarget.add(0, currentLane);
             this.path = new Path(currentRoad.getStartIntersection(), targetIntersection, pathToTarget);
             this.reachedTarget = false;
@@ -274,6 +274,15 @@ public abstract class Vehicles implements Selectable {
                 // pas de chemin
             }
         }
+    }
+
+    protected static Path getShortestPath(Intersection start, Intersection end, List<Intersection> intersectionPool) {
+        if (end == null && start == null){
+            return null;
+        }
+        List<Lane> pathToTarget = dijkstra(start, end, intersectionPool);
+        Path path = new Path(start, end, pathToTarget);
+        return path;
     }
 
     private void printPath(Path p) {
@@ -300,7 +309,7 @@ public abstract class Vehicles implements Selectable {
         }
     }
 
-    private List<Lane> dijkstra(Intersection start, Intersection end) {
+    public static List<Lane> dijkstra(Intersection start, Intersection end, List<Intersection> intersectionPool) {
         Map<Intersection, Lane> prevRoadMap = new HashMap<>();
         Map<Intersection, Integer> distances = new HashMap<>();
         PriorityQueue<Intersection> queue = new PriorityQueue<>(Comparator.comparingInt(distances::get));
