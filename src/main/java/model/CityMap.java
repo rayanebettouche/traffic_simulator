@@ -29,9 +29,6 @@ public class CityMap {
 
     private int height;
 
-
-
-
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
@@ -155,7 +152,6 @@ public class CityMap {
         return roads;
     }
 
-    
     public List<Residences> getResidences() {
         return residences;
     }
@@ -228,23 +224,20 @@ public class CityMap {
         intersections.addAll(List.of(i1, i2, i3, i4));
         roads.addAll(List.of(r1, r2, r3, r4));
 
-
-		Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
-		Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
-		Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
-		vehicles.add(sport);
-		vehicles.add(truck);
-		vehicles.add(car);
-		r1.getLanes().get(0).getVehicles().add(car);
-		r2.getLanes().get(0).getVehicles().add(truck);
-		r3.getLanes().get(0).getVehicles().add(sport);
+        Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
+        Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
+        Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
+        vehicles.add(sport);
+        vehicles.add(truck);
+        vehicles.add(car);
+        r1.getLanes().get(0).getVehicles().add(car);
+        r2.getLanes().get(0).getVehicles().add(truck);
+        r3.getLanes().get(0).getVehicles().add(sport);
     }
 
-
     void generate_Intersections_and_Roads(int width, int height) {
+        Random random = new Random();
         int id = 0;
-        int level_hor = 0;
-        int level_ver = 0;
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
         ArrayList<Rectangle> horizontal_roads = generate_Y_positions(width, height);
@@ -252,6 +245,7 @@ public class CityMap {
         Intersection lastIntersection = null;
         for (Rectangle rect : horizontal_roads) {
             int numlanes = (int) rect.getHeight() / Lane.LANE_WIDTH;
+            int numdirectLanes = random.nextInt(numlanes);
             lastIntersection = null;
             for (Rectangle rect2 : vertical_roads) {
                 if (rect.intersects(rect2)) {
@@ -260,46 +254,36 @@ public class CityMap {
                             intersection.y, (int) intersection.getWidth(), (int) intersection.getHeight());
                     intersections.add(intersection2);
                     if (lastIntersection != null) {
-                        if (level_hor % 2 == 0) {
-                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                    new TrafficLight());
-                            roads.add(road);
-
-                        } else {
-                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
-                                    new TrafficLight());
-                            roads.add(road);
-                        }
+                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                numdirectLanes, new TrafficLight());
+                        roads.add(road);
                     }
                     lastIntersection = intersection2;
                     id++;
                 }
             }
-            level_hor++;
+
         }
         for (Rectangle rect : vertical_roads) {
             int numlanes = (int) rect.getWidth() / Lane.LANE_WIDTH;
             lastIntersection = null;
+            int numdirectLanes = random.nextInt(numlanes);
             for (Rectangle rect2 : horizontal_roads) {
                 if (rect.intersects(rect2)) {
                     Rectangle intersection = rect.intersection(rect2);
                     Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
                     if (lastIntersection != null) {
-                        if (level_ver % 2 == 1) {
-                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                    new TrafficLight());
-                            roads.add(road);
-                        } else {
-                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
-                                    new TrafficLight());
-                            roads.add(road);
-                        }
+                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                numdirectLanes,
+                                new TrafficLight());
+                        roads.add(road);
+                        roads.add(road);
                     }
                     lastIntersection = intersection2;
                     id++;
                 }
+
             }
-            level_ver++;
         }
     }
 
@@ -357,18 +341,18 @@ public class CityMap {
             intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
             intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
         }
-        
+
         for (Road road : roads) {
             // get all the direction of the road
             Set<Direction> laneDirections = new HashSet<>();
             for (Lane lane : road.getLanes()) {
                 laneDirections.add(lane.getDirection());
             }
-    
+
             TrafficLight tl = null;
-    
+
             tl = road.buildTrafficLights(road.getEndIntersection());
-            
+
             road.setTrafficLights(tl);
         }
     }
@@ -438,12 +422,12 @@ public class CityMap {
         genreate_buildings(get_FreeArea(width, height));
         randomise_city();
         // clean_city();
-		//generate_testMap();
+        // generate_testMap();
         generate_Vehicles();
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
         launch_city();
-      
+
         trafficlightManagers = new ArrayList<>();
         for (Intersection inter : intersections) {
             TrafficlightManager manager = new TrafficlightManager(inter);

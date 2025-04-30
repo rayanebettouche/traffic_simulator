@@ -10,11 +10,12 @@ import model.Vehicules.SportCar;
 import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Direction;
+import utils.Direction.DIRECTION;
 
 public class Lane {
     private Road road;
     private ArrayList<Vehicles> vehicles;
-    private Direction direction;
+    private DIRECTION direction;
     private int length;
     public static int LANE_WIDTH = 75;
     private String directionpath;
@@ -170,11 +171,11 @@ public class Lane {
         this.vehicles = vehicles;
     }
 
-    public Direction getDirection() {
+    public DIRECTION getDirection() {
         return direction;
     }
 
-    public void setDirection(Direction direction) {
+    public void setDirection(DIRECTION direction) {
         this.direction = direction;
     }
 
@@ -198,7 +199,7 @@ public class Lane {
         if (road.isVertical()) {
             return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.EAST) {
+            if (road.getDirection() == DIRECTION.EAST) {
                 return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
             } else {
                 return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
@@ -210,7 +211,7 @@ public class Lane {
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.SOUTH) {
+            if (road.getDirection() == DIRECTION.SOUTH) {
                 return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
             } else {
                 return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
