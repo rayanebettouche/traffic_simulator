@@ -210,30 +210,32 @@ public class CityMap {
         return X_positions;
     }
 
-    void generate_testMap() {
-
-        Intersection i1 = new Intersection(1, "intersection1", 0, 0);
-        Intersection i2 = new Intersection(2, "intersection2", 600, 0);
-        Intersection i3 = new Intersection(3, "intersection3", 600, 600);
-        Intersection i4 = new Intersection(4, "intersection4", 0, 600);
-        Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
-        Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
-        Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
-        Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
-
-        intersections.addAll(List.of(i1, i2, i3, i4));
-        roads.addAll(List.of(r1, r2, r3, r4));
-
-        Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
-        Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
-        Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
-        vehicles.add(sport);
-        vehicles.add(truck);
-        vehicles.add(car);
-        r1.getLanes().get(0).getVehicles().add(car);
-        r2.getLanes().get(0).getVehicles().add(truck);
-        r3.getLanes().get(0).getVehicles().add(sport);
-    }
+    /*
+     * void generate_testMap() {
+     * 
+     * Intersection i1 = new Intersection(1, "intersection1", 0, 0);
+     * Intersection i2 = new Intersection(2, "intersection2", 600, 0);
+     * Intersection i3 = new Intersection(3, "intersection3", 600, 600);
+     * Intersection i4 = new Intersection(4, "intersection4", 0, 600);
+     * Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
+     * Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
+     * Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
+     * Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
+     * 
+     * intersections.addAll(List.of(i1, i2, i3, i4));
+     * roads.addAll(List.of(r1, r2, r3, r4));
+     * 
+     * Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
+     * Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
+     * Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
+     * vehicles.add(sport);
+     * vehicles.add(truck);
+     * vehicles.add(car);
+     * r1.getLanes().get(0).getVehicles().add(car);
+     * r2.getLanes().get(0).getVehicles().add(truck);
+     * r3.getLanes().get(0).getVehicles().add(sport);
+     * }
+     */
 
     void generate_Intersections_and_Roads(int width, int height) {
         Random random = new Random();
@@ -331,16 +333,18 @@ public class CityMap {
                 } else if (road.isVertical()) {
                     residences.add(new Garden(road.getX(), road.getY(), road.getWidth(), road.getLength()));
                 }
-                road.getStartIntersection().getOutgoingRoads().remove(road);
-                road.getEndIntersection().getIncomingRoads().remove(road);
+                road.getStartIntersection().Remove(road);
+                road.getEndIntersection().Remove(road);
 
             }
         }
 
-        for (Intersection intersection : intersections) {
-            intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
-            intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
-        }
+        /*
+         * for (Intersection intersection : intersections) {
+         * intersection.getIncomingRoads().removeIf(r -> !roads.contains(r));
+         * intersection.getOutgoingRoads().removeIf(r -> !roads.contains(r));
+         * }
+         */
 
         for (Road road : roads) {
             // get all the direction of the road

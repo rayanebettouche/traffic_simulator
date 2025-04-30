@@ -7,7 +7,6 @@ import java.util.HashSet;
 import utils.Direction;
 import utils.Direction;
 
-
 import java.util.List;
 import java.util.Set;
 import javax.swing.DropMode;
@@ -56,19 +55,18 @@ public class Road implements Selectable {
         lanes = new ArrayList<>();
         this.numLanes = numLanes;
         this.directLanes = directLanes;
-        segmentize();
+        createLane();
         this.trafficLight = trafficLight;
-
     }
 
-    public void segmentize() {
+    public void createLane() {
         if (lanes == null)
             return;
-        for (int i = 0; i < directLanes; i++) {
+        for (int i = 1; i <=directLanes; i++) {
             Lane lane = new Lane(this, i, startIntersection, endIntersection);
             lanes.add(lane);
         }
-        for (int i = directLanes; i < numLanes; i++) {
+        for (int i = directLanes+1; i <= numLanes; i++) {
             Lane lane = new Lane(this, i, endIntersection, startIntersection);
            
             lanes.add(lane);
@@ -165,21 +163,6 @@ public class Road implements Selectable {
         this.trafficLight = tl;
     }
 
-    /**
-     * Gets the Direction of the road.
-     * 
-     * @return le Direction de road
-     */
-    public Direction getDirection() {
-        int deltaX = endIntersection.getX() - startIntersection.getX();
-        int deltaY = endIntersection.getY() - startIntersection.getY();
-        if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            return deltaX > 0 ? Direction.EAST : Direction.WEST;
-        } else {
-            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
-        }
-    }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -188,6 +171,19 @@ public class Road implements Selectable {
             return false;
         Road road = (Road) obj;
         return road.id == id;
+    }
+
+    public List<Lane> getOtherLanes(Lane lane) {
+        List<Lane> otherLanes = new ArrayList<>();
+        for (Lane l : lanes) {
+            if (l.equals(lane)) {
+                continue;
+            }
+            if (lane.getDirection() == l.getDirection()) {
+                otherLanes.add(l);
+            }
+        }
+        return otherLanes;
     }
 
     /**
@@ -241,6 +237,10 @@ public class Road implements Selectable {
 
     public ArrayList<Lane> getLanes() {
         return lanes;
+    }
+
+    public void addLane(Lane lane) {
+        lanes.add(lane);
     }
 
     public void setLanes(ArrayList<Lane> lanes) {

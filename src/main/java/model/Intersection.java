@@ -91,6 +91,13 @@ public class Intersection implements Selectable {
         return 0;
     }
 
+    void Remove(Road road) {
+        for (Lane lane : road.getLanes()) {
+            if (!incomingLanes.remove(lane))
+                outgoingLanes.remove(lane);
+        }
+    }
+
     /**
      * Gets the y-coordinate of the intersection.
      * 
@@ -132,7 +139,7 @@ public class Intersection implements Selectable {
      * 
      * @return A list of incoming roads.
      */
-    public List<Lane> getIncomingRoads() {
+    public List<Lane> getIncomingLanes() {
         return incomingLanes;
     }
 
@@ -141,7 +148,7 @@ public class Intersection implements Selectable {
      * 
      * @return A list of outgoing roads.
      */
-    public List<Lane> getOutgoingRoads() {
+    public List<Lane> getOutgoingLanes() {
         return outgoingLanes;
     }
 
@@ -150,7 +157,7 @@ public class Intersection implements Selectable {
      * 
      * @param road The road leading into the intersection.
      */
-    public void addIncomingLanes(Lane lane) {
+    public void addIncomingLane(Lane lane) {
         incomingLanes.add(lane);
     }
 
@@ -159,7 +166,7 @@ public class Intersection implements Selectable {
      * 
      * @param road The road leading out of the intersection.
      */
-    public void addOutgoingRoad(Lane lane) {
+    public void addOutgoingLane(Lane lane) {
         outgoingLanes.add(lane);
 
     }
