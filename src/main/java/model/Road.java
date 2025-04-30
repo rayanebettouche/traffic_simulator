@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import utils.Direction;
-import utils.Direction.Direction;
 import utils.Direction;
 
 

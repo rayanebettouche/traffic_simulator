@@ -15,7 +15,7 @@ import utils.Direction.DIRECTION;
 public class Lane {
     private Road road;
     private ArrayList<Vehicles> vehicles;
-    private DIRECTION direction;
+    private Direction direction;
     private int length;
     public static int LANE_WIDTH = 75;
     private String directionpath;
@@ -23,7 +23,6 @@ public class Lane {
 
     private Intersection startIntersection; // Starting intersection of the lane
     private Intersection endIntersection; // Ending intersection of the lane
-
 
     public Lane(Road road, int id, Intersection startIntersection, Intersection endIntersection) {
         this.road = road;
@@ -46,7 +45,7 @@ public class Lane {
         } else {
             counter = getY();
         }
-        while (counter <= length-150) {
+        while (counter <= length - 150) {
             int rand = random.nextInt(0, 1000);
             if (rand < 500) {
                 if (road.isVertical()) {
@@ -139,11 +138,11 @@ public class Lane {
         }
     }
 
-    public Intersection getStartIntersection(){
+    public Intersection getStartIntersection() {
         return startIntersection;
     }
 
-    public Intersection getEndIntersection(){
+    public Intersection getEndIntersection() {
         return endIntersection;
     }
 
