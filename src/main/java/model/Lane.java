@@ -19,11 +19,19 @@ public class Lane {
     public static int LANE_WIDTH = 75;
     private String directionpath;
     private int id;
-    public Lane(Road road, int id) {
+
+    private Intersection startIntersection; // Starting intersection of the lane
+    private Intersection endIntersection; // Ending intersection of the lane
+
+
+    public Lane(Road road, int id, Intersection startIntersection, Intersection endIntersection) {
         this.road = road;
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
+        this.startIntersection = startIntersection;
+        this.endIntersection = endIntersection;
+
         direction();
         generate_Vehicles();
 
@@ -109,7 +117,6 @@ public class Lane {
                 }
             }
             counter += 10;
-
         }
     }
 
@@ -129,7 +136,14 @@ public class Lane {
                 break;
 
         }
+    }
 
+    public Intersection getStartIntersection(){
+        return startIntersection;
+    }
+
+    public Intersection getEndIntersection(){
+        return endIntersection;
     }
 
     public Road getRoad() {
