@@ -57,7 +57,6 @@ public class Road implements Selectable {
         this.numLanes = numLanes;
         createLane();
         this.trafficLight = trafficLight;
-
     }
 
     public void createLane() {
