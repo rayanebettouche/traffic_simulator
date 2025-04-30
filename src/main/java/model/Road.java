@@ -159,22 +159,6 @@ public class Road implements Selectable {
         this.trafficLight = tl;
     }
 
-    /**
-     * Gets the direction of the road.
-     * 
-     * @return le direction de road 
-     */
-    public Direction getDirection() {
-        int deltaX = endIntersection.getX() - startIntersection.getX();
-        int deltaY = endIntersection.getY() - startIntersection.getY();
-        
-        if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            return deltaX > 0 ? Direction.EAST : Direction.WEST;
-        } else {
-            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
-        }
-    }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -185,6 +169,19 @@ public class Road implements Selectable {
         return road.id == id;
     }
 
+
+    public List<Lane> getOtherLanes(Lane lane){
+        List<Lane> otherLanes = new ArrayList<>();
+        for (Lane l: lanes){
+            if (l.equals(lane)){
+                continue;
+            }
+            if (lane.getDirection() == l.getDirection()){
+                otherLanes.add(l);
+            }
+        }
+        return otherLanes;
+    }
   
 
     /**

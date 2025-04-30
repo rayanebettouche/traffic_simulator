@@ -38,11 +38,15 @@ public class Path {
         return path;
     }
 
-    public Lane getActualRoad() {
+    public Lane getActualLane() {
         if (actualPathIndex < path.size()) {
             return path.get(actualPathIndex);
         }
         return null;
+    }
+
+    public void changeActualLane(Lane lane){
+        path.set(actualPathIndex, lane);
     }
 
     public Lane getNextLane() {

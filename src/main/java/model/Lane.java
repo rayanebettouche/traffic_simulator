@@ -29,7 +29,7 @@ public class Lane {
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
-        
+
         this.startIntersection = startIntersection;
         this.endIntersection = endIntersection;
 
@@ -37,6 +37,7 @@ public class Lane {
         generate_Vehicles();
 
     }
+    
 
     public void generate_Vehicles() {
         int counter = 0;
@@ -122,7 +123,7 @@ public class Lane {
     }
 
     public void direction() {
-        switch (road.getDirection()) {
+        switch (getDirection()) {
             case NORTH:
                 directionpath = "/UpArrow.png";
                 break;
@@ -171,12 +172,20 @@ public class Lane {
         this.vehicles = vehicles;
     }
 
+    /**
+     * Gets the direction of the lane.
+     * 
+     * @return le direction de lane 
+     */
     public Direction getDirection() {
-        return direction;
-    }
-
-    public void setDirection(Direction direction) {
-        this.direction = direction;
+        int deltaX = endIntersection.getX() - startIntersection.getX();
+        int deltaY = endIntersection.getY() - startIntersection.getY();
+        
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            return deltaX > 0 ? Direction.EAST : Direction.WEST;
+        } else {
+            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
+        }
     }
 
     public int getId() {
@@ -199,10 +208,10 @@ public class Lane {
         if (road.isVertical()) {
             return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.EAST) {
-                return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
+            if (getDirection() == Direction.EAST) {
+                return getStartIntersection().getX() + getStartIntersection().getWidth();
             } else {
-                return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
+                return getEndIntersection().getX() + getEndIntersection().getWidth();
             }
         }
     }
@@ -211,10 +220,10 @@ public class Lane {
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.SOUTH) {
-                return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
+            if (getDirection() == Direction.SOUTH) {
+                return getStartIntersection().getY() + getStartIntersection().getHeight();
             } else {
-                return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
+                return getEndIntersection().getY() + getEndIntersection().getHeight();
             }
         }
     }
