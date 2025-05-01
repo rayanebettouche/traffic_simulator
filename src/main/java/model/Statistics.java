@@ -69,7 +69,7 @@ public class Statistics {
         this.roadTraversalTimes = new HashMap<>();
         this.roadTrafficJam = new ArrayList<>();
         this.trafficOverTime = new ArrayList<>();
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < 50; i++) {
             trafficOverTime.add(5 + random.nextInt(20)); 
         }
     }

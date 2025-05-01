@@ -5,6 +5,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.List;
+import java.util.Random;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -283,8 +284,12 @@ public class StatisticsPanel extends JPanel {
     private void showTrafficGraph() {
         List<Integer> trafficData = statistics.getTrafficOverTime();
         JFrame graphFrame = new JFrame("Traffic Graph");
+        GraphPanel graphPanel = new GraphPanel(trafficData);
+        for (int i = 0; i<trafficData.size(); i++){
+            graphPanel.addDataPoint(trafficData.get(i));
+        }
         graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        graphFrame.getContentPane().add(new GraphPanel(trafficData));
+        graphFrame.getContentPane().add(graphPanel);
         graphFrame.pack();
         graphFrame.setLocationRelativeTo(this);
         graphFrame.setVisible(true);

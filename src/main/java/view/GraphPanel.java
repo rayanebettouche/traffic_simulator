@@ -2,7 +2,9 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * A JPanel that draws a graph based on a list of integer data points
@@ -10,6 +12,8 @@ import java.util.List;
  */
 public class GraphPanel extends JPanel {
     private List<Integer> data; // List of data points
+    private int totalPointsAdded = 0;
+    private Timer updateTimer;
 
     /**
      * Constructs a GraphPanel with the provided data points
@@ -20,6 +24,7 @@ public class GraphPanel extends JPanel {
         this.data = data;
         setPreferredSize(new Dimension(400, 300));
         setBackground(Color.WHITE);
+        startAutoUpdate(); // starts dynamic update
     }
 
     /**
@@ -32,13 +37,17 @@ public class GraphPanel extends JPanel {
         super.paintComponent(g);
         if (data == null || data.isEmpty()) return;
 
+        List<Integer> visibleData = data.size() > 20
+            ? data.subList(data.size() - 20, data.size())
+            : data;
+
         Graphics2D g2 = (Graphics2D) g;
         int w = getWidth();
         int h = getHeight();
         int margin = 40;
 
-        int maxVal = data.stream().max(Integer::compareTo).orElse(1);
-        int stepX = (w - 2 * margin) / Math.max(data.size() - 1, 1);
+        int maxVal = visibleData.stream().max(Integer::compareTo).orElse(1);
+        int stepX = (w - 2 * margin) / Math.max(visibleData.size() - 1, 1);
 
         // Draw X and Y axis
         g2.setColor(Color.BLACK);
@@ -53,12 +62,12 @@ public class GraphPanel extends JPanel {
 
         // Draw ticks on X-axis
         g2.setFont(new Font("Arial", Font.PLAIN, 10));
-        for (int i = 0; i < data.size(); i++) {
+        int startSecond = Math.max(totalPointsAdded - visibleData.size() + 1, 1);
+        for (int i = 0; i < visibleData.size(); i++) {
             int x = margin + i * stepX;
-            g2.drawLine(x, h - margin, x, h - margin + 5); // small vertical ticks
-            g2.drawString(String.valueOf(i), x - 5, h - margin + 20);
+            g2.drawLine(x, h - margin, x, h - margin + 5);
+            g2.drawString(String.valueOf(startSecond + i), x - 5, h - margin + 20);
         }
-
         // Draw ticks on Y-axis
         int numYTicks = 5;
         for (int i = 0; i <= numYTicks; i++) {
@@ -68,18 +77,49 @@ public class GraphPanel extends JPanel {
             g2.drawString(String.valueOf(value), 5, y + 5);
         }     
 
-        // Draw the line graph
+        // Draw the line graph with points
         g2.setColor(Color.BLUE);
-        for (int i = 0; i < data.size() - 1; i++) {
+        for (int i = 0; i < visibleData.size() - 1; i++) {
             int x1 = margin + i * stepX;
-            int y1 = h - margin - (data.get(i) * (h - 2 * margin) / maxVal);
+            int y1 = h - margin - (visibleData.get(i) * (h - 2 * margin) / maxVal);
             int x2 = margin + (i + 1) * stepX;
-            int y2 = h - margin - (data.get(i + 1) * (h - 2 * margin) / maxVal);
+            int y2 = h - margin - (visibleData.get(i + 1) * (h - 2 * margin) / maxVal);
             g2.drawLine(x1, y1, x2, y2);
 
-            // Draw points
             g2.fillOval(x1 - 3, y1 - 3, 6, 6);
             g2.fillOval(x2 - 3, y2 - 3, 6, 6);
+        }
+    }
+
+    /**
+     * Adds a new data point to the graph
+     * If there are more than 20 values, removes the oldest
+     *
+     * @param value the new integer value to add
+     */
+    public void addDataPoint(int value) {
+        data.add(value);
+        totalPointsAdded++;
+        if (data.size() > 20) {
+            data.remove(0); // remove the oldest value
+        }
+        repaint(); // redraw the graph with updated data
+    }
+
+    /**
+     * Starts a timer that adds a new random data point every second
+     */
+    private void startAutoUpdate() {
+        updateTimer = new Timer(1000, e -> {
+            int newValue = new Random().nextInt(100);
+            addDataPoint(newValue);
+        });
+        updateTimer.start();
+    }
+
+    public void stopAutoUpdate() {
+        if (updateTimer != null && updateTimer.isRunning()) {
+            updateTimer.stop();
         }
     }
 }
