@@ -1,6 +1,7 @@
 package model.map;
 
 import java.util.*;
+import model.vehicle.Vehicle;
 
 public class Lane {
     private Intersection from;
