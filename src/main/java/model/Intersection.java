@@ -292,4 +292,14 @@ public class Intersection implements Selectable {
         this.roads = roads;
     }
 
+    public ArrayList<Road> getOtherRoads(Road road) {
+        ArrayList<Road> result = new ArrayList<>();
+        if (roads.contains(road)) {
+            for (Road r : roads) {
+                if (r != road)
+                    result.add(r);
+            }
+        }
+        return result;
+    }
 }

@@ -346,7 +346,7 @@ public class CityMap {
          * }
          */
 
-        for (Road road : roads) {
+       /*  for (Road road : roads) {
             // get all the direction of the road
             Set<Direction> laneDirections = new HashSet<>();
             for (Lane lane : road.getLanes()) {
@@ -355,10 +355,10 @@ public class CityMap {
 
             TrafficLight tl = null;
 
-            tl = road.buildTrafficLights(road.getEndIntersection());
-
+            tle = road.buildTrafficLights(road.getEndIntersection());
+            tls
             road.setTrafficLights(tl);
-        }
+        }*/
     }
 
     Intersection get_Random_Intersection() {

@@ -11,7 +11,7 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Direction;
 
-public class Lane {
+public class Lane implements Selectable {
     private Road road;
     private ArrayList<Vehicles> vehicles;
     private Direction direction;
@@ -21,6 +21,7 @@ public class Lane {
     private int id;
     private Intersection startIntersection; // Starting intersection of the lane
     private Intersection endIntersection; // Ending intersection of the lane
+    private boolean selected;
 
     public Lane(Road road, int id, Intersection startIntersection, Intersection endIntersection) {
         this.road = road;
@@ -31,9 +32,12 @@ public class Lane {
         this.endIntersection = endIntersection;
         startIntersection.addOutgoingLane(this);
         endIntersection.addIncomingLane(this);
-        direction();
         this.direction = getInitialDirection();
+        direction();
+       
+        
         generate_Vehicles();
+        selected = false;
 
     }
 
@@ -255,6 +259,22 @@ public class Lane {
         }
         return new java.awt.Point(x, y);
 
+    }
+
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    @Override
+    public boolean isSelected() {
+
+        return selected;
     }
 
 }
