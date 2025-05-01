@@ -1,7 +1,8 @@
 package model.map;
 
 import java.util.*;
-import traffic.TrafficLightManager;
+
+import model.traffic.TrafficLightManager;
 
 public class Intersection {
     private Map<Direction, LaneGroup> incoming = new EnumMap<>(Direction.class);

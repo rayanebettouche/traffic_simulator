@@ -1,4 +1,4 @@
-package traffic;
+package model.traffic;
 
 public class TrafficLightManager {
 
