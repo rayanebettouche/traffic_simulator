@@ -36,7 +36,7 @@ public class Lane implements Selectable {
         direction();
        
         
-        generate_Vehicles();
+        //generate_Vehicles();
         selected = false;
 
     }

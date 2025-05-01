@@ -210,32 +210,40 @@ public class CityMap {
         return X_positions;
     }
 
-    /*
-     * void generate_testMap() {
-     * 
-     * Intersection i1 = new Intersection(1, "intersection1", 0, 0);
-     * Intersection i2 = new Intersection(2, "intersection2", 600, 0);
-     * Intersection i3 = new Intersection(3, "intersection3", 600, 600);
-     * Intersection i4 = new Intersection(4, "intersection4", 0, 600);
-     * Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
-     * Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
-     * Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
-     * Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
-     * 
-     * intersections.addAll(List.of(i1, i2, i3, i4));
-     * roads.addAll(List.of(r1, r2, r3, r4));
-     * 
-     * Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
-     * Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
-     * Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
-     * vehicles.add(sport);
-     * vehicles.add(truck);
-     * vehicles.add(car);
-     * r1.getLanes().get(0).getVehicles().add(car);
-     * r2.getLanes().get(0).getVehicles().add(truck);
-     * r3.getLanes().get(0).getVehicles().add(sport);
-     * }
-     */
+    void generate_testMap() {
+
+        Intersection i1 = new Intersection(1, "intersection1", 0, 0, 150, 150);
+        Intersection i2 = new Intersection(2, "intersection2", 600, 0, 150, 150);
+        Intersection i3 = new Intersection(3, "intersection3", 600, 600, 150, 150);
+        Intersection i4 = new Intersection(4, "intersection4", 0, 600, 150, 150);
+        Road r1 = new Road(1, "road1", i1, i2, 50, 2, 1,null);
+        Road r2 = new Road(2, "road2", i2, i3, 60, 2, 1,null);
+        Road r3 = new Road(3, "road3", i3, i4, 30, 2, 1,null);
+        Road r4 = new Road(4, "road4", i4, i1, 50, 2, 1,null);
+
+        intersections.addAll(List.of(i1, i2, i3, i4));
+        roads.addAll(List.of(r1, r2, r3, r4));
+
+        Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
+        Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
+        Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
+        vehicles.add(sport);
+        vehicles.add(truck);
+        vehicles.add(car);
+        r1.getLanes().get(0).getVehicles().add(car);
+        r2.getLanes().get(0).getVehicles().add(truck);
+        r3.getLanes().get(0).getVehicles().add(sport);
+
+        Vehicles car2  = new Car(0, 0, r1.getLanes().get(1), r1);
+        Vehicles truck2 = new Truck(600, 0, r2.getLanes().get(1), r2);
+        Vehicles sport2 = new SportCar(600, 600, r3.getLanes().get(1), r3);
+        vehicles.add(sport2);
+        vehicles.add(truck2);
+        vehicles.add(car2);
+        r1.getLanes().get(0).getVehicles().add(car2);
+        r2.getLanes().get(0).getVehicles().add(truck2);
+        r3.getLanes().get(0).getVehicles().add(sport2);
+    }
 
     void generate_Intersections_and_Roads(int width, int height) {
         Random random = new Random();
@@ -346,19 +354,21 @@ public class CityMap {
          * }
          */
 
-       /*  for (Road road : roads) {
-            // get all the direction of the road
-            Set<Direction> laneDirections = new HashSet<>();
-            for (Lane lane : road.getLanes()) {
-                laneDirections.add(lane.getDirection());
-            }
-
-            TrafficLight tl = null;
-
-            tle = road.buildTrafficLights(road.getEndIntersection());
-            tls
-            road.setTrafficLights(tl);
-        }*/
+        /*
+         * for (Road road : roads) {
+         * // get all the direction of the road
+         * Set<Direction> laneDirections = new HashSet<>();
+         * for (Lane lane : road.getLanes()) {
+         * laneDirections.add(lane.getDirection());
+         * }
+         * 
+         * TrafficLight tl = null;
+         * 
+         * tle = road.buildTrafficLights(road.getEndIntersection());
+         * tls
+         * road.setTrafficLights(tl);
+         * }
+         */
     }
 
     Intersection get_Random_Intersection() {
@@ -422,12 +432,12 @@ public class CityMap {
     public void genearte_city(int width, int height) {
         this.width = width;
         this.height = height;
-        generate_Intersections_and_Roads(width, height);
-        genreate_buildings(get_FreeArea(width, height));
-        randomise_city();
+        // generate_Intersections_and_Roads(width, height);
+        // genreate_buildings(get_FreeArea(width, height));
+        // randomise_city();
         // clean_city();
-        // generate_testMap();
-        generate_Vehicles();
+        generate_testMap();
+        //generate_Vehicles();
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
         launch_city();

@@ -244,10 +244,12 @@ public class MapPanel extends JPanel {
                             (int) (20 * zoom_factor), this);
 
                     for (Vehicles vehicles : lane.getVehicles()) {
+                        int yLane = (lane.getId() - 1) * Lane.getLANE_WIDTH();
                         gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()),
                                 (int) (vehicles.getX() * zoom_factor),
-                                (int) (vehicles.getY() * zoom_factor), (int) (vehicles.getLength() * zoom_factor),
+                                (int) ((vehicles.getY() + yLane) * zoom_factor), (int) (vehicles.getLength() * zoom_factor),
                                 (int) (vehicles.getWidth() * zoom_factor), this);
+
 
                     }
                 }
@@ -274,10 +276,12 @@ public class MapPanel extends JPanel {
                             (int) (20 * zoom_factor), (int) (50 * zoom_factor), this);
 
                     for (Vehicles vehicles : lane.getVehicles()) {
+                        int xLane = (lane.getId() - 1) * Lane.getLANE_WIDTH();
                         gc.drawImage(imageManager.loadImageAsImage(vehicles.getImagePath()),
-                                (int) Math.round(vehicles.getX() * zoom_factor),
+                                (int) Math.round((vehicles.getX() + xLane) * zoom_factor),
                                 (int) (vehicles.getY() * zoom_factor), (int) (vehicles.getWidth() * zoom_factor),
                                 (int) (vehicles.getLength() * zoom_factor), this);
+
 
                     }
                 }
