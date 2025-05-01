@@ -234,15 +234,15 @@ public class CityMap {
         r2.getLanes().get(0).getVehicles().add(truck);
         r3.getLanes().get(0).getVehicles().add(sport);
 
-        Vehicles car2  = new Car(0, 0, r1.getLanes().get(1), r1);
-        Vehicles truck2 = new Truck(600, 0, r2.getLanes().get(1), r2);
-        Vehicles sport2 = new SportCar(600, 600, r3.getLanes().get(1), r3);
+        Vehicles car2  = new Car(150, 0, r1.getLanes().get(1), r1);
+        Vehicles truck2 = new Truck(600, 150, r2.getLanes().get(1), r2);
+        Vehicles sport2 = new SportCar(500, 600, r3.getLanes().get(1), r3);
         vehicles.add(sport2);
         vehicles.add(truck2);
         vehicles.add(car2);
-        r1.getLanes().get(0).getVehicles().add(car2);
-        r2.getLanes().get(0).getVehicles().add(truck2);
-        r3.getLanes().get(0).getVehicles().add(sport2);
+        r1.getLanes().get(1).getVehicles().add(car2);
+        r2.getLanes().get(1).getVehicles().add(truck2);
+        r3.getLanes().get(1).getVehicles().add(sport2);
     }
 
     void generate_Intersections_and_Roads(int width, int height) {

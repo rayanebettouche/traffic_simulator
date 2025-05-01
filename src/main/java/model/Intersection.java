@@ -52,7 +52,7 @@ public class Intersection implements Selectable {
      * @param incomingRoads List of incoming roads.
      * @param outgoingRoads List of outgoing roads.
      */
-    public Intersection(int id, String name, List<Lane> incomingRoads, List<Lane> outgoingRoads, List<Road> roads) {
+    public Intersection(int id, String name, List<Lane> incomingLanes, List<Lane> outgoingLanes, List<Road> roads) {
         this.id = id;
         this.name = name;
         this.incomingLanes = incomingLanes;
