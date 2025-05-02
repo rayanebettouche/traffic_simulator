@@ -13,6 +13,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import controller.SelectorEditor;
 
 import model.*;
 
@@ -25,6 +26,8 @@ public class MainFrame {
             e.printStackTrace();
         }
         CityMap cityMap = new CityMap();
+        SelectorEditor selectorEditor = new SelectorEditor(cityMap);
+        SelectorEditor.setInstance(selectorEditor);
         Statistics statistics = new Statistics();
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
@@ -68,7 +71,6 @@ public class MainFrame {
                     JOptionPane.YES_NO_CANCEL_OPTION,
                     JOptionPane.WARNING_MESSAGE
                 );
-
                 if (choice == JOptionPane.YES_OPTION) {
                     Save.save(cityMap);
                     System.exit(0);

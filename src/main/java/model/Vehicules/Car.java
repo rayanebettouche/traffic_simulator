@@ -10,7 +10,7 @@ public class Car extends Vehicles {
         width = 40;
         length = 100;
         accelerationSpeed = 20;
-        maxSpeed = 120;
+        maxSpeed = 5;
         imagePath = getImage();
         consumption = 4.6;
         safeDistance = 80;
@@ -21,32 +21,14 @@ public class Car extends Vehicles {
     public void accelerate(double speedTarget) {
         speed = speedTarget;
     }
-
-    @Override
-    public void select() {
-       
-    }
-
-    @Override
-    public void deselect() {
-        
-    }
-
-    @Override
-    public boolean isSelected() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
-    }
-
     public String getImage(){
         
         if (this.currentLane == null) return null;
-        if (currentLane.getDirection()==null) {
-            System.out.println("la direction est null");
-            return null;
+        if (currentLane.getRoad().getDirection()==null) {
+           return null;
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/CarRight.png";
                 break;
@@ -61,6 +43,11 @@ public class Car extends Vehicles {
                 break;
         }
         return res;
+    }
+
+    @Override
+    public void resetImagePath() {
+        imagePath=getImage();
     }
 
 }

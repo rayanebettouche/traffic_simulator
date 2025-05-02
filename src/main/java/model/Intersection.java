@@ -14,13 +14,14 @@ public class Intersection implements Selectable, Serializable{
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of thes intersection on a 2D plane
-
+    private int width;
+    private int height;
     private List<Road> incomingRoads; // List of roads leading into the intersection
     private List<Road> outgoingRoads; // List of roads leading out of the intersection
     private List<Vehicles> waitingcar; // List of car waiting in the intersection
     private TrafficlightManager trafficlightManager; // the trafficlightManager
 
-    private int weight; // represents probability to be attributed as a target intersection.
+    private int weight = 1; // represents probability to be attributed as a target intersection.
 
     private boolean selected = false; // is the road selected with the mouse
 
@@ -57,6 +58,12 @@ public class Intersection implements Selectable, Serializable{
         this.outgoingRoads = outgoingRoads;
     }
 
+    public Intersection(int id, String name, int x, int y, int width, int height) {
+        this(width, name, x, y);
+        this.width = width;
+        this.height = height;
+    }
+
     /**
      * Calculates the distance between two intersections.
      * 
@@ -64,10 +71,22 @@ public class Intersection implements Selectable, Serializable{
      * @return The distance between this intersection and the other.
      */
     public int distanceTo(Intersection other) {
-        if (this.y == other.y)
-            return Math.abs(this.x + this.getWidth() - other.x);
-        else
-            return Math.abs(this.y + this.getHeight() - other.y);
+        if (this.y == other.y) {
+            if (other.x > this.x) {
+                return other.x - (this.x + this.getWidth());
+            } else {
+                return this.x - (other.x + other.getWidth());
+            }
+        } else {
+            if (other.x == this.x) {
+                if (other.y > this.y) {
+                    return other.y - (this.y + this.getHeight());
+                } else {
+                    return this.y - (other.y + other.getHeight());
+                }
+            }
+        }
+        return 0;
     }
 
     /**
@@ -140,43 +159,14 @@ public class Intersection implements Selectable, Serializable{
      */
     public void addOutgoingRoad(Road road) {
         outgoingRoads.add(road);
+
     }
 
     public int getWidth() {
-        int width = 0;
-        for (Road road : outgoingRoads) {
-            if (road.isVertical()) {
-                width = road.getWidth();
-                break;
-            }
-        }
-        if (width == 0) {
-            for (Road road : incomingRoads) {
-                if (road.isVertical()) {
-                    width = road.getWidth();
-                    break;
-                }
-            }
-        }
         return width;
     }
 
     public int getHeight() {
-        int height = 0;
-        for (Road road : outgoingRoads) {
-            if (road.isHorizontal()) {
-                height = road.getWidth();
-                break;
-            }
-        }
-        if (height == 0) {
-            for (Road road : incomingRoads) {
-                if (road.isHorizontal()) {
-                    height = road.getWidth();
-                    break;
-                }
-            }
-        }
         return height;
     }
 
@@ -279,5 +269,9 @@ public class Intersection implements Selectable, Serializable{
 
     public void setY(int y) {
         this.y = y;
+    }
+
+    public java.awt.Point getCenter() {
+        return new java.awt.Point(x + width, y + height);
     }
 }

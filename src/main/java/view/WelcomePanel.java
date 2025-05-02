@@ -16,6 +16,7 @@ import java.awt.event.*;
 public class WelcomePanel extends JPanel {
 
     private Image backgroundImage;
+    private CityMap map;
 
     /**
      * Constructor for WelcomePanel
@@ -120,5 +121,9 @@ public class WelcomePanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+    }
+
+    public void setmap(CityMap map){
+        this.map = map;
     }
 }

@@ -13,7 +13,7 @@ public class SportCar extends Vehicles {
         maxSpeed = 300;
         imagePath = getImage();
         consumption = 8.6;
-        safeDistance = 90;
+        safeDistance = 200;
     }
 
     @Override
@@ -21,33 +21,14 @@ public class SportCar extends Vehicles {
         speed = speedTarget;
     }
 
-    @Override
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
-
-    @Override
-    public void deselect() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deselect'");
-    }
-
-    @Override
-    public boolean isSelected() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isSelected'");
-    }
-
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getDirection() == null) {
-            System.out.println("la direction est null");
+        if (currentLane.getRoad().getDirection() == null) {
             return null;
         }
         String res = "";
-        switch (currentLane.getDirection()) {
+        switch (currentLane.getRoad().getDirection()) {
             case EAST:
                 res = "/SportCarRight.png";
                 break;
@@ -62,5 +43,10 @@ public class SportCar extends Vehicles {
                 break;
         }
         return res;
+    }
+
+    @Override
+    public void resetImagePath() {
+        imagePath = getImage();
     }
 }

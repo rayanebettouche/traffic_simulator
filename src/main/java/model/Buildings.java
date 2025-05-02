@@ -13,11 +13,8 @@ public abstract class Buildings implements Selectable, Serializable{
     /** Width of the building */
     protected double width;
 
-   
     /** Length of the building */
     protected double length;
-
-   
 
     /** x coordinate of the building's position on the map */
     protected double x;
@@ -27,8 +24,14 @@ public abstract class Buildings implements Selectable, Serializable{
 
     /** Path to the image file representing the building */
     protected String imagePath;
-    /** the space between the real building and the road */
     protected int roadSide;
+
+    public Buildings(double x, double y, double width, double length, String Imagepath) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.length = length;
+    }
 
     private boolean selected = false; // is the building selected with the mouse
 
@@ -77,6 +80,8 @@ public abstract class Buildings implements Selectable, Serializable{
         return imagePath;
     }
 
+    abstract String getRandomImage();
+
     /**
      * Abstract method to retrieve the type of the building
      *
@@ -100,11 +105,17 @@ public abstract class Buildings implements Selectable, Serializable{
     public void setY(double y) {
         this.y = y;
     }
+
     public void setWidth(double width) {
         this.width = width;
     }
+
     public void setLength(double length) {
         this.length = length;
+    }
+
+    public void select(){
+        selected = true;
     }
 
     /**

@@ -13,6 +13,7 @@ public class TraficManager {
     private List<Intersection> intersections; // List of all intersections
     private List<TrafficLight> trafficLights; // List of all traffic lights
     private Map<Vehicles, Path> vehiclePaths; // Stores current paths assigned to vehicles
+    
 
     /**
      * Default constructor initializing empty lists.
@@ -222,7 +223,7 @@ public class TraficManager {
             Road currentRoad = vehicle.getCurrentRoad();
             Intersection intersection = currentRoad.getEndIntersection();
 
-            TrafficLight trafficLight = currentRoad.getendTrafficLight();
+            TrafficLight trafficLight = currentRoad.getTrafficLight();
 
             if (vehicle.distanceToStopIntersection() <= 5) {
                 intersection.addWaitingcar(vehicle);

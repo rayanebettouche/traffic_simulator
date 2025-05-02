@@ -1,154 +1,265 @@
 package view;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.BorderLayout;
-import java.awt.Font;
+import java.awt.*;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.util.List;
+import java.util.Random;
 
-import javax.swing.JFrame;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import model.Autosave;
+import model.Buildings;
+import model.Intersection;
+import model.Road;
+import model.Selectable;
 import model.Statistics;
+import model.Vehicules.Vehicles;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
-
 /**
- * Class for the statistics view of the traffic
+ * Panel displaying statistics about the traffic simulation, including roads, vehicles,
+ * intersections, and buildings
  */
-class StatisticsPanel extends JPanel {
+public class StatisticsPanel extends JPanel {
 
-    private Statistics statistics;
-    private JLabel averageDistanceLabel;
-    private JLabel averageTravelTimeLabel;
-    private JLabel fuelConsumptionLabel;
-    private JLabel averageSpeedLabel;
-    private JLabel averageWaitLabel;
-    private JLabel trafficJamLabel;
-    private JLabel roadTraversalTimeLabel;
+    private final Statistics statistics; // Statistics data
+    private final SelectorEditor selectorEditor; // Editor controller for map edition
+    private MapPanel mapPanel; // Associated map panel
+
+    // Statistic labels
+    private JLabel averageDistanceLabel, averageTravelTimeLabel, fuelConsumptionLabel, averageSpeedLabel,
+                   averageWaitLabel, trafficJamLabel, roadTraversalTimeLabel;
+    private JLabel speed, traveledDistance, width, maxSpeed, accelerationSpeed;
+    private JLabel roadId, roadName, roadMaxSpeed, roadNumLanes, roadLength;
+    private JLabel intersectionId, intersectionName, intersectionX, intersectionY, intersectionWidth, intersectionHeight;
+    private JLabel buildingWidth, buildingLength;
+
+    // Map editor buttons
+    private JButton addRoadButton, removeButton, addBuildingButton, deselectButton, saveMapButton;
     private JScrollPane scrollPane;
-    private JButton addRoadButton;
-    private JButton removeButton;
-    private JButton addBuildingButton;
-    private JButton saveMapButton;
-    private JButton deselectButton;
-    private SelectorEditor selectorEditor;
-
 
     /**
-     * Constructs a StatisticsPanel with the given statistics
+     * Constructs a StatisticsPanel with the provided statistics
      *
-     * @param statistics statistics model containing the stats to display
+     * @param statistics the statistics data 
      */
     public StatisticsPanel(Statistics statistics) {
-        super();
+        super(new BorderLayout());
         this.statistics = statistics;
-        this.selectorEditor = new SelectorEditor(null);
+        this.selectorEditor = SelectorEditor.getInstance();
 
         setBackground(new Color(45, 59, 80));
-
-        // Title label
-        JLabel title = new JLabel("Statistics");
-        title.setFont(new Font("Arial", Font.BOLD, 40));
-        title.setForeground(Color.WHITE);
-        title.setAlignmentX(CENTER_ALIGNMENT);
-        title.setBorder(new EmptyBorder(10, 20, 20, 10));
-        setLayout(new BorderLayout());
-        add(title, BorderLayout.NORTH);
-
-        // Panel for statistics labels
-        JPanel statsPanel = new JPanel();
-        statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
-        statsPanel.setBorder(new EmptyBorder(10, 20, 20, 10));
-        statsPanel.setBackground(new Color(52, 73, 95));
-
-        // Initialize labels with padding
-        averageDistanceLabel = createStyledLabel();
-        averageTravelTimeLabel = createStyledLabel();
-        fuelConsumptionLabel = createStyledLabel();
-        averageSpeedLabel = createStyledLabel();
-        averageWaitLabel = createStyledLabel();
-        trafficJamLabel = createStyledLabel();
-        roadTraversalTimeLabel = createStyledLabel();
-
-        // Add labels to the statPanel
-        statsPanel.add(averageDistanceLabel);
-        statsPanel.add(averageTravelTimeLabel);
-        statsPanel.add(fuelConsumptionLabel);
-        statsPanel.add(averageSpeedLabel);
-        statsPanel.add(averageWaitLabel);
-        statsPanel.add(trafficJamLabel);
-        statsPanel.add(roadTraversalTimeLabel);
-
-        // Add map edit buttons to statsPanel
-        addRoadButton = new JButton("Add Road");
-        removeButton = new JButton("Remove");
-        addBuildingButton = new JButton("Add Building");
-        deselectButton = new JButton("Deselect");
-        saveMapButton = new JButton("Save Map");
-
-        addRoadButton.setVisible(selectorEditor.getEditorMode());
-        removeButton.setVisible(selectorEditor.getEditorMode());
-        addBuildingButton.setVisible(selectorEditor.getEditorMode());
-        deselectButton.setVisible(selectorEditor.getEditorMode());
-        saveMapButton.setVisible(selectorEditor.getEditorMode());
-
-        addRoadButton.addActionListener(e -> selectorEditor.addItem(0, 0));
-        removeButton.addActionListener(e -> remove());
-        addBuildingButton.addActionListener(e -> addBuilding());
-        deselectButton.addActionListener(e -> selectorEditor.deselect());
-        saveMapButton.addActionListener(e -> saveMap());
-        
-        statsPanel.add(addRoadButton);
-        statsPanel.add(removeButton);
-        statsPanel.add(addBuildingButton);
-        statsPanel.add(deselectButton);
-        statsPanel.add(saveMapButton);
-
-        add(statsPanel, BorderLayout.CENTER);
-
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS)); // Vertical layout
-        buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
-        buttonPanel.setBackground(new Color(45, 59, 80));
-
-        JButton editButton = new JButton("Map Edit");
-        editButton.setFont(new Font("Arial", Font.BOLD, 15));
-        editButton.setPreferredSize(new Dimension(200, 40));
-        editButton.setMaximumSize(new Dimension(200, 40));
-        editButton.setBackground(Color.YELLOW);
-        editButton.setForeground(Color.BLACK);
-        editButton.addActionListener(e -> toggleEditMode());
-        
-        JButton menuButton = new JButton("Menu");
-        menuButton.setFont(new Font("Arial", Font.BOLD, 15));
-        menuButton.setPreferredSize(new Dimension(200, 20));
-        menuButton.setMaximumSize(new Dimension(200, 20));
-        menuButton.setBackground(Color.YELLOW);
-        menuButton.setForeground(Color.BLACK);
-        menuButton.addActionListener(e -> returnToMenu());
-
-        buttonPanel.add(editButton);
-        buttonPanel.add(menuButton);
-        add(buttonPanel, BorderLayout.SOUTH);
-        editButton.setAlignmentX(CENTER_ALIGNMENT);
-        menuButton.setAlignmentX(CENTER_ALIGNMENT);
-
-        // Map edit action
-        editButton.addActionListener(e -> toggleEditMode());
-
+        initTitle();
+        initMainPanel();
+        initBottomButtons();
         updateStatistics();
     }
 
     /**
-     * Updates the statistics displayed in the panel
+     * Initializes and adds the title label
+     */
+    private void initTitle() {
+        JLabel title = createStyledTitle("Statistics");
+        add(title, BorderLayout.NORTH);
+    }
+
+    /**
+     * Initializes the central panel containing all statistics and editor controls
+     */
+    private void initMainPanel() {
+        JPanel statsPanel = createStatsPanel();
+        JComboBox<String> options = new JComboBox<>(new String[]{"Road statistics", "Vehicles statistics", "Buildings statistics", "Intersections statistics", "Other"});
+        options.setMaximumSize(new Dimension(500, 40));
+        statsPanel.add(options);
+
+        initializeLabels(statsPanel);
+        initializeEditorButtons(statsPanel);
+
+        add(statsPanel, BorderLayout.CENTER);
+    }
+
+    /**
+     * Creates a panel used to hold the statistics labels
+     *
+     * @return the initialized statistics panel
+     */
+    private JPanel createStatsPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(new Color(52, 73, 95));
+        panel.setBorder(new EmptyBorder(10, 20, 20, 10));
+        return panel;
+    }
+
+    /**
+     * Initializes all statistics labels and adds them to the given panel
+     *
+     * @param panel the container panel
+     */
+    private void initializeLabels(JPanel panel) {
+        averageDistanceLabel = addLabel(panel);
+        averageTravelTimeLabel = addLabel(panel);
+        fuelConsumptionLabel = addLabel(panel);
+        averageSpeedLabel = addLabel(panel);
+        averageWaitLabel = addLabel(panel);
+        trafficJamLabel = addLabel(panel);
+        roadTraversalTimeLabel = addLabel(panel);
+
+        speed = addLabel(panel);
+        width = addLabel(panel);
+        traveledDistance = addLabel(panel);
+        maxSpeed = addLabel(panel);
+        accelerationSpeed = addLabel(panel);
+
+        roadId = addLabel(panel);
+        roadName = addLabel(panel);
+        roadMaxSpeed = addLabel(panel);
+        roadNumLanes = addLabel(panel);
+        roadLength = addLabel(panel);
+
+        intersectionId = addLabel(panel);
+        intersectionName = addLabel(panel);
+        intersectionX = addLabel(panel);
+        intersectionY = addLabel(panel);
+        intersectionWidth = addLabel(panel);
+        intersectionHeight = addLabel(panel);
+
+        buildingWidth = addLabel(panel);
+        buildingLength = addLabel(panel);
+    }
+
+    /**
+     * Initializes the map editor buttons and adds them to the panel
+     *
+     * @param panel the container panel
+     */
+    private void initializeEditorButtons(JPanel panel) {
+        addRoadButton = createEditorButton("Add Road", e -> addRoad());
+        removeButton = createEditorButton("Remove", e -> remove());
+        addBuildingButton = createEditorButton("Add Building", e -> addBuilding());
+        deselectButton = createEditorButton("Deselect", e -> selectorEditor.deselect());
+        saveMapButton = createEditorButton("Save Map", e -> saveMap());
+
+        panel.add(addRoadButton);
+        panel.add(removeButton);
+        panel.add(addBuildingButton);
+        panel.add(deselectButton);
+        panel.add(saveMapButton);
+
+        updateEditorButtonsVisibility();
+    }
+
+    /**
+     * Initializes the bottom menu buttons
+     */
+    private void initBottomButtons() {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(new Color(45, 59, 80));
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
+        buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
+
+        JButton graphButton = createMenuButton("Show Traffic Graph", e -> showTrafficGraph());
+        JButton editButton = createMenuButton("Map Edit", e -> toggleEditMode());
+        JButton menuButton = createMenuButton("Menu", e -> returnToMenu());
+
+        buttonPanel.add(graphButton);
+        buttonPanel.add(editButton);
+        buttonPanel.add(menuButton);
+
+        add(buttonPanel, BorderLayout.SOUTH);
+    }
+
+    /**
+     * Creates a styled title JLabel
+     *
+     * @param text the text to display in the title label
+     * @return a formatted JLabel representing the title
+     */
+    private JLabel createStyledTitle(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Arial", Font.BOLD, 40));
+        label.setForeground(Color.WHITE);
+        label.setAlignmentX(CENTER_ALIGNMENT);
+        label.setBorder(new EmptyBorder(20, 20, 20, 10));
+        return label;
+    }
+
+
+    /**
+     * Creates a styled JLabel, adds it to the specified panel
+     *
+     * @param panel the panel to which the label will be added
+     * @return the created JLabel
+     */
+    private JLabel addLabel(JPanel panel) {
+        JLabel label = createStyledLabel();
+        panel.add(label);
+        return label;
+    }
+
+
+    /**
+     * Creates a styled JLabel with predefined font and color settings
+     *
+     * @return a formatted JLabel ready to be customized
+     */
+    private JLabel createStyledLabel() {
+        JLabel label = new JLabel();
+        label.setFont(new Font("Arial", Font.PLAIN, 15));
+        label.setForeground(Color.WHITE);
+        label.setBorder(new EmptyBorder(10, 0, 10, 0));
+        return label;
+    }
+
+    /**
+     * Creates a JButton for map editing
+     *
+     * @param text the text to display on the button
+     * @param action the action listener to trigger on click
+     * @return the created JButton
+     */
+    private JButton createEditorButton(String text, java.awt.event.ActionListener action) {
+        JButton button = new JButton(text);
+        button.addActionListener(action);
+        button.setVisible(selectorEditor.getEditorMode());
+        return button;
+    }
+
+    /**
+     * Creates a styled menu JButton 
+     *
+     * @param text the text to display on the button
+     * @param action the action listener to trigger on click
+     * @return the created JButton
+     */
+    private JButton createMenuButton(String text, java.awt.event.ActionListener action) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Arial", Font.BOLD, 15));
+        button.setBackground(Color.YELLOW);
+        button.setForeground(Color.BLACK);
+        button.setAlignmentX(CENTER_ALIGNMENT);
+        button.setMaximumSize(new Dimension(200, 40));
+        button.addActionListener(action);
+        return button;
+    }
+
+    /**
+     * Updates the visibility of map editor buttons based on the current editor mode
+     */
+    private void updateEditorButtonsVisibility() {
+        boolean visible = selectorEditor.getEditorMode();
+        addRoadButton.setVisible(visible);
+        removeButton.setVisible(visible);
+        addBuildingButton.setVisible(visible);
+        deselectButton.setVisible(visible);
+        saveMapButton.setVisible(visible);
+    }
+
+    /**
+     * Updates all general traffic statistics displayed on the panel
      */
     public void updateStatistics() {
         averageDistanceLabel.setText("Average Distance Traveled: " + statistics.getAverageTravelDistance());
@@ -161,39 +272,32 @@ class StatisticsPanel extends JPanel {
         if (trafficJamRoads.isEmpty()) {
             trafficJamLabel.setText("No Traffic Jams");
         } else {
-            StringBuilder html = new StringBuilder("<html><b> Traffic Jam Roads:</b><br>");
-            for (String road : trafficJamRoads) {
-                html.append("• ").append(road).append("<br>");
-            }
+            StringBuilder html = new StringBuilder("<html><b>Traffic Jam Roads:</b><br>");
+            trafficJamRoads.forEach(road -> html.append("• ").append(road).append("<br>"));
             html.append("</html>");
             trafficJamLabel.setText(html.toString());
         }
     }
 
     /**
-     * Creates a styled JLabel for displaying statistics
-     *
-     * @return a formatted JLabel instance
+     * Displays a graph showing traffic over time
      */
-    private JLabel createStyledLabel() {
-        JLabel label = new JLabel();
-        label.setFont(new Font("Arial", Font.PLAIN, 15));
-        label.setForeground(Color.WHITE);
-        label.setBorder(new EmptyBorder(10, 0, 10, 0));
-        return label;
-    }
-
-    public JScrollPane getScrollPane() {
-        if (scrollPane == null) {
-            scrollPane = new JScrollPane(this);
-            scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-            scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+    private void showTrafficGraph() {
+        List<Integer> trafficData = statistics.getTrafficOverTime();
+        JFrame graphFrame = new JFrame("Traffic Graph");
+        GraphPanel graphPanel = new GraphPanel(trafficData);
+        for (int i = 0; i<trafficData.size(); i++){
+            graphPanel.addDataPoint(trafficData.get(i));
         }
-        return scrollPane;
+        graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        graphFrame.getContentPane().add(graphPanel);
+        graphFrame.pack();
+        graphFrame.setLocationRelativeTo(this);
+        graphFrame.setVisible(true);
     }
 
     /**
-     * Returns to the menu
+     * Switches back to the main menu panel
      */
     private void returnToMenu() {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
@@ -205,34 +309,139 @@ class StatisticsPanel extends JPanel {
         Autosave.stopAutoSave();
     }
 
+    /**
+     * Toggles the map editor mode and updates button visibility    
+     */
     private void toggleEditMode() {
-        selectorEditor.toggleEditorMode(); // Toggle editor mode
-
-        boolean isEditMode = selectorEditor.getEditorMode();
-        
-        addRoadButton.setVisible(isEditMode);
-        removeButton.setVisible(isEditMode);
-        addBuildingButton.setVisible(isEditMode);
-        deselectButton.setVisible(isEditMode);
-        saveMapButton.setVisible(isEditMode);
-
+        selectorEditor.toggleEditorMode();
+        updateEditorButtonsVisibility();
         revalidate();
         repaint();
     }
 
-    private void addRoad(){
+    /**
+     * Displays detailed statistics for a selected map object
+     *
+     * @param selected the selected object
+     */
+    public void displaySelectedStats(Selectable selected) {
+        hideAllSpecificStats();
 
+        if (selected instanceof Road road) {
+            roadId.setText("Road id : " + road.getId());
+            roadName.setText("Road name : " + road.getName());
+            roadMaxSpeed.setText("Max speed : " + road.getMaxSpeed());
+            roadNumLanes.setText("Number of lanes : " + road.getNumLanes());
+            roadLength.setText("Road length in meters : " + road.getLength());
+            setVisibleRoadStats(true);
+        } else if (selected instanceof Vehicles v) {
+            speed.setText("Speed: " + v.getSpeed());
+            width.setText("Width: " + v.getWidth());
+            traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled());
+            maxSpeed.setText("Max Speed: " + v.getMaxSpeed());
+            accelerationSpeed.setText("Acceleration Speed: " + v.getAccelerationSpeed());
+            setVisibleVehicleStats(true);
+        } else if (selected instanceof Intersection i) {
+            intersectionId.setText("Intersection id: " + i.getId());
+            intersectionName.setText("Intersection name: " + i.getName());
+            intersectionX.setText("X coordinate: " + i.getX());
+            intersectionY.setText("Y coordinate: " + i.getY());
+            intersectionWidth.setText("Width: " + i.getWidth());
+            intersectionHeight.setText("Height: " + i.getHeight());
+            setVisibleIntersectionStats(true);
+        } else if (selected instanceof Buildings b) {
+            buildingWidth.setText("Building Width: " + b.getWidth());
+            buildingLength.setText("Building Length: " + b.getLength());
+            setVisibleBuildingStats(true);
+        }
+        revalidate();
+        repaint();
     }
 
-    private void remove(){
-
+    private void hideAllSpecificStats() {
+        setVisibleRoadStats(false);
+        setVisibleVehicleStats(false);
+        setVisibleIntersectionStats(false);
+        setVisibleBuildingStats(false);
     }
 
-    private void addBuilding(){
-
+    private void setVisibleRoadStats(boolean visible) {
+        roadId.setVisible(visible);
+        roadName.setVisible(visible);
+        roadMaxSpeed.setVisible(visible);
+        roadNumLanes.setVisible(visible);
+        roadLength.setVisible(visible);
     }
 
-    private void saveMap(){
+    private void setVisibleVehicleStats(boolean visible) {
+        speed.setVisible(visible);
+        width.setVisible(visible);
+        traveledDistance.setVisible(visible);
+        maxSpeed.setVisible(visible);
+        accelerationSpeed.setVisible(visible);
+    }
 
+    private void setVisibleIntersectionStats(boolean visible) {
+        intersectionId.setVisible(visible);
+        intersectionName.setVisible(visible);
+        intersectionX.setVisible(visible);
+        intersectionY.setVisible(visible);
+        intersectionWidth.setVisible(visible);
+        intersectionHeight.setVisible(visible);
+    }
+
+    private void setVisibleBuildingStats(boolean visible) {
+        buildingWidth.setVisible(visible);
+        buildingLength.setVisible(visible);
+    }
+
+    private void addRoad() {
+        selectorEditor.setEditorType(SELECTABLE.ROAD);
+        selectorEditor.addItem(0, 0);
+        if (mapPanel != null) mapPanel.repaint();
+    }
+
+    private void remove() {
+        if (selectorEditor.isSelected()) {
+            selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
+            repaint();
+        }
+    }
+
+    private void addBuilding() {
+        selectorEditor.setEditorType(SELECTABLE.BUILDING);
+        selectorEditor.addItem(0, 0);
+    }
+
+    private void saveMap() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("map.sav"))) {
+            oos.writeObject(selectorEditor.getCity());
+            System.out.println("Map saved to map.sav");
+        } catch (IOException e) {
+            System.err.println("Error saving: " + e.getMessage());
+        }
+        repaint();
+    }
+
+    /**
+     * Wraps this panel in a scroll pane
+     *
+     * @return a JScrollPane containing this panel
+     */
+    public JScrollPane getScrollPane() {
+        if (scrollPane == null) {
+            scrollPane = new JScrollPane(this);
+            scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+            scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        }
+        return scrollPane;
+    }
+
+    public Statistics getStatistics() {
+        return statistics;
+    }
+
+    public void setMapPanel(MapPanel mapPanel) {
+        this.mapPanel = mapPanel;
     }
 }

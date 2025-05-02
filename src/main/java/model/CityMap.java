@@ -1,30 +1,48 @@
 package model;
 
+import java.awt.BasicStroke;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.io.Serializable;
+import java.awt.Shape;
+import java.awt.geom.Area;
+import java.awt.geom.PathIterator;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import javax.swing.Timer;
 import model.Vehicules.Vehicles;
 import utils.Direction;
 
-/*Based on wenxiang's idea, I've reconstructed the map.
- *now has only three lists to store everything. 
- *List of intersections and roads
- *and a list of stop point for the car */
+import model.Vehicules.Car;
+import model.Vehicules.SportCar;
+import model.Vehicules.Truck;
+import model.Vehicules.Vehicles;
+import utils.Utils;
 
 public class CityMap implements Serializable{
+    private int width;
+
+    private int height;
+
+
+
+
     private List<Intersection> intersections;// list of intersections
     private List<Road> roads;// list of roads
     private List<Point> stopPoints;// list of stop points;
     private List<Vehicles> vehicles;
-
-    private List<Residences> residences; // list of buildings
-
+    private List<Residences> residences; // list of residences
     private List<TrafficlightManager> trafficlightManagers;
+    private List<Area> roadSides;
+
+    private Area occupiedArea;
+    private Timer timer;
 
     /*
      * Constructs of the CityMap
@@ -36,6 +54,8 @@ public class CityMap implements Serializable{
         this.stopPoints = new ArrayList<>();
         this.vehicles = new ArrayList<>();
         this.residences = new ArrayList<>();
+        this.occupiedArea = new Area();
+        this.roadSides = new ArrayList<>();
 
     }
 
@@ -65,6 +85,10 @@ public class CityMap implements Serializable{
      */
     public void addVehicle(Vehicles vehicle) {
         vehicles.add(vehicle);
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     /*
@@ -124,32 +148,42 @@ public class CityMap implements Serializable{
         return intersections;
     }
 
+    public int getWidth() {
+        return width;
+    }
+
     public List<Road> getRoads() {
         return roads;
     }
 
-    public List<Residences> getBuildings() {
+    
+    public List<Residences> getResidences() {
         return residences;
     }
 
-    public List<Residences> getResidences() {
-        return residences;
+    public List<Area> getRoadSides() {
+        return roadSides;
     }
 
     public ArrayList<Rectangle> generate_Y_positions(int width, int height) {
         ArrayList<Rectangle> Y_positions = new ArrayList<>();
         int acc = 0;
         Random random = new Random();
-        // Générer les positions Y avec un espacement uniforme
         while (true) {
             int rand = random.nextInt(150, 450);
             int nblanes = random.nextInt(1, 4);
             int Road_height = nblanes * Lane.LANE_WIDTH;
-            if (acc + rand < height) {
-                Y_positions.add(new Rectangle(0, acc, width, Road_height));
+            if (acc + rand + Road_height < height) {
+                Rectangle rect = new Rectangle(0, acc, width, Road_height);
+                Y_positions.add(rect);
+                occupiedArea.add(new Area(rect));
                 acc += rand + Road_height;
             } else {
-                Y_positions.add(new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_height));
+                if (acc + Road_height < height) {
+                    Rectangle rect = new Rectangle(0, acc, width, Road_height);
+                    Y_positions.add(rect);
+                    occupiedArea.add(new Area(rect));
+                }
                 break;
             }
 
@@ -167,19 +201,51 @@ public class CityMap implements Serializable{
             int nblanes = random.nextInt(1, 3);
             int Road_width = nblanes * Lane.LANE_WIDTH;
             if (acc + rand < width) {
-                X_positions.add(new Rectangle(acc, 0, Road_width, height));
+                Rectangle rect = new Rectangle(acc, 0, Road_width, height);
+                X_positions.add(rect);
+                occupiedArea.add(new Area(rect));
                 acc += rand + Road_width;
             } else {
-                X_positions.add(new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_width));
+                Rectangle rect = new Rectangle(0, height - nblanes * Lane.LANE_WIDTH, width, Road_width);
+                X_positions.add(rect);
+                occupiedArea.add(new Area(rect));
                 break;
             }
-
         }
         return X_positions;
     }
 
+    void generate_testMap() {
+
+        Intersection i1 = new Intersection(1, "intersection1", 0, 0);
+        Intersection i2 = new Intersection(2, "intersection2", 600, 0);
+        Intersection i3 = new Intersection(3, "intersection3", 600, 600);
+        Intersection i4 = new Intersection(4, "intersection4", 0, 600);
+        Road r1 = new Road(1, "road1", i1, i2, 50, 2, null);
+        Road r2 = new Road(2, "road2", i2, i3, 60, 2, null);
+        Road r3 = new Road(3, "road3", i3, i4, 30, 2, null);
+        Road r4 = new Road(4, "road4", i4, i1, 50, 2, null);
+
+        intersections.addAll(List.of(i1, i2, i3, i4));
+        roads.addAll(List.of(r1, r2, r3, r4));
+
+
+		Vehicles car = new Car(0, 0, r1.getLanes().get(0), r1);
+		Vehicles truck = new Truck(600, 0, r2.getLanes().get(0), r2);
+		Vehicles sport = new SportCar(600, 600, r3.getLanes().get(0), r3);
+		vehicles.add(sport);
+		vehicles.add(truck);
+		vehicles.add(car);
+		r1.getLanes().get(0).getVehicles().add(car);
+		r2.getLanes().get(0).getVehicles().add(truck);
+		r3.getLanes().get(0).getVehicles().add(sport);
+    }
+
+
     void generate_Intersections_and_Roads(int width, int height) {
         int id = 0;
+        int level_hor = 0;
+        int level_ver = 0;
         this.intersections = new ArrayList<>();
         this.roads = new ArrayList<>();
         ArrayList<Rectangle> horizontal_roads = generate_Y_positions(width, height);
@@ -192,20 +258,25 @@ public class CityMap implements Serializable{
                 if (rect.intersects(rect2)) {
                     Rectangle intersection = rect.intersection(rect2);
                     Intersection intersection2 = new Intersection(id, "intersction" + id, intersection.x,
-                            intersection.y);
+                            intersection.y, (int) intersection.getWidth(), (int) intersection.getHeight());
                     intersections.add(intersection2);
                     if (lastIntersection != null) {
-                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight());
-                        roads.add(road);
+                        if (level_hor % 2 == 0) {
+                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
 
-                        lastIntersection.addOutgoingRoad(road);
-                        intersection2.addIncomingRoad(road);
+                        } else {
+                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+                        }
                     }
                     lastIntersection = intersection2;
                     id++;
                 }
             }
+            level_hor++;
         }
         for (Rectangle rect : vertical_roads) {
             int numlanes = (int) rect.getWidth() / Lane.LANE_WIDTH;
@@ -215,18 +286,22 @@ public class CityMap implements Serializable{
                     Rectangle intersection = rect.intersection(rect2);
                     Intersection intersection2 = getIntersection((int) intersection.getX(), (int) intersection.getY());
                     if (lastIntersection != null) {
-                        Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
-                                new TrafficLight());
-                        roads.add(road);
-                        lastIntersection.addOutgoingRoad(road);
-                        intersection2.addIncomingRoad(road);
+                        if (level_ver % 2 == 1) {
+                            Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+                        } else {
+                            Road road = new Road(id, "Road" + id, intersection2, lastIntersection, 50, numlanes,
+                                    new TrafficLight());
+                            roads.add(road);
+                        }
                     }
                     lastIntersection = intersection2;
                     id++;
                 }
             }
+            level_ver++;
         }
-
     }
 
     Intersection getIntersection(int x, int y) {
@@ -241,84 +316,6 @@ public class CityMap implements Serializable{
 
     }
 
-    public Intersection[] get_next_Intersections(Intersection start) {
-        Intersection closest_vertical_intersection = null;
-        Intersection closest_horizontal_Intersection = null;
-        if (intersections == null)
-            return null;
-        Intersection[] nextIntersection = new Intersection[2];
-        for (Intersection intersection : intersections) {
-            if (intersection != start) {
-                if (intersection.getX() == start.getX()) {// vertical roads
-                    if (intersection.getY() > start.getY() && search_Horizontal_Road(intersection) != null) {
-                        if (closest_vertical_intersection == null)
-                            closest_vertical_intersection = intersection;
-                        if (closest_vertical_intersection.getY() - start.getY() > intersection.getY() - start.getY()) {
-                            closest_vertical_intersection = intersection;
-                        }
-                    }
-                }
-                if (intersection.getY() == start.getY()) {// horizontal roads
-                    if (intersection.getX() > start.getX() && search_Verticale_Road(intersection) != null) {
-                        if (closest_horizontal_Intersection == null)
-                            closest_horizontal_Intersection = intersection;
-                        if (closest_horizontal_Intersection.getX() - start.getX() > intersection.getX()
-                                - start.getX()) {
-                            closest_horizontal_Intersection = intersection;
-                        }
-                    }
-
-                }
-            }
-
-        }
-        nextIntersection[0] = closest_horizontal_Intersection;
-        nextIntersection[1] = closest_vertical_intersection;
-        return nextIntersection;
-    }
-
-    Road search_Verticale_Road(Intersection start_intersection) {
-        if (roads == null)
-            return null;
-        for (Road road : roads) {
-            if (road.getStartIntersection() == start_intersection && road.isVertical())
-                return road;
-        }
-        return null;
-
-    }
-
-    Road search_Horizontal_Road(Intersection start_intersection) {
-        if (roads == null)
-            return null;
-        for (Road road : roads) {
-            if (road.getStartIntersection() == start_intersection && road.isHorizontal())
-                return road;
-        }
-        return null;
-
-    }
-
-    public void generate_buildings() {
-        Intersection[] next_intersections = new Intersection[2];
-        if (intersections == null) {
-            return;
-        }
-        if (this.residences == null)
-            residences = new ArrayList<>();
-        for (Intersection intersection : this.intersections) {
-            next_intersections = get_next_Intersections(intersection);
-            int x = intersection.getX() + intersection.getWidth();
-            int y = intersection.getY() + intersection.getHeight();
-            if (next_intersections[0] != null && next_intersections[1] != null) {
-                int width = (int) intersection.distanceTo(next_intersections[0]);
-                int height = (int) intersection.distanceTo(next_intersections[1]);
-                residences.add(new Residences(x, y, width, height));
-            }
-
-        }
-    }
-
     public void generate_Vehicles() {
         for (Road road : roads) {
             for (Lane lane : road.getLanes()) {
@@ -327,9 +324,14 @@ public class CityMap implements Serializable{
         }
     }
 
+    public Area get_FreeArea(int width, int height) {
+        Area area = new Area(new Rectangle(width, height));
+        area.subtract(occupiedArea);
+        return area;
+    }
+
     public List<Vehicles> getVehicles() {
         return vehicles;
-
     }
 
     public void randomise_city() {
@@ -340,17 +342,15 @@ public class CityMap implements Serializable{
             int rand = random.nextInt(100);
             if (rand >= 70) {
                 Road road = roads.get(i);
+                roads.remove(i);
+                if (road.isHorizontal()) {
+                    residences.add(new Garden(road.getX(), road.getY(), road.getLength(), road.getWidth()));
+                } else if (road.isVertical()) {
+                    residences.add(new Garden(road.getX(), road.getY(), road.getWidth(), road.getLength()));
+                }
                 road.getStartIntersection().getOutgoingRoads().remove(road);
                 road.getEndIntersection().getIncomingRoads().remove(road);
-                for (Road road1 : road.getStartIntersection().getIncomingRoads()) {
-                    for (Road road3 : road.getStartIntersection().getOutgoingRoads())
-                        Road.fusion(road1, road3);
-                }
-                for (Road road1 : road.getEndIntersection().getIncomingRoads()) {
-                    for (Road road3 : road.getEndIntersection().getOutgoingRoads())
-                        Road.fusion(road1, road3);
-                }
-                roads.remove(i);
+
             }
         }
 
@@ -366,26 +366,11 @@ public class CityMap implements Serializable{
                 laneDirections.add(lane.getDirection());
             }
     
-            TrafficLight tlEnd = null;
-            TrafficLight tlStart = null;
+            TrafficLight tl = null;
     
-            if (road.isHorizontal()) {
-                if (laneDirections.contains(Direction.EAST)) {
-                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
-                }
-                if (laneDirections.contains(Direction.WEST)) {
-                    tlStart = road.buildTrafficLights(road.getStartIntersection());
-                }
-            } else {
-                if (laneDirections.contains(Direction.NORTH)) {
-                    tlStart = road.buildTrafficLights(road.getStartIntersection());
-                }
-                if (laneDirections.contains(Direction.SOUTH)) {
-                    tlEnd = road.buildTrafficLights(road.getEndIntersection());
-                }
-            }
+            tl = road.buildTrafficLights(road.getEndIntersection());
             
-            road.setTrafficLights(tlEnd, tlStart);
+            road.setTrafficLights(tl);
         }
     }
 
@@ -410,17 +395,56 @@ public class CityMap implements Serializable{
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
-            vehicle.setIntersectionPool(generate_Intersection_pool(4));
-            vehicle.roll();
+            vehicle.setIntersectionPool(intersections);
+        }
+    }
+
+    public void launch_city() {
+        if (timer == null)
+            timer = new Timer(100, e -> {
+                for (Vehicles vehicle : vehicles) {
+                    vehicle.roll();
+
+                }
+            });
+        timer.start();
+    }
+
+    void generate_Road_Sides(Area area) {
+        ArrayList<Polygon> polygons = Utils.decoup_Area(area);
+        for (Polygon polygon : polygons) {
+            BasicStroke stroke = new BasicStroke(30);
+            Shape strokeshape = stroke.createStrokedShape(polygon);
+            Area roadSideArea = new Area(strokeshape);
+            roadSides.add(roadSideArea);
+            occupiedArea.add(area);
+        }
+    }
+
+    void genreate_buildings(Area area) {
+        ArrayList<Polygon> polygons = Utils.decoup_Area(area);
+        for (Polygon polygon : polygons) {
+            Rectangle rect = polygon.getBounds();
+            Residences residences = new Residences((int) rect.getX(), (int) rect.getY(), (int) rect.getWidth(),
+                    (int) rect.getHeight());
+            this.residences.add(residences);
+            occupiedArea.add(new Area(rect));
         }
     }
 
     public void genearte_city(int width, int height) {
+        this.width = width;
+        this.height = height;
         generate_Intersections_and_Roads(width, height);
+        genreate_buildings(get_FreeArea(width, height));
         randomise_city();
-        generate_buildings();
+        // clean_city();
+		//generate_testMap();
         generate_Vehicles();
-        //launch_city();
+        attribute_Paths();
+        // generate_Road_Sides(get_FreeArea(width, height));
+        launch_city();
+      
         trafficlightManagers = new ArrayList<>();
         for (Intersection inter : intersections) {
             TrafficlightManager manager = new TrafficlightManager(inter);
@@ -430,7 +454,5 @@ public class CityMap implements Serializable{
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
         Autosave.startAutoSave(this);
     }
-
-
 
 }
