@@ -1,26 +1,53 @@
 package model.map;
 
 public class CityMap {
+    private final int width, height;
     private final GridCell[][] grid;
 
-    public CityMap(int rows, int cols) {
-        grid = new GridCell[rows][cols];
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                grid[i][j] = new GridCell();
+    public CityMap(int width, int height) {
+        this.width = width;
+        this.height = height;
+        this.grid = new GridCell[width][height];
+
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                grid[i][j] = new GridCell(i, j);
             }
         }
     }
 
-    public int getRows() {
-        return grid.length;
+    public GridCell getCell(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height)
+            return null;
+        return grid[x][y];
     }
 
-    public int getCols() {
-        return grid[0].length;
+    public void placeIntersection(int x, int y, Intersection i) {
+        GridCell cell = getCell(x, y);
+        if (cell != null) {
+            cell.setIntersection(i);
+        }
     }
 
-    public GridCell getCell(int row, int col) {
-        return grid[row][col];
+    public void placeRoadSegment(int x, int y, RoadSegment r) {
+        GridCell cell = getCell(x, y);
+        if (cell != null) {
+            cell.setRoadSegment(r);
+        }
+    }
+
+    public void placeBuilding(int x, int y, Building b) {
+        GridCell cell = getCell(x, y);
+        if (cell != null) {
+            cell.setBuilding(b);
+        }
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

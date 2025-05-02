@@ -4,7 +4,7 @@ import java.util.*;
 
 import model.traffic.TrafficLightManager;
 
-public class Intersection {
+public class Intersection extends MapElement {
     private Map<Direction, LaneGroup> incoming = new EnumMap<>(Direction.class);
     private Map<Direction, LaneGroup> outgoing = new EnumMap<>(Direction.class);
     private TrafficLightManager tlm;
@@ -22,5 +22,10 @@ public class Intersection {
 
     public TrafficLightManager getTrafficLightManager() {
         return tlm;
+    }
+
+    @Override
+    public String getType() {
+        return "Intersection";
     }
 }
