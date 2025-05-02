@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -11,7 +12,7 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Direction;
 
-public class Lane {
+public class Lane implements Serializable{
     private Road road;
     private ArrayList<Vehicles> vehicles;
     private Direction direction;

@@ -3,6 +3,7 @@ package model;
 import java.awt.BasicStroke;
 import java.awt.Polygon;
 import java.awt.Rectangle;
+import java.io.Serializable;
 import java.awt.Shape;
 import java.awt.geom.Area;
 import java.awt.geom.PathIterator;
@@ -24,7 +25,7 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Utils;
 
-public class CityMap {
+public class CityMap implements Serializable{
     private int width;
 
     private int height;
@@ -451,6 +452,7 @@ public class CityMap {
             trafficlightManagers.add(manager);
         }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
+        Autosave.startAutoSave(this);
     }
 
 }

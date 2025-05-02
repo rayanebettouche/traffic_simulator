@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.geom.Area;
@@ -10,7 +11,7 @@ import java.util.Random;
 
 import utils.ImageManager;
 
-public class Residences {
+public class Residences implements Serializable{
     ArrayList<Buildings> buildings;
 
     private int x;

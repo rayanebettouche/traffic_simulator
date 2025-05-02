@@ -10,6 +10,7 @@ import java.util.Random;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
+import model.Autosave;
 import model.Buildings;
 import model.Intersection;
 import model.Road;
@@ -305,6 +306,7 @@ public class StatisticsPanel extends JPanel {
             topFrame.revalidate();
             topFrame.repaint();
         }
+        Autosave.stopAutoSave();
     }
 
     /**
