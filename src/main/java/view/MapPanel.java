@@ -13,6 +13,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.geom.Area;
+import java.util.List;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -25,11 +27,13 @@ import model.Intersection;
 import model.Lane;
 import model.Residences;
 import model.Road;
+import model.Selectable;
 import model.Vehicules.Vehicles;
 import utils.ImageManager;
 import model.TrafficLight;
 import utils.Direction;
 import controller.*;
+import controller.Selector.SELECTABLE;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -39,10 +43,14 @@ public class MapPanel extends JPanel {
     private Timer timer;
     private boolean candraw = true;
     private Selector selector;
+    private SelectorEditor selectorEditor;
+    private StatisticsPanel statisticsPanel;
+
 
     public MapPanel() {
         super();
         setLayout(null);
+        selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
@@ -65,6 +73,14 @@ public class MapPanel extends JPanel {
                 public void mouseClicked(MouseEvent e) {
                     System.out.println("clique detecte");
                     selector.handleselction(e.getX(), e.getY());
+                    List<Selectable> items = selector.getSelectedItems();
+                    if (!items.isEmpty()) {
+                        Selectable picked = items.get(0);
+                        SELECTABLE type = selector.getTypeSelected();
+                        selectorEditor.handleSelectable(picked, type);
+                        statisticsPanel.displaySelectedStats(picked);
+                        repaint();
+                    }
 
                 }
             });
@@ -208,6 +224,8 @@ public class MapPanel extends JPanel {
         for (Intersection intersection : map.getIntersections()) {
             if(intersection.isSelected()){
                 gc.setColor(Color.GREEN);
+            }else{
+                gc.setColor(Color.DARK_GRAY);
             }
             gc.fillRect((int) Math.round(intersection.getX() * zoom_factor),
                     (int) Math.round(intersection.getY() * zoom_factor),
@@ -301,6 +319,9 @@ public class MapPanel extends JPanel {
             }
         }
 
+    }
+    public void setStatisticsPanel(StatisticsPanel panel) {
+        this.statisticsPanel = panel;
     }
 
 }

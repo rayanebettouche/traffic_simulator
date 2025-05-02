@@ -9,6 +9,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 public class MainPanel extends JPanel {
     StatisticsPanel statistics;
@@ -17,6 +18,8 @@ public class MainPanel extends JPanel {
 
     public MainPanel(StatisticsPanel statistics, MapPanel map) {
         this.statistics = statistics;
+        map.setStatisticsPanel(statistics);
+        statistics.setMapPanel(map);
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
             setBounds(new Rectangle(window.getSize()));
@@ -27,6 +30,12 @@ public class MainPanel extends JPanel {
             map.setBorder(BorderFactory.createLineBorder(Color.GREEN));
             setBorder(BorderFactory.createLineBorder(Color.RED));
             statistics.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            // Crée un timer qui se déclenche toutes les 1000 ms (1 seconde)
+            Timer trafficTimer = new Timer(1000, e -> {
+                int vehicleCount = statistics.getStatistics().getTotalVehicles(); 
+                statistics.getStatistics().trafficVehicleData(vehicleCount);
+            });
+            trafficTimer.start();
         });
     }
 

@@ -28,6 +28,7 @@ public class RoadView extends JPanel {
     public RoadView(Road road, CityMap cityMap) {
         setLayout(null);
         this.road = road;
+        this.selectorEditor = SelectorEditor.getInstance();
 		System.out.println("RooadView ->");
 		System.out.println( "x: " + road.getStartIntersection().getX() + "  - y: " + road.getStartIntersection().getY());
 		System.out.println("lenght: " + road.getLength() + " -- width: " + road.getWidth());
