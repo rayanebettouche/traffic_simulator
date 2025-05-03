@@ -1,18 +1,30 @@
 package view;
 
-import controller.SimulationController;
+import model.map.CityMap;
+import controller.MapEditorController;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
-    public MainFrame(SimulationController controller) {
-        setTitle("Traffic Simulator");
+
+    private final CityMap cityMap;
+    private final MapEditorController editorController;
+
+    public MainFrame(CityMap cityMap, MapEditorController editorController) {
+        this.cityMap = cityMap;
+        this.editorController = editorController;
+
+        setTitle("Editor mode");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setLayout(new BorderLayout());
 
-        MapPanel mapPanel = new MapPanel(controller);
-        add(mapPanel, BorderLayout.CENTER);
+        MapPanel mapPanel = new MapPanel(cityMap, editorController);
+        ToolbarPanel toolbar = new ToolbarPanel(editorController);
 
-        setVisible(true);
+        add(toolbar, BorderLayout.NORTH);
+        add(new JScrollPane(mapPanel), BorderLayout.CENTER);
+        pack();
+        setLocationRelativeTo(null);
     }
 }

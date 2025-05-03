@@ -100,8 +100,12 @@ public class CityMap {
      * create a road between two intersections and set the path cells
      */
     public Road buildRoadBetween(Intersection a, Intersection b) {
-        Road road = new Road(a, b);
         List<GridCell> path = buildPathBetween(a, b);
+        if (path.isEmpty()) {
+            return null; // no valid path found
+        }
+
+        Road road = new Road(a, b);
         road.setPathCells(path);
 
         for (GridCell cell : path) {
@@ -113,4 +117,13 @@ public class CityMap {
         this.addRoad(road);
         return road;
     }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
 }

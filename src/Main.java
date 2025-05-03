@@ -1,12 +1,14 @@
-import javax.swing.SwingUtilities;
-import controller.SimulationController;
+import model.map.CityMap;
+import controller.MapEditorController;
 import view.MainFrame;
 
 public class Main {
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            SimulationController controller = new SimulationController();
-            new MainFrame(controller);
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            CityMap cityMap = new CityMap(20, 20);
+            MapEditorController editorController = new MapEditorController(cityMap);
+            MainFrame frame = new MainFrame(cityMap, editorController);
+            frame.setVisible(true);
         });
     }
 }
