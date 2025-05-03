@@ -23,8 +23,8 @@ public class MapPanel extends JPanel {
 
     private void drawGrid(Graphics g) {
         CityMap cityMap = controller.getCityMap();
-        int rows = cityMap.getRows();
-        int cols = cityMap.getCols();
+        int rows = cityMap.getHeight();
+        int cols = cityMap.getWidth();
 
         g.setColor(Color.LIGHT_GRAY);
         for (int row = 0; row < rows; row++) {
