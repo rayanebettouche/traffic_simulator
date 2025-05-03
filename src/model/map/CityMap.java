@@ -13,75 +13,37 @@ public class CityMap {
     public CityMap(int width, int height) {
         this.width = width;
         this.height = height;
-        this.grid = new GridCell[width][height];
-
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
+        grid = new GridCell[width][height];
+        for (int i = 0; i < width; i++)
+            for (int j = 0; j < height; j++)
                 grid[i][j] = new GridCell(i, j);
-            }
-        }
     }
 
-    // Grid Access
     public GridCell getCell(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height)
             return null;
         return grid[x][y];
     }
 
-    // Place Element
     public void placeIntersection(int x, int y, Intersection i) {
-        GridCell cell = getCell(x, y);
-        if (cell != null && cell.getIntersection() == null) {
-            cell.setIntersection(i);
-            addIntersection(i);
-        }
-    }
-
-    public void placeRoadSegment(int x, int y, RoadSegment r) {
-        GridCell cell = getCell(x, y);
-        if (cell != null) {
-            cell.setRoadSegment(r);
-            r.setLocation(cell);
-        }
+        getCell(x, y).setIntersection(i);
+        intersections.add(i);
     }
 
     public void placeBuilding(int x, int y, Building b) {
-        GridCell cell = getCell(x, y);
-        if (cell != null) {
-            cell.setBuilding(b);
-            b.setLocation(cell);
+        getCell(x, y).setBuilding(b);
+    }
+
+    public void addRoad(Road road) {
+        roads.add(road);
+        lanes.addAll(road.getAllLanes());
+
+        // Set path cells for the road
+        for (GridCell cell : road.getPathCells()) {
+            RoadSegment segment = new RoadSegment();
+            segment.setParentRoad(road);
+            cell.setRoadSegment(segment);
         }
-    }
-
-    // Add to global list
-    public void addIntersection(Intersection i) {
-        if (!intersections.contains(i)) {
-            intersections.add(i);
-        }
-    }
-
-    public void addRoad(Road r) {
-        if (!roads.contains(r)) {
-            roads.add(r);
-            lanes.addAll(r.getLanesAtoB());
-            lanes.addAll(r.getLanesBtoA());
-        }
-    }
-
-    public void addLane(Lane l) {
-        if (!lanes.contains(l)) {
-            lanes.add(l);
-        }
-    }
-
-    // Getters
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
     }
 
     public List<Intersection> getIntersections() {
@@ -94,9 +56,5 @@ public class CityMap {
 
     public List<Lane> getLanes() {
         return lanes;
-    }
-
-    public GridCell[][] getGrid() {
-        return grid;
     }
 }

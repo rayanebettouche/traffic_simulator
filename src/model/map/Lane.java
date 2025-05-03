@@ -1,27 +1,50 @@
 package model.map;
 
 import java.util.*;
+
 import model.vehicle.Vehicle;
 
 public class Lane {
-    private Intersection from;
-    private Intersection to;
-    private TurnDirection turn;
+    private final Intersection from;
+    private final Intersection to;
+    private final TurnDirection turn;
     private Lane nextLane;
-    private List<Vehicle> vehicles = new ArrayList<>();
+    private final List<Vehicle> vehicles = new ArrayList<>();
+    private final Road parentRoad;
 
-    public Lane(Intersection from, Intersection to, TurnDirection turn) {
+    public Lane(Intersection from, Intersection to, TurnDirection turn, Road parentRoad) {
         this.from = from;
         this.to = to;
         this.turn = turn;
+        this.parentRoad = parentRoad;
+    }
+
+    public Intersection getFrom() {
+        return from;
+    }
+
+    public Intersection getTo() {
+        return to;
+    }
+
+    public TurnDirection getTurnDirection() {
+        return turn;
     }
 
     public void setNextLane(Lane nextLane) {
         this.nextLane = nextLane;
     }
 
+    public Lane getNextLane() {
+        return nextLane;
+    }
+
     public List<Vehicle> getVehicles() {
         return vehicles;
+    }
+
+    public Road getParentRoad() {
+        return parentRoad;
     }
 
     public boolean isOccupied() {
