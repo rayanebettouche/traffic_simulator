@@ -47,6 +47,12 @@ public class CityMap {
         }
     }
 
+    public void addLane(Lane lane) {
+        if (!lanes.contains(lane)) {
+            lanes.add(lane);
+        }
+    }
+
     public List<Intersection> getIntersections() {
         return intersections;
     }
