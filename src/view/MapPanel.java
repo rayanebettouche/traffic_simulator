@@ -6,13 +6,28 @@ import model.map.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.geom.*;
+import java.util.List;
+import java.util.ArrayList;
 
 public class MapPanel extends JPanel {
-    private static final int MAX_LANE_PER_DIRECTION = 2;
 
     private final CityMap cityMap;
     private final MapEditorController controller;
-    private final int cellSize = 40;
+
+    private final int baseCellSize = 40;
+    private double scale = 1.0; // zoom factor
+
+    private boolean constructedView = false;
+
+    // Store drawn lanes for click detection
+    private static class EditorLane {
+        Lane lane;
+        Line2D screenLine;
+    }
+
+    private final List<EditorLane> drawnLanes = new ArrayList<>();
+    private EditorLane selectedLane = null;
 
     public MapPanel(CityMap map, MapEditorController controller) {
         this.cityMap = map;
@@ -25,11 +40,43 @@ public class MapPanel extends JPanel {
                 repaint();
             }
         });
+
+        addMouseWheelListener(e -> {
+            if (e.getPreciseWheelRotation() < 0) {
+                setScale(Math.min(scale * 1.1, 4.0));
+            } else {
+                setScale(Math.max(scale * 0.9, 0.25));
+            }
+        });
+    }
+
+    public void setConstructedView(boolean flag) {
+        this.constructedView = flag;
+        repaint();
+    }
+
+    public void setScale(double newScale) {
+        this.scale = newScale;
+        selectedLane = null; // clear selection on zoom
+        repaint();
+    }
+
+    private int cellSize() {
+        return (int) (baseCellSize * scale);
     }
 
     private void handleClick(int px, int py) {
-        int x = px / cellSize;
-        int y = py / cellSize;
+        // Check if a visible lane was clicked
+        for (EditorLane el : drawnLanes) {
+            if (el.screenLine.ptSegDist(px, py) < 6) {
+                selectedLane = el;
+                repaint();
+                return;
+            }
+        }
+
+        int x = px / cellSize();
+        int y = py / cellSize();
         MapEditorController.Mode mode = controller.getMode();
         GridCell cell = cityMap.getCell(x, y);
         if (cell == null)
@@ -39,11 +86,9 @@ public class MapPanel extends JPanel {
             case PLACE_INTERSECTION:
                 controller.placeIntersection(x, y);
                 break;
-
             case CONNECT_ROAD:
                 controller.connectIfApplicable(x, y);
                 break;
-
             case EDIT_LANE:
                 RoadSegment seg = cell.getRoadSegment();
                 if (seg != null) {
@@ -53,10 +98,9 @@ public class MapPanel extends JPanel {
                     }
                 }
                 break;
-
-            default:
-                break;
         }
+
+        repaint();
     }
 
     private void showLaneEditDialog(Road road) {
@@ -67,22 +111,12 @@ public class MapPanel extends JPanel {
         int ba = road.getLanesBtoA().size();
 
         String aToBStr = JOptionPane.showInputDialog(
-                this,
-                "设置 " + a.getLocation().getX() + "," + a.getLocation().getY()
-                        + " → " + b.getLocation().getX() + "," + b.getLocation().getY()
-                        + " 的车道数（当前 " + ab + "）:",
-                Integer.toString(ab));
-
+                this, "Set number of lanes from " + coord(a) + " → " + coord(b) + " (current: " + ab + "):", ab);
         if (aToBStr == null)
             return;
 
         String bToAStr = JOptionPane.showInputDialog(
-                this,
-                "设置 " + b.getLocation().getX() + "," + b.getLocation().getY()
-                        + " → " + a.getLocation().getX() + "," + a.getLocation().getY()
-                        + " 的车道数（当前 " + ba + "）:",
-                Integer.toString(ba));
-
+                this, "Set number of lanes from " + coord(b) + " → " + coord(a) + " (current: " + ba + "):", ba);
         if (bToAStr == null)
             return;
 
@@ -90,63 +124,183 @@ public class MapPanel extends JPanel {
             int newAB = Math.max(0, Integer.parseInt(aToBStr));
             int newBA = Math.max(0, Integer.parseInt(bToAStr));
 
-            if (newAB > MAX_LANE_PER_DIRECTION || newBA > MAX_LANE_PER_DIRECTION) {
-                JOptionPane.showMessageDialog(this, "每个方向最多支持 " + MAX_LANE_PER_DIRECTION + " 条车道。");
-                return;
-            }
-
             controller.setLaneCount(road, a, b, newAB);
             controller.setLaneCount(road, b, a, newBA);
-
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "请输入有效的数字。");
+            JOptionPane.showMessageDialog(this, "Invalid number format.");
         }
+    }
+
+    private String coord(Intersection i) {
+        GridCell cell = i.getLocation();
+        return "(" + cell.getX() + "," + cell.getY() + ")";
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
+    protected void paintComponent(Graphics g0) {
+        super.paintComponent(g0);
+        Graphics2D g = (Graphics2D) g0;
+
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
         drawGrid(g);
         drawRoads(g);
         drawIntersections(g);
+
+        drawnLanes.clear(); // Reset selectable lanes each frame
+
+        if (constructedView) {
+            drawConstructedLanes(g);
+        } else {
+            drawEditingLanes(g);
+        }
+
+        if (selectedLane != null) {
+            g.setColor(Color.YELLOW);
+            Stroke oldStroke = g.getStroke();
+            g.setStroke(new BasicStroke((float) (3 * scale))); // dynamic zoom-aware stroke
+            g.draw(selectedLane.screenLine);
+            g.setStroke(oldStroke);
+        }
+
     }
 
-    private void drawGrid(Graphics g) {
+    private void drawGrid(Graphics2D g) {
         g.setColor(Color.LIGHT_GRAY);
         for (int i = 0; i <= cityMap.getWidth(); i++) {
-            g.drawLine(i * cellSize, 0, i * cellSize, cityMap.getHeight() * cellSize);
+            int x = i * cellSize();
+            g.drawLine(x, 0, x, cityMap.getHeight() * cellSize());
         }
         for (int j = 0; j <= cityMap.getHeight(); j++) {
-            g.drawLine(0, j * cellSize, cityMap.getWidth() * cellSize, j * cellSize);
+            int y = j * cellSize();
+            g.drawLine(0, y, cityMap.getWidth() * cellSize(), y);
         }
     }
 
-    private void drawIntersections(Graphics g) {
+    private void drawIntersections(Graphics2D g) {
         g.setColor(Color.BLUE);
         for (Intersection i : cityMap.getIntersections()) {
             GridCell cell = i.getLocation();
-            int cx = cell.getX() * cellSize;
-            int cy = cell.getY() * cellSize;
-            g.fillOval(cx + 10, cy + 10, 20, 20);
+            int cx = cell.getX() * cellSize();
+            int cy = cell.getY() * cellSize();
+            g.fillOval(cx + cellSize() / 4, cy + cellSize() / 4, cellSize() / 2, cellSize() / 2);
         }
     }
 
-    private void drawRoads(Graphics g) {
+    private void drawRoads(Graphics2D g) {
+        g.setColor(Color.GRAY);
         for (Road road : cityMap.getRoads()) {
             GridCell a = road.getA().getLocation();
             GridCell b = road.getB().getLocation();
-            int x1 = a.getX() * cellSize + cellSize / 2;
-            int y1 = a.getY() * cellSize + cellSize / 2;
-            int x2 = b.getX() * cellSize + cellSize / 2;
-            int y2 = b.getY() * cellSize + cellSize / 2;
-
-            g.setColor(Color.GRAY);
-            g.drawLine(x1, y1, x2, y2);
+            Point p1 = centerPoint(a);
+            Point p2 = centerPoint(b);
+            g.drawLine(p1.x, p1.y, p2.x, p2.y);
         }
+    }
+
+    private void drawEditingLanes(Graphics2D g) {
+        for (Road road : cityMap.getRoads()) {
+            drawLanes(g, road);
+        }
+    }
+
+    private void drawConstructedLanes(Graphics2D g) {
+        // Future: use turn direction color coding
+        drawEditingLanes(g);
+    }
+
+    private void drawLanes(Graphics2D g, Road road) {
+        List<Lane> lanesAB = road.getLanesAtoB();
+        List<Lane> lanesBA = road.getLanesBtoA();
+        int total = lanesAB.size() + lanesBA.size();
+        if (total == 0)
+            return;
+
+        Color[] laneColors = { Color.RED, Color.ORANGE, Color.GREEN, Color.CYAN, Color.MAGENTA };
+        double offsetStep = 6 * scale;
+
+        GridCell aCell = road.getA().getLocation();
+        GridCell bCell = road.getB().getLocation();
+        Point a = centerPoint(aCell);
+        Point b = centerPoint(bCell);
+
+        double dx = b.x - a.x;
+        double dy = b.y - a.y;
+        double len = Math.sqrt(dx * dx + dy * dy);
+        double ux = dx / len;
+        double uy = dy / len;
+
+        // normal vector (perpendicular)
+        double nx = -uy;
+        double ny = ux;
+
+        drawnLanes.clear();
+
+        // Draw lanes A→B on the right side (index 0+)
+        for (int i = 0; i < lanesAB.size(); i++) {
+            Lane lane = lanesAB.get(i);
+            double offset = (i + 0.5) * offsetStep;
+
+            int sx = (int) (a.x + nx * offset);
+            int sy = (int) (a.y + ny * offset);
+            int ex = (int) (b.x + nx * offset);
+            int ey = (int) (b.y + ny * offset);
+
+            g.setColor(laneColors[i % laneColors.length]);
+            g.drawLine(sx, sy, ex, ey);
+            drawArrowHead(g, sx, sy, ex, ey);
+
+            EditorLane el = new EditorLane();
+            el.lane = lane;
+            el.screenLine = new Line2D.Double(sx, sy, ex, ey);
+            drawnLanes.add(el);
+        }
+
+        // Draw lanes B→A on the left side (index -1, -2...)
+        for (int i = 0; i < lanesBA.size(); i++) {
+            Lane lane = lanesBA.get(i);
+            double offset = -(i + 0.5) * offsetStep;
+
+            int sx = (int) (b.x + nx * offset);
+            int sy = (int) (b.y + ny * offset);
+            int ex = (int) (a.x + nx * offset);
+            int ey = (int) (a.y + ny * offset);
+
+            g.setColor(laneColors[i % laneColors.length]);
+            g.drawLine(sx, sy, ex, ey);
+            drawArrowHead(g, sx, sy, ex, ey);
+
+            EditorLane el = new EditorLane();
+            el.lane = lane;
+            el.screenLine = new Line2D.Double(sx, sy, ex, ey);
+            drawnLanes.add(el);
+        }
+    }
+
+    private void drawArrowHead(Graphics2D g2, int x1, int y1, int x2, int y2) {
+        final int size = (int) (6 * scale);
+
+        double angle = Math.atan2(y2 - y1, x2 - x1);
+        AffineTransform at = AffineTransform.getTranslateInstance(x2, y2);
+        at.rotate(angle);
+
+        Path2D arrowHead = new Path2D.Double();
+        arrowHead.moveTo(0, 0);
+        arrowHead.lineTo(-size, -size / 2.0);
+        arrowHead.lineTo(-size, size / 2.0);
+        arrowHead.closePath();
+
+        g2.fill(at.createTransformedShape(arrowHead));
+    }
+
+    private Point centerPoint(GridCell cell) {
+        return new Point(
+                cell.getX() * cellSize() + cellSize() / 2,
+                cell.getY() * cellSize() + cellSize() / 2);
     }
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(cityMap.getWidth() * cellSize, cityMap.getHeight() * cellSize);
+        return new Dimension(cityMap.getWidth() * cellSize(), cityMap.getHeight() * cellSize());
     }
 }

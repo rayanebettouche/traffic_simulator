@@ -7,7 +7,7 @@ public class Main {
         javax.swing.SwingUtilities.invokeLater(() -> {
             CityMap cityMap = new CityMap(20, 20);
             MapEditorController editorController = new MapEditorController(cityMap);
-            MainFrame frame = new MainFrame(cityMap, editorController);
+            MainFrame frame = new MainFrame();
             frame.setVisible(true);
         });
     }

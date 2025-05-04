@@ -33,17 +33,17 @@ public class MainFrame extends JFrame {
     private JPanel createToolbar() {
         JPanel panel = new JPanel();
 
-        JButton placeIntersectionBtn = new JButton("添加路口");
-        JButton connectRoadBtn = new JButton("连接道路");
-        JButton addLaneBtn = new JButton("添加车道");
+        JButton placeIntersectionBtn = new JButton("add intersection");
+        JButton connectRoadBtn = new JButton("connect road");
+        JButton EditLanebtn = new JButton("edit lane");
 
         placeIntersectionBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION));
         connectRoadBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.CONNECT_ROAD));
-        addLaneBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.EDIT_LANE));
+        EditLanebtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.EDIT_LANE));
 
         panel.add(placeIntersectionBtn);
         panel.add(connectRoadBtn);
-        panel.add(addLaneBtn);
+        panel.add(EditLanebtn);
 
         return panel;
     }
