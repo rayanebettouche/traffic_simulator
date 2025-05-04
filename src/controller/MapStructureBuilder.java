@@ -1,6 +1,7 @@
 package controller;
 
 import model.map.*;
+import model.traffic.LightPhase;
 import model.traffic.TrafficLightManager;
 
 import java.util.*;
@@ -129,6 +130,38 @@ public class MapStructureBuilder {
 
     // === Step 2: Generate traffic light phases ===
     private void generateTrafficLightPhases() {
-        // TODO
+        for (Intersection intersection : cityMap.getIntersections()) {
+            TrafficLightManager tlm = new TrafficLightManager(); // Create a new TrafficLightManager for each
+                                                                 // intersection
+
+            // Generate phases based on incoming lanes
+            for (Direction fromDir : Direction.values()) {
+                LaneGroup incomingGroup = intersection.getIncoming().get(fromDir);
+                if (incomingGroup == null)
+                    continue;
+
+                // Create LightPhase for Left Turn
+                LightPhase leftTurnPhase = new LightPhase();
+                leftTurnPhase.description = "Left Turn Phase from " + fromDir;
+                leftTurnPhase.greenLanes = new HashSet<>(incomingGroup.getLeftTurnLanes());
+                tlm.addPhase(leftTurnPhase);
+
+                // Create LightPhase for Straight
+                LightPhase straightPhase = new LightPhase();
+                straightPhase.description = "Straight Phase from " + fromDir;
+                straightPhase.greenLanes = new HashSet<>(incomingGroup.getStraightLanes());
+                tlm.addPhase(straightPhase);
+
+                // Create LightPhase for Right Turn
+                LightPhase rightTurnPhase = new LightPhase();
+                rightTurnPhase.description = "Right Turn Phase from " + fromDir;
+                rightTurnPhase.greenLanes = new HashSet<>(incomingGroup.getRightTurnLanes());
+                tlm.addPhase(rightTurnPhase);
+            }
+
+            // Store TrafficLightManager in Intersection or some global state if needed
+            intersection.setTrafficLightManager(tlm);
+        }
     }
+
 }
