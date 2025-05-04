@@ -1,19 +1,19 @@
 package model.map;
 
 import java.util.*;
-
 import model.traffic.TrafficLightManager;
 
 public class Intersection extends MapElement {
     private final Map<Direction, LaneGroup> incoming = new EnumMap<>(Direction.class);
-    private final Map<Direction, LaneGroup> outgoing = new EnumMap<>(Direction.class);
+    private final List<Lane> outgoingLanes = new ArrayList<>();
+
     private final Set<Road> connectedRoads = new HashSet<>();
+
     private TrafficLightManager tlm;
 
     public Intersection() {
         for (Direction d : Direction.values()) {
             incoming.put(d, new LaneGroup());
-            outgoing.put(d, new LaneGroup());
         }
     }
 
@@ -21,8 +21,16 @@ public class Intersection extends MapElement {
         return incoming;
     }
 
-    public Map<Direction, LaneGroup> getOutgoing() {
-        return outgoing;
+    public List<Lane> getOutgoingLanes() {
+        return outgoingLanes;
+    }
+
+    public void clearOutgoingLanes() {
+        outgoingLanes.clear();
+    }
+
+    public void addOutgoingLane(Lane l) {
+        outgoingLanes.add(l);
     }
 
     public void setTrafficLightManager(TrafficLightManager tlm) {

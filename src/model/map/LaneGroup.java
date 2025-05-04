@@ -60,4 +60,12 @@ public class LaneGroup {
     public Lane getFirstStraightLane() {
         return straightLanes.isEmpty() ? null : straightLanes.get(0);
     }
+
+    public List<Lane> getAllLanes() {
+        List<Lane> allLanes = new ArrayList<>();
+        allLanes.addAll(leftTurnLanes);
+        allLanes.addAll(straightLanes);
+        allLanes.addAll(rightTurnLanes);
+        return allLanes;
+    }
 }

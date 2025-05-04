@@ -7,7 +7,7 @@ import model.vehicle.Vehicle;
 public class Lane {
     private final Intersection from;
     private final Intersection to;
-    private final TurnDirection turn;
+    private TurnDirection turn;
     private Lane nextLane;
     private final List<Vehicle> vehicles = new ArrayList<>();
     private final Road parentRoad;
@@ -41,6 +41,10 @@ public class Lane {
 
     public List<Vehicle> getVehicles() {
         return vehicles;
+    }
+
+    public void setTurnDirection(TurnDirection turn) {
+        this.turn = turn;
     }
 
     public Road getParentRoad() {
