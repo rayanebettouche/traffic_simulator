@@ -26,8 +26,10 @@ public class MainFrame extends JFrame {
         // link panel with lane info
         mapPanel.setLaneInfoPanel(infoPanel);
 
+        JScrollPane scrollPane = new JScrollPane(mapPanel,JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+
         // layout: left = map, right = info
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapPanel, infoPanel);
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scrollPane, infoPanel);
         split.setDividerLocation(1600); // adjust based on your screen
 
         setLayout(new BorderLayout());

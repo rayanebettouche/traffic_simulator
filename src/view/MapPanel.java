@@ -19,6 +19,12 @@ public class MapPanel extends JPanel {
 
     private final int baseCellSize = 40;
     private double scale = 1.0; // zoom factor
+    private double offsetX = 0; // pan offsets
+    private double offsetY = 0;
+
+    // For panning
+    private int lastDragX;
+    private int lastDragY;
 
     private boolean constructedView = false;
 
@@ -64,9 +70,8 @@ public class MapPanel extends JPanel {
     public void setScale(double newScale) {
         this.scale = newScale;
         selectedLane = null;
-        if (infoPanel != null) {
-            infoPanel.setLane(null);
-        }
+        if (infoPanel != null) infoPanel.setLane(null);
+        revalidate();
         repaint();
     }
 
@@ -313,6 +318,8 @@ public class MapPanel extends JPanel {
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(cityMap.getWidth() * cellSize(), cityMap.getHeight() * cellSize());
+        int w = (int)(cityMap.getWidth() * baseCellSize * scale);
+        int h = (int)(cityMap.getHeight() * baseCellSize * scale);
+        return new Dimension(w, h);
     }
 }
