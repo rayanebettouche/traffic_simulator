@@ -132,4 +132,16 @@ public class CityMap {
         return height;
     }
 
+    public void removeLanesFrom(Road road, Intersection from, Intersection to) {
+        List<Lane> toRemove = new ArrayList<>();
+        for (Lane l : lanes) {
+            if (l.getParentRoad() == road &&
+                    l.getFrom() == from &&
+                    l.getTo() == to) {
+                toRemove.add(l);
+            }
+        }
+        lanes.removeAll(toRemove);
+    }
+
 }

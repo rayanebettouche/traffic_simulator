@@ -60,4 +60,19 @@ public class Road {
     public List<GridCell> getPathCells() {
         return pathCells;
     }
+
+    public List<Lane> setNumLanes(Intersection from, Intersection to, int count) {
+        List<Lane> created = new ArrayList<>();
+
+        List<Lane> list = (from == A) ? lanesAtoB : lanesBtoA;
+        list.clear(); // clear existing lanes
+        for (int i = 0; i < count; i++) {
+            Lane lane = new Lane(from, to, null, this);
+            list.add(lane);
+            created.add(lane); // return the created lanes for further processing
+        }
+
+        return created; // the controller will handle the rest
+    }
+
 }
