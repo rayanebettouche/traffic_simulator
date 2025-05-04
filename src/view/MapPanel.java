@@ -8,6 +8,7 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class MapPanel extends JPanel {
+    private static final int MAX_LANE_PER_DIRECTION = 2;
 
     private final CityMap cityMap;
     private final MapEditorController controller;
@@ -88,6 +89,11 @@ public class MapPanel extends JPanel {
         try {
             int newAB = Math.max(0, Integer.parseInt(aToBStr));
             int newBA = Math.max(0, Integer.parseInt(bToAStr));
+
+            if (newAB > MAX_LANE_PER_DIRECTION || newBA > MAX_LANE_PER_DIRECTION) {
+                JOptionPane.showMessageDialog(this, "每个方向最多支持 " + MAX_LANE_PER_DIRECTION + " 条车道。");
+                return;
+            }
 
             controller.setLaneCount(road, a, b, newAB);
             controller.setLaneCount(road, b, a, newBA);
