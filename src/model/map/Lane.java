@@ -9,6 +9,11 @@ public class Lane {
     private final Intersection to;
     private TurnDirection turn;
     private Lane nextLane;
+    // Note: nextLane is only used to assist in TurnDirection deduction during
+    // construction.
+    // In runtime, vehicles use their own path for movement and do not rely on
+    // nextLane.
+
     private final List<Vehicle> vehicles = new ArrayList<>();
     private final Road parentRoad;
 
