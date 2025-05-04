@@ -1,43 +1,63 @@
 package model.map;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LaneGroup {
-    private Lane leftTurnLane;
-    private final List<Lane> straightLanes = new ArrayList<>();
-    private Lane rightTurnLane;
+    private List<Lane> leftTurnLanes = new ArrayList<>();
+    private List<Lane> straightLanes = new ArrayList<>();
+    private List<Lane> rightTurnLanes = new ArrayList<>();
 
-    public void setLeftTurnLane(Lane lane) {
-        this.leftTurnLane = lane;
+    // Getter and Setter for leftTurnLanes
+    public List<Lane> getLeftTurnLanes() {
+        return leftTurnLanes;
     }
 
-    public void setRightTurnLane(Lane lane) {
-        this.rightTurnLane = lane;
+    public void setLeftTurnLanes(List<Lane> leftTurnLanes) {
+        this.leftTurnLanes = leftTurnLanes;
     }
 
-    public void addStraightLane(Lane lane) {
-        this.straightLanes.add(lane);
-    }
-
-    public Lane getLeftTurnLane() {
-        return leftTurnLane;
-    }
-
-    public Lane getRightTurnLane() {
-        return rightTurnLane;
-    }
-
+    // Getter and Setter for straightLanes
     public List<Lane> getStraightLanes() {
         return straightLanes;
     }
 
-    public List<Lane> getAllLanes() {
-        List<Lane> all = new ArrayList<>();
-        if (leftTurnLane != null)
-            all.add(leftTurnLane);
-        all.addAll(straightLanes);
-        if (rightTurnLane != null)
-            all.add(rightTurnLane);
-        return all;
+    public void addStraightLane(Lane lane) {
+        straightLanes.add(lane);
+    }
+
+    // Getter and Setter for rightTurnLanes
+    public List<Lane> getRightTurnLanes() {
+        return rightTurnLanes;
+    }
+
+    public void setRightTurnLanes(List<Lane> rightTurnLanes) {
+        this.rightTurnLanes = rightTurnLanes;
+    }
+
+    // Methods to add lanes to specific categories
+    public void addLeftTurnLane(Lane lane) {
+        leftTurnLanes.add(lane);
+    }
+
+    public void addRightTurnLane(Lane lane) {
+        rightTurnLanes.add(lane);
+    }
+
+    // Utility methods
+    public int totalLanes() {
+        return leftTurnLanes.size() + straightLanes.size() + rightTurnLanes.size();
+    }
+
+    public Lane getFirstLeftTurnLane() {
+        return leftTurnLanes.isEmpty() ? null : leftTurnLanes.get(0);
+    }
+
+    public Lane getFirstRightTurnLane() {
+        return rightTurnLanes.isEmpty() ? null : rightTurnLanes.get(0);
+    }
+
+    public Lane getFirstStraightLane() {
+        return straightLanes.isEmpty() ? null : straightLanes.get(0);
     }
 }
