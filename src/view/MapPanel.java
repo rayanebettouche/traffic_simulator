@@ -323,11 +323,47 @@ public class MapPanel extends JPanel {
         drawGrid(g);
         drawIntersections(g);
         drawRoads(g);
+        drawConstructedLanes(g); 
     }
 
     private void paintConstructedView(Graphics2D g) {
-        drawIntersections(g);
+        int cs = cellSize();
+        g.setColor(Color.DARK_GRAY);
+        for (Intersection inter : cityMap.getIntersections()) {
+            GridCell cell = inter.getLocation();
+            int x = cell.getX() * cs;
+            int y = cell.getY() * cs;
+            g.fillRect(x, y, cs, cs);
+        }
+        g.setColor(Color.GRAY);
+
+        for (Road road : cityMap.getRoads()) {
+            boolean horizontal = road.getA().getY() == road.getB().getY();
+    
+            int total = Math.min(4,road.getLanesAtoB().size() + road.getLanesBtoA().size());
+            double frac = total / 4.0;
+
+            for (GridCell cell : road.getPathCells()) {
+                int x0 = cell.getX() * cs;
+                int y0 = cell.getY() * cs;
+    
+                int w, h, ox, oy;
+                if (!horizontal) {
+                    w  = (int)Math.round(cs * frac);
+                    h  = cs;
+                    ox = x0 + (cs - w)/2;
+                    oy = y0;
+                } else {
+                    w  = cs;
+                    h  = (int)Math.round(cs * frac);
+                    ox = x0;
+                    oy = y0 + (cs - h)/2;
+                }
+    
+                g.fillRect(ox, oy, w, h);
+            }
+        }
+    
         drawRoads(g);
-        drawConstructedLanes(g); 
       }
 }
