@@ -1,6 +1,7 @@
 package view;
 
 import controller.MapEditorController;
+import controller.MapStructureBuilder;
 import model.map.*;
 
 import javax.swing.*;
@@ -47,6 +48,16 @@ public class MainFrame extends JFrame {
         JButton placeIntersectionBtn = new JButton("add intersection");
         JButton connectRoadBtn = new JButton("connect road");
         JButton EditLanebtn = new JButton("edit lane");
+
+        JToggleButton editorToggle = new JToggleButton("Editor");
+        editorToggle.addItemListener(e -> {
+        boolean constructed = editorToggle.isSelected();
+        mapPanel.setConstructedView(constructed);
+        if (constructed) {
+            new MapStructureBuilder(cityMap).build();
+        }
+    });
+    panel.add(editorToggle);
 
         placeIntersectionBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION));
         connectRoadBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.CONNECT_ROAD));

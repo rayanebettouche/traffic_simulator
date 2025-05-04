@@ -160,16 +160,12 @@ public class MapPanel extends JPanel {
 
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        drawGrid(g);
-        drawRoads(g);
-        drawIntersections(g);
-
         drawnLanes.clear(); // Reset selectable lanes each frame
 
         if (constructedView) {
-            drawConstructedLanes(g);
+            paintConstructedView(g);
         } else {
-            drawEditingLanes(g);
+            painteditview(g);
         }
 
         if (selectedLane != null) {
@@ -322,4 +318,16 @@ public class MapPanel extends JPanel {
         int h = (int)(cityMap.getHeight() * baseCellSize * scale);
         return new Dimension(w, h);
     }
+
+    private void painteditview(Graphics2D g){
+        drawGrid(g);
+        drawIntersections(g);
+        drawRoads(g);
+    }
+
+    private void paintConstructedView(Graphics2D g) {
+        drawIntersections(g);
+        drawRoads(g);
+        drawConstructedLanes(g); 
+      }
 }
