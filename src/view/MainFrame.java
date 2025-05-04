@@ -12,6 +12,7 @@ public class MainFrame extends JFrame {
     private final CityMap cityMap;
     private final MapEditorController controller;
     private final MapPanel mapPanel;
+    private final LaneInfoPanel infoPanel;
 
     public MainFrame() {
         setTitle("城市交通模拟器 - 地图编辑器");
@@ -20,9 +21,17 @@ public class MainFrame extends JFrame {
         cityMap = new CityMap(20, 20);
         controller = new MapEditorController(cityMap);
         mapPanel = new MapPanel(cityMap, controller);
+        infoPanel = new LaneInfoPanel();
+
+        // link panel with lane info
+        mapPanel.setLaneInfoPanel(infoPanel);
+
+        // layout: left = map, right = info
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapPanel, infoPanel);
+        split.setDividerLocation(1600); // adjust based on your screen
 
         setLayout(new BorderLayout());
-        add(mapPanel, BorderLayout.CENTER);
+        add(split, BorderLayout.CENTER);
         add(createToolbar(), BorderLayout.NORTH);
 
         pack();

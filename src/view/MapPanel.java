@@ -15,6 +15,8 @@ public class MapPanel extends JPanel {
     private final CityMap cityMap;
     private final MapEditorController controller;
 
+    private LaneInfoPanel infoPanel;
+
     private final int baseCellSize = 40;
     private double scale = 1.0; // zoom factor
 
@@ -50,6 +52,10 @@ public class MapPanel extends JPanel {
         });
     }
 
+    public void setLaneInfoPanel(LaneInfoPanel panel) {
+        this.infoPanel = panel;
+    }
+
     public void setConstructedView(boolean flag) {
         this.constructedView = flag;
         repaint();
@@ -57,7 +63,10 @@ public class MapPanel extends JPanel {
 
     public void setScale(double newScale) {
         this.scale = newScale;
-        selectedLane = null; // clear selection on zoom
+        selectedLane = null;
+        if (infoPanel != null) {
+            infoPanel.setLane(null);
+        }
         repaint();
     }
 
@@ -70,6 +79,9 @@ public class MapPanel extends JPanel {
         for (EditorLane el : drawnLanes) {
             if (el.screenLine.ptSegDist(px, py) < 6) {
                 selectedLane = el;
+                if (infoPanel != null) {
+                    infoPanel.setLane(el.lane);
+                }
                 repaint();
                 return;
             }
