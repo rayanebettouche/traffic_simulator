@@ -452,7 +452,6 @@ public class CityMap implements Serializable{
             trafficlightManagers.add(manager);
         }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
-        Autosave.startAutoSave(this);
     }
 
 }

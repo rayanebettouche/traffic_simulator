@@ -4,6 +4,7 @@ import javax.swing.*;
 import model.CityMap;
 import model.Save;
 import controller.Audio;
+import model.Autosave;
 import java.awt.*;
 import java.awt.event.*;
 
@@ -20,6 +21,7 @@ public class EscPanel extends JPanel {
     private JButton resumeButton, saveButton, settingsButton, audioButton, quitButton, backButton, themeButton;
     private JPanel audioPanel, themePanel;
     private JComboBox<String> themeSelector;
+    private JCheckBox autosaveCheckbox;
 
     /**
      * Constructs the EscPanel with all UI elements initialized
@@ -67,6 +69,21 @@ public class EscPanel extends JPanel {
         audioButton = createButton("Audio", e -> togglePanel(audioPanel));
         themeButton = createButton("Theme", e -> togglePanel(themePanel));
         backButton = createButton("Back", e -> toggleSettings());
+
+        autosaveCheckbox = new JCheckBox("Autosave", false); 
+
+        autosaveCheckbox.addActionListener(e -> {
+            boolean isEnabled = autosaveCheckbox.isSelected();
+            if (isEnabled) {
+                Autosave.startAutoSave(cityMap);
+                System.out.println("Autosave enabled");
+            } else {
+                Autosave.stopAutoSave();
+                System.out.println("Autosave disabled");
+            }
+        });
+
+        add(autosaveCheckbox);
 
         audioButton.setVisible(false);
         themeButton.setVisible(false);
