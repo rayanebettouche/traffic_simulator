@@ -46,4 +46,8 @@ public class VehicleController {
 
         System.out.println("new car spawned, length of path" + path.size());
     }
+
+    public List<Vehicle> getVehicles() {
+        return vehicles;
+    }
 }

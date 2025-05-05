@@ -1,7 +1,9 @@
 package view;
 
 import controller.MapEditorController;
+import controller.VehicleController;
 import model.map.*;
+import model.vehicle.Vehicle;
 
 import javax.swing.*;
 import java.awt.*;
@@ -18,11 +20,12 @@ public class MapPanel extends JPanel {
     private LaneInfoPanel infoPanel;
 
     private final int baseCellSize = 40;
-    private double scale = 1.0; // zoom factor
+    private double scale = 1.0;
 
     private boolean constructedView = false;
 
-    // Store drawn lanes for click detection
+    private VehicleController vehicleController = null;
+
     private static class EditorLane {
         Lane lane;
         Line2D screenLine;
@@ -61,6 +64,10 @@ public class MapPanel extends JPanel {
         repaint();
     }
 
+    public void setVehicleController(VehicleController vc) {
+        this.vehicleController = vc;
+    }
+
     public void setScale(double newScale) {
         this.scale = newScale;
         selectedLane = null;
@@ -75,7 +82,6 @@ public class MapPanel extends JPanel {
     }
 
     private void handleClick(int px, int py) {
-        // Check if a visible lane was clicked
         for (EditorLane el : drawnLanes) {
             if (el.screenLine.ptSegDist(px, py) < 6) {
                 selectedLane = el;
@@ -159,7 +165,7 @@ public class MapPanel extends JPanel {
         drawRoads(g);
         drawIntersections(g);
 
-        drawnLanes.clear(); // Reset selectable lanes each frame
+        drawnLanes.clear();
 
         if (constructedView) {
             drawConstructedLanes(g);
@@ -170,11 +176,34 @@ public class MapPanel extends JPanel {
         if (selectedLane != null) {
             g.setColor(Color.YELLOW);
             Stroke oldStroke = g.getStroke();
-            g.setStroke(new BasicStroke((float) (3 * scale))); // dynamic zoom-aware stroke
+            g.setStroke(new BasicStroke((float) (3 * scale)));
             g.draw(selectedLane.screenLine);
             g.setStroke(oldStroke);
         }
 
+        drawVehicles(g);
+    }
+
+    private void drawVehicles(Graphics2D g) {
+        if (vehicleController == null)
+            return;
+        g.setColor(Color.BLACK);
+
+        for (Vehicle v : vehicleController.getVehicles()) {
+            Lane lane = v.getCurrentLane();
+            if (lane == null)
+                continue;
+
+            Point pFrom = centerPoint(lane.getFrom().getLocation());
+            Point pTo = centerPoint(lane.getTo().getLocation());
+
+            double ratio = v.getPositionOnLane() / lane.getLength();
+            int x = (int) (pFrom.x + (pTo.x - pFrom.x) * ratio);
+            int y = (int) (pFrom.y + (pTo.y - pFrom.y) * ratio);
+
+            int r = (int) (5 * scale);
+            g.fillOval(x - r, y - r, 2 * r, 2 * r);
+        }
     }
 
     private void drawGrid(Graphics2D g) {

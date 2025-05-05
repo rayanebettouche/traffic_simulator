@@ -6,6 +6,10 @@ import java.util.*;
 public class PathFinder {
 
     public List<Lane> findPath(Lane start, Lane goal) {
+        System.out.println("Start Lane: " + start.getFrom() + " → " + start.getTo());
+        System.out.println("Goal Lane: " + goal.getFrom() + " → " + goal.getTo());
+        System.out.println("Start Turn: " + start.getTurnDirection());
+
         // Dijkstra algorithm
         Map<Lane, Double> distance = new HashMap<>();
         Map<Lane, Lane> previous = new HashMap<>();
@@ -65,6 +69,10 @@ public class PathFinder {
             Direction fromDir = Direction.getDirectionBetween(current.getFrom(), current.getTo());
             Direction toDir = Direction.getDirectionBetween(out.getFrom(), out.getTo());
             TurnDirection expected = Direction.calculateTurn(fromDir, toDir);
+
+            System.out.println("Checking from: " + current.getFrom() + " → " + current.getTo());
+            System.out.println("Candidate next: " + out.getFrom() + " → " + out.getTo());
+            System.out.println("Expected turn: " + expected + " vs current's turn: " + current.getTurnDirection());
 
             if (current.getTurnDirection() == expected) {
                 nextLanes.add(out);
