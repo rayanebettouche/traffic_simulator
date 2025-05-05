@@ -13,7 +13,9 @@
 
 
 ### Junyu
-
+- Modification de `statisticpanel.java`
+- ajoute un simple panel pour editor mode
+- un peu view pour un autre basic de citymap
 
 
 ### Wenxiang
