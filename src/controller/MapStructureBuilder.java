@@ -21,75 +21,86 @@ public class MapStructureBuilder {
     // === Step 1: Infer TurnDirection, assign nextLane, and categorize into
     // LaneGroup ===
     private void assignTurnDirectionNextLaneAndGroup() {
+        System.out.println("构建中，当前路口数量：" + cityMap.getIntersections().size());
+
+        // === Step 0: Reset all incoming maps and outgoing lists ===
         for (Intersection intersection : cityMap.getIntersections()) {
-            // Reset incoming LaneGroups
             for (Direction dir : Direction.values()) {
                 intersection.getIncoming().put(dir, new LaneGroup());
             }
-
-            // Clear and prepare outgoing lanes list
             intersection.clearOutgoingLanes();
+        }
 
-            // Scan connected roads and group lanes
+        // === Step 0.5: Re-assign incoming lanes into intersections ===
+        for (Lane lane : cityMap.getLanes()) {
+            Intersection to = lane.getTo();
+            Intersection from = lane.getFrom();
+            if (to == null || from == null)
+                continue;
+
+            Direction dir = Direction.getDirectionBetween(from, to);
+            if (dir == null)
+                continue;
+
+            LaneGroup group = to.getIncoming().get(dir);
+            if (group != null) {
+                group.addStraightLane(lane); // 初始加入，后续按 turn 分类重分
+            }
+        }
+
+        // === Step 1: 构建 outgoing lanes ===
+        for (Intersection intersection : cityMap.getIntersections()) {
             for (Road road : intersection.getConnectedRoads()) {
-                Intersection other = (road.getA() == intersection) ? road.getB() : road.getA();
-                Direction dirToOther = getDirectionBetween(intersection, other);
-                if (dirToOther == null)
-                    continue;
-
-                for (Lane lane : road.getLanesBtoA()) {
-                    if (lane.getTo() == intersection) {
-                        intersection.getIncoming().get(dirToOther).addStraightLane(lane);
-                    }
-                }
                 for (Lane lane : road.getLanesAtoB()) {
                     if (lane.getFrom() == intersection) {
                         intersection.addOutgoingLane(lane);
                     }
                 }
+                for (Lane lane : road.getLanesBtoA()) {
+                    if (lane.getFrom() == intersection) {
+                        intersection.addOutgoingLane(lane);
+                    }
+                }
             }
+        }
 
+        // === Step 2: 计算 turnDirection、nextLane 并分类 ===
+        for (Intersection intersection : cityMap.getIntersections()) {
             List<Lane> outgoingLanes = intersection.getOutgoingLanes();
             Set<Lane> usedOutLanes = new HashSet<>();
 
-            // Determine if reuse is allowed
-            int totalIncoming = intersection.getIncoming().values().stream().mapToInt(g -> g.getAllLanes().size())
-                    .sum();
+            int totalIncoming = intersection.getIncoming().values().stream()
+                    .mapToInt(g -> g.getAllLanes().size()).sum();
             boolean allowReuse = totalIncoming > outgoingLanes.size();
 
-            // For each incoming lane, determine its turn and next lane
             for (Direction fromDir : Direction.values()) {
                 LaneGroup incomingGroup = intersection.getIncoming().get(fromDir);
                 if (incomingGroup == null)
                     continue;
 
-                for (Lane inLane : incomingGroup.getAllLanes()) {
-                    // Track TurnDirection assignment
-                    Set<TurnDirection> turnDirectionsAssigned = new HashSet<>();
+                for (Lane inLane : new ArrayList<>(incomingGroup.getAllLanes())) {
+                    Set<TurnDirection> assignedTurns = new HashSet<>();
 
                     for (Lane outLane : outgoingLanes) {
-                        // Skip already used outgoing lanes if not allowed to reuse
                         if (!allowReuse && usedOutLanes.contains(outLane))
                             continue;
 
-                        Direction toDir = getDirectionBetween(intersection, outLane.getTo());
-                        TurnDirection turn = calculateTurn(fromDir, toDir);
+                        Direction toDir = Direction.getDirectionBetween(intersection, outLane.getTo());
+                        TurnDirection turn = Direction.calculateTurn(fromDir, toDir);
 
-                        // If TurnDirection is already assigned for this direction, continue
-                        if (turn != null && !turnDirectionsAssigned.contains(turn)) {
+                        if (turn != null && !assignedTurns.contains(turn)) {
                             inLane.setTurnDirection(turn);
                             inLane.setNextLane(outLane);
                             usedOutLanes.add(outLane);
-                            turnDirectionsAssigned.add(turn);
+                            assignedTurns.add(turn);
 
-                            // Assign into proper group by turn
-                            LaneGroup group = intersection.getIncoming().get(fromDir);
+                            // 重新分组
                             switch (turn) {
-                                case LEFT -> group.addLeftTurnLane(inLane);
-                                case STRAIGHT -> group.addStraightLane(inLane);
-                                case RIGHT -> group.addRightTurnLane(inLane);
+                                case LEFT -> incomingGroup.addLeftTurnLane(inLane);
+                                case STRAIGHT -> incomingGroup.addStraightLane(inLane);
+                                case RIGHT -> incomingGroup.addRightTurnLane(inLane);
                             }
-                            break; // Only assign one turn direction per lane
+                            break;
                         }
                     }
                 }
@@ -97,39 +108,9 @@ public class MapStructureBuilder {
         }
     }
 
-    private Direction getDirectionBetween(Intersection from, Intersection to) {
-        GridCell a = from.getLocation();
-        GridCell b = to.getLocation();
-        int dx = b.getX() - a.getX();
-        int dy = b.getY() - a.getY();
-
-        if (dx == 0 && dy > 0)
-            return Direction.SOUTH;
-        if (dx == 0 && dy < 0)
-            return Direction.NORTH;
-        if (dy == 0 && dx > 0)
-            return Direction.EAST;
-        if (dy == 0 && dx < 0)
-            return Direction.WEST;
-
-        return null;
-    }
-
-    private TurnDirection calculateTurn(Direction from, Direction to) {
-        if (from == null || to == null)
-            return null;
-
-        int diff = (to.ordinal() - from.ordinal() + 4) % 4;
-        return switch (diff) {
-            case 0 -> TurnDirection.STRAIGHT;
-            case 1 -> TurnDirection.RIGHT;
-            case 3 -> TurnDirection.LEFT;
-            default -> null; // invalid (e.g., U-turn)
-        };
-    }
-
     // === Step 2: Generate traffic light phases ===
     private void generateTrafficLightPhases() {
+        // TODO:Later
         for (Intersection intersection : cityMap.getIntersections()) {
             TrafficLightManager tlm = new TrafficLightManager(); // Create a new TrafficLightManager for each
                                                                  // intersection

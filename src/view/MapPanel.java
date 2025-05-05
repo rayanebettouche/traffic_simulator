@@ -1,7 +1,9 @@
 package view;
 
 import controller.MapEditorController;
+import controller.VehicleController;
 import model.map.*;
+import model.vehicle.Vehicle;
 
 import javax.swing.*;
 import java.awt.*;
@@ -18,11 +20,12 @@ public class MapPanel extends JPanel {
     private LaneInfoPanel infoPanel;
 
     private final int baseCellSize = 40;
-    private double scale = 1.0; // zoom factor
+    private double scale = 1.0;
 
     private boolean constructedView = false;
 
-    // Store drawn lanes for click detection
+    private VehicleController vehicleController = null;
+
     private static class EditorLane {
         Lane lane;
         Line2D screenLine;
@@ -61,12 +64,16 @@ public class MapPanel extends JPanel {
         repaint();
     }
 
+    public void setVehicleController(VehicleController vc) {
+        this.vehicleController = vc;
+    }
+
     public void setScale(double newScale) {
         this.scale = newScale;
         selectedLane = null;
-        if (infoPanel != null) {
+        if (infoPanel != null)
             infoPanel.setLane(null);
-        }
+        revalidate();
         repaint();
     }
 
@@ -75,7 +82,6 @@ public class MapPanel extends JPanel {
     }
 
     private void handleClick(int px, int py) {
-        // Check if a visible lane was clicked
         for (EditorLane el : drawnLanes) {
             if (el.screenLine.ptSegDist(px, py) < 6) {
                 selectedLane = el;
@@ -159,22 +165,45 @@ public class MapPanel extends JPanel {
         drawRoads(g);
         drawIntersections(g);
 
-        drawnLanes.clear(); // Reset selectable lanes each frame
+        drawnLanes.clear();
 
         if (constructedView) {
-            drawConstructedLanes(g);
+            paintConstructedView(g);
         } else {
-            drawEditingLanes(g);
+            painteditview(g);
         }
 
         if (selectedLane != null) {
             g.setColor(Color.YELLOW);
             Stroke oldStroke = g.getStroke();
-            g.setStroke(new BasicStroke((float) (3 * scale))); // dynamic zoom-aware stroke
+            g.setStroke(new BasicStroke((float) (3 * scale)));
             g.draw(selectedLane.screenLine);
             g.setStroke(oldStroke);
         }
 
+        drawVehicles(g);
+    }
+
+    private void drawVehicles(Graphics2D g) {
+        if (vehicleController == null)
+            return;
+        g.setColor(Color.BLACK);
+
+        for (Vehicle v : vehicleController.getVehicles()) {
+            Lane lane = v.getCurrentLane();
+            if (lane == null)
+                continue;
+
+            Point pFrom = centerPoint(lane.getFrom().getLocation());
+            Point pTo = centerPoint(lane.getTo().getLocation());
+
+            double ratio = v.getPositionOnLane() / lane.getLength();
+            int x = (int) (pFrom.x + (pTo.x - pFrom.x) * ratio);
+            int y = (int) (pFrom.y + (pTo.y - pFrom.y) * ratio);
+
+            int r = (int) (5 * scale);
+            g.fillOval(x - r, y - r, 2 * r, 2 * r);
+        }
     }
 
     private void drawGrid(Graphics2D g) {
@@ -313,6 +342,56 @@ public class MapPanel extends JPanel {
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(cityMap.getWidth() * cellSize(), cityMap.getHeight() * cellSize());
+        int w = (int) (cityMap.getWidth() * baseCellSize * scale);
+        int h = (int) (cityMap.getHeight() * baseCellSize * scale);
+        return new Dimension(w, h);
+    }
+
+    private void painteditview(Graphics2D g) {
+        drawGrid(g);
+        drawIntersections(g);
+        drawRoads(g);
+        drawConstructedLanes(g);
+    }
+
+    private void paintConstructedView(Graphics2D g) {
+        int cs = cellSize();
+        g.setColor(Color.DARK_GRAY);
+        for (Intersection inter : cityMap.getIntersections()) {
+            GridCell cell = inter.getLocation();
+            int x = cell.getX() * cs;
+            int y = cell.getY() * cs;
+            g.fillRect(x, y, cs, cs);
+        }
+        g.setColor(Color.GRAY);
+
+        for (Road road : cityMap.getRoads()) {
+            boolean horizontal = road.getA().getY() == road.getB().getY();
+
+            int total = Math.min(4, road.getLanesAtoB().size() + road.getLanesBtoA().size());
+            double frac = total / 4.0;
+
+            for (GridCell cell : road.getPathCells()) {
+                int x0 = cell.getX() * cs;
+                int y0 = cell.getY() * cs;
+
+                int w, h, ox, oy;
+                if (!horizontal) {
+                    w = (int) Math.round(cs * frac);
+                    h = cs;
+                    ox = x0 + (cs - w) / 2;
+                    oy = y0;
+                } else {
+                    w = cs;
+                    h = (int) Math.round(cs * frac);
+                    ox = x0;
+                    oy = y0 + (cs - h) / 2;
+                }
+
+                g.fillRect(ox, oy, w, h);
+            }
+        }
+
+        drawRoads(g);
     }
 }
