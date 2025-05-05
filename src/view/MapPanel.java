@@ -181,6 +181,10 @@ public class MapPanel extends JPanel {
             g.setStroke(oldStroke);
         }
 
+        if (constructedView) {
+            drawTrafficLights(g);
+        }
+
         drawVehicles(g);
     }
 
@@ -394,4 +398,28 @@ public class MapPanel extends JPanel {
 
         drawRoads(g);
     }
+
+    private void drawTrafficLights(Graphics2D g) {
+        for (Lane lane : cityMap.getLanes()) {
+            Intersection to = lane.getTo();
+            if (to == null || to.getTrafficLightManager() == null)
+                continue;
+
+            boolean green = to.getTrafficLightManager().isGreen(lane);
+
+            // 找 lane 的起点坐标，往前偏移一点显示灯
+            Point pFrom = centerPoint(lane.getFrom().getLocation());
+            Point pTo = centerPoint(lane.getTo().getLocation());
+
+            int r = (int) (6 * scale);
+            int cx = (int) (pFrom.x + (pTo.x - pFrom.x) * 0.1);
+            int cy = (int) (pFrom.y + (pTo.y - pFrom.y) * 0.1);
+
+            g.setColor(green ? Color.GREEN : Color.RED);
+            g.fillOval(cx - r, cy - r, 2 * r, 2 * r);
+            g.setColor(Color.BLACK);
+            g.drawOval(cx - r, cy - r, 2 * r, 2 * r);
+        }
+    }
+
 }
