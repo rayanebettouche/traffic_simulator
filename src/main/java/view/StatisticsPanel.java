@@ -58,7 +58,6 @@ public class StatisticsPanel extends JPanel {
         initMainPanel();
         initBottomButtons();
         updateStatistics();
-        updateStatsVisibilityByCategory();
     }
 
     /**
@@ -76,6 +75,7 @@ public class StatisticsPanel extends JPanel {
         JPanel statsPanel = createStatsPanel();
         options = new JComboBox<>(new String[]{"Road statistics", "Vehicles statistics", "Buildings statistics", "Intersections statistics", "Other"});
         options.setMaximumSize(new Dimension(500, 40));
+        options.addActionListener(e -> updateStatsVisibilityByCategory());
         statsPanel.add(options);
 
         initializeLabels(statsPanel);
@@ -389,6 +389,16 @@ public class StatisticsPanel extends JPanel {
         setVisibleBuildingStats(false);
     }
 
+    private void setVisibleOtherStats(boolean visible){
+        averageDistanceLabel.setVisible(visible);
+        averageTravelTimeLabel.setVisible(visible);
+        fuelConsumptionLabel.setVisible(visible);
+        averageSpeedLabel.setVisible(visible);
+        averageWaitLabel.setVisible(visible);
+        trafficJamLabel.setVisible(visible);
+        roadTraversalTimeLabel.setVisible(visible);
+    }
+
     private void setVisibleRoadStats(boolean visible) {
         roadId.setVisible(visible);
         roadName.setVisible(visible);
@@ -476,19 +486,45 @@ public class StatisticsPanel extends JPanel {
         if (selected == null) return;
     
         switch (selected) {
-            case "Road statistics" -> totalRoads.setVisible(true);
-            case "Vehicles statistics" -> totalVehicles.setVisible(true);
-            case "Buildings statistics" -> totalBuildings.setVisible(true);
-            case "Intersections statistics" -> totalIntersections.setVisible(true);
-            case "Other" -> {
-                averageDistanceLabel.setVisible(true);
-                averageTravelTimeLabel.setVisible(true);
-                fuelConsumptionLabel.setVisible(true);
-                averageSpeedLabel.setVisible(true);
-                averageWaitLabel.setVisible(true);
-                trafficJamLabel.setVisible(true);
-                roadTraversalTimeLabel.setVisible(true);
-            }
+            case "Road statistics" :
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(true);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Vehicles statistics" :
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(true);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Buildings statistics" : 
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(true);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Intersections statistics" : 
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(true);
+                break;
+                
+            case "Other" :
+                setVisibleOtherStats(true);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
         }
     
         revalidate();
