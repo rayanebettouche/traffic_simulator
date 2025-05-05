@@ -65,20 +65,31 @@ public class MainFrame extends JFrame {
         JButton placeIntersectionBtn = new JButton("add intersection");
         JButton connectRoadBtn = new JButton("connect road");
         JButton editLaneBtn = new JButton("edit lane");
-        JButton buildBtn = new JButton("构建");
-        JButton simulateBtn = new JButton("开始仿真");
+        JButton buildBtn = new JButton("construct map");
+        JButton simulateBtn = new JButton("Start Simulation");
 
-        JToggleButton editorToggle = new JToggleButton("Editor");
-        editorToggle.addItemListener(e -> {
-            boolean constructed = editorToggle.isSelected();
-            mapPanel.setConstructedView(constructed);
-            if (constructed) {
-                new MapStructureBuilder(cityMap).build();
+        JToggleButton editModeBtn = new JToggleButton("Edit Mode");
+        editModeBtn.setSelected(true); // 默认是编辑模式
+
+        editModeBtn.addItemListener(e -> {
+            boolean isEditMode = editModeBtn.isSelected();
+            mapPanel.setConstructedView(!isEditMode); // 编辑模式 = 不展示构建视图
+            mapPanel.repaint();
+
+            // 若切回编辑模式，可清除车辆控制器（避免车残留）
+            if (isEditMode) {
+                mapPanel.setVehicleController(null); // 车辆不再绘制
+                if (simulationTimer != null) {
+                    simulationTimer.stop(); // 停止仿真
+                }
             }
         });
-        panel.add(editorToggle);
+        panel.add(editModeBtn);
 
-        placeIntersectionBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION));
+        placeIntersectionBtn.addActionListener(e -> {
+            controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION);
+            mapPanel.setConstructedView(true);
+        });
         connectRoadBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.CONNECT_ROAD));
         editLaneBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.EDIT_LANE));
         buildBtn.addActionListener(e -> {
