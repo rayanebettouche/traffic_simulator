@@ -324,4 +324,8 @@ public class MapPanel extends JPanel {
         this.statisticsPanel = panel;
     }
 
+    public CityMap getMap() {
+        return map;
+    }
+
 }

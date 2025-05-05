@@ -28,7 +28,7 @@ public class MainFrame {
         CityMap cityMap = new CityMap();
         SelectorEditor selectorEditor = new SelectorEditor(cityMap);
         SelectorEditor.setInstance(selectorEditor);
-        Statistics statistics = new Statistics();
+        Statistics statistics = new Statistics(cityMap);
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());

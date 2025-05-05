@@ -84,7 +84,8 @@ public class WelcomePanel extends JPanel {
     private void startNewGame() {
         System.out.println("Start New Game");
 
-        Statistics statistics = new Statistics();
+        map = new CityMap();
+        Statistics statistics = new Statistics(map);
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
@@ -100,7 +101,7 @@ public class WelcomePanel extends JPanel {
     private void loadGame() {
         System.out.println("Load Game");
         CityMap loadedMap = Save.load();
-        Statistics statistics = new Statistics();
+        Statistics statistics = new Statistics(map);
         if (loadedMap != null) {
             System.out.println("Game loaded successfully");
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
