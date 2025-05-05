@@ -88,7 +88,7 @@ public class MainFrame extends JFrame {
 
         placeIntersectionBtn.addActionListener(e -> {
             controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION);
-            mapPanel.setConstructedView(true);
+            mapPanel.setConstructedView(false);
         });
         connectRoadBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.CONNECT_ROAD));
         editLaneBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.EDIT_LANE));
