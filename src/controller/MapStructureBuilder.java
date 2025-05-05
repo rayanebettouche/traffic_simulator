@@ -33,7 +33,7 @@ public class MapStructureBuilder {
             // Scan connected roads and group lanes
             for (Road road : intersection.getConnectedRoads()) {
                 Intersection other = (road.getA() == intersection) ? road.getB() : road.getA();
-                Direction dirToOther = getDirectionBetween(intersection, other);
+                Direction dirToOther = Direction.getDirectionBetween(intersection, other);
                 if (dirToOther == null)
                     continue;
 
@@ -72,8 +72,8 @@ public class MapStructureBuilder {
                         if (!allowReuse && usedOutLanes.contains(outLane))
                             continue;
 
-                        Direction toDir = getDirectionBetween(intersection, outLane.getTo());
-                        TurnDirection turn = calculateTurn(fromDir, toDir);
+                        Direction toDir = Direction.getDirectionBetween(intersection, outLane.getTo());
+                        TurnDirection turn = Direction.calculateTurn(fromDir, toDir);
 
                         // If TurnDirection is already assigned for this direction, continue
                         if (turn != null && !turnDirectionsAssigned.contains(turn)) {
@@ -95,37 +95,6 @@ public class MapStructureBuilder {
                 }
             }
         }
-    }
-
-    private Direction getDirectionBetween(Intersection from, Intersection to) {
-        GridCell a = from.getLocation();
-        GridCell b = to.getLocation();
-        int dx = b.getX() - a.getX();
-        int dy = b.getY() - a.getY();
-
-        if (dx == 0 && dy > 0)
-            return Direction.SOUTH;
-        if (dx == 0 && dy < 0)
-            return Direction.NORTH;
-        if (dy == 0 && dx > 0)
-            return Direction.EAST;
-        if (dy == 0 && dx < 0)
-            return Direction.WEST;
-
-        return null;
-    }
-
-    private TurnDirection calculateTurn(Direction from, Direction to) {
-        if (from == null || to == null)
-            return null;
-
-        int diff = (to.ordinal() - from.ordinal() + 4) % 4;
-        return switch (diff) {
-            case 0 -> TurnDirection.STRAIGHT;
-            case 1 -> TurnDirection.RIGHT;
-            case 3 -> TurnDirection.LEFT;
-            default -> null; // invalid (e.g., U-turn)
-        };
     }
 
     // === Step 2: Generate traffic light phases ===

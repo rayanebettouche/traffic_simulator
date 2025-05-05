@@ -59,4 +59,9 @@ public class Lane {
     public boolean isOccupied() {
         return !vehicles.isEmpty();
     }
+
+    public double getLength() {
+        // TODO
+        return parentRoad.getPathCells().size() * 40; // Assuming each cell is 10 meters long for now
+    }
 }
