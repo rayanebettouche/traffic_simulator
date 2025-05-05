@@ -21,3 +21,8 @@
 
 
 ### Nicolas
+- Refactorisation du code de `EscPanel.java`
+- Modification de `GraphPanel` pour que cela met à jour en temps réel les données, 20 valeurs max sur le graph
+- Modification de `Audio.java`, implémentation de son, bruitages
+- Volume slider fonctionnel
+- Implémentation de options de statistiques pour chaque élément de la map
