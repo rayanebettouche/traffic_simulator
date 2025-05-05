@@ -11,8 +11,6 @@ import java.util.Random;
  */
 public class Statistics {
 
-    private CityMap cityMap;
-
     /** Total distance travel of all vehicles */
     private double totalTravelDistance;
 

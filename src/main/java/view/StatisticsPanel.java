@@ -5,7 +5,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.List;
-import java.util.Random;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -382,6 +381,9 @@ public class StatisticsPanel extends JPanel {
         repaint();
     }
 
+    /**
+    * Hides all specific statistics related to roads, vehicles, intersections, and buildings
+    */
     private void hideAllSpecificStats() {
         setVisibleRoadStats(false);
         setVisibleVehicleStats(false);
@@ -389,6 +391,11 @@ public class StatisticsPanel extends JPanel {
         setVisibleBuildingStats(false);
     }
 
+    /**
+    * Sets the visibility of general simulation statistics such as average distance, travel time, fuel consumption, etc
+    *
+    * @param visible true to show the statistics, false to hide them
+    */
     private void setVisibleOtherStats(boolean visible){
         averageDistanceLabel.setVisible(visible);
         averageTravelTimeLabel.setVisible(visible);
@@ -399,6 +406,11 @@ public class StatisticsPanel extends JPanel {
         roadTraversalTimeLabel.setVisible(visible);
     }
 
+    /**
+    * Sets the visibility of road-specific statistics labels
+    *
+    * @param visible true to show the road statistics, false to hide them
+    */
     private void setVisibleRoadStats(boolean visible) {
         roadId.setVisible(visible);
         roadName.setVisible(visible);
@@ -407,6 +419,11 @@ public class StatisticsPanel extends JPanel {
         roadLength.setVisible(visible);
     }
 
+    /**
+    * Sets the visibility of vehicle-specific statistics labels
+    *
+    * @param visible true to show the vehicle statistics, false to hide them
+    */
     private void setVisibleVehicleStats(boolean visible) {
         speed.setVisible(visible);
         width.setVisible(visible);
@@ -415,6 +432,11 @@ public class StatisticsPanel extends JPanel {
         accelerationSpeed.setVisible(visible);
     }
 
+    /**
+     * Sets the visibility of intersection-specific statistics labels
+     *
+     * @param visible true to show the intersection statistics, false to hide them
+     */
     private void setVisibleIntersectionStats(boolean visible) {
         intersectionId.setVisible(visible);
         intersectionName.setVisible(visible);
@@ -424,17 +446,28 @@ public class StatisticsPanel extends JPanel {
         intersectionHeight.setVisible(visible);
     }
 
+    /**
+     * Sets the visibility of building-specific statistics labels
+     *
+     * @param visible true to show the building statistics, false to hide them
+     */
     private void setVisibleBuildingStats(boolean visible) {
         buildingWidth.setVisible(visible);
         buildingLength.setVisible(visible);
     }
 
+    /**
+    * Adds a new road to the editor at coordinates (0, 0) and repaints the map panel if present
+    */
     private void addRoad() {
         selectorEditor.setEditorType(SELECTABLE.ROAD);
         selectorEditor.addItem(0, 0);
         if (mapPanel != null) mapPanel.repaint();
     }
 
+    /**
+    * Removes the currently selected item from the editor, if any is selected, and repaints the panel
+    */
     private void remove() {
         if (selectorEditor.isSelected()) {
             selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
@@ -442,11 +475,17 @@ public class StatisticsPanel extends JPanel {
         }
     }
 
+    /**
+    * Adds a new building to the editor at coordinates (0, 0)
+    */
     private void addBuilding() {
         selectorEditor.setEditorType(SELECTABLE.BUILDING);
         selectorEditor.addItem(0, 0);
     }
 
+    /**
+    * Saves the current city map to a file using object serialization
+    */
     private void saveMap() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("map.sav"))) {
             oos.writeObject(selectorEditor.getCity());
@@ -479,6 +518,9 @@ public class StatisticsPanel extends JPanel {
         this.mapPanel = mapPanel;
     }
 
+    /**
+     * Updates the visibility of statistics panels based on the selected category from the dropdown menu
+     */
     private void updateStatsVisibilityByCategory() {
         hideAllSpecificStats();
     
