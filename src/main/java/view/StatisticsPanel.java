@@ -312,7 +312,11 @@ public class StatisticsPanel extends JPanel {
      */
     private void toggleEditMode() {
         selectorEditor.toggleEditorMode();
+        boolean editOn = selectorEditor.getEditorMode();
         updateEditorButtonsVisibility();
+        if (mapPanel != null) {
+            mapPanel.setSimplifiedView(editOn);
+        }
         revalidate();
         repaint();
     }
@@ -396,7 +400,10 @@ public class StatisticsPanel extends JPanel {
     private void addRoad() {
         selectorEditor.setEditorType(SELECTABLE.ROAD);
         selectorEditor.addItem(0, 0);
-        if (mapPanel != null) mapPanel.repaint();
+        if (mapPanel != null){
+            mapPanel.revalidate();
+            mapPanel.repaint();
+        } 
     }
 
     private void remove() {

@@ -45,6 +45,7 @@ public class MapPanel extends JPanel {
     private Selector selector;
     private SelectorEditor selectorEditor;
     private StatisticsPanel statisticsPanel;
+    private boolean simplifiedView = false;
 
 
     public MapPanel() {
@@ -218,6 +219,37 @@ public class MapPanel extends JPanel {
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
         ImageManager imageManager = ImageManager.getInstance();
+
+        if (simplifiedView) {
+            gc.setColor(Color.DARK_GRAY);
+            for (Intersection inter : map.getIntersections()) {
+                gc.fillRect(
+                    (int) Math.round(inter.getX() * zoom_factor),
+                    (int) Math.round(inter.getY() * zoom_factor),
+                    (int) Math.round(inter.getWidth() * zoom_factor),
+                    (int) Math.round(inter.getHeight() * zoom_factor)
+                );
+            }
+            gc.setColor(Color.GRAY);
+            for (Road road : map.getRoads()) {
+                if (road.isHorizontal()) {
+                    gc.fillRect(
+                        (int) Math.round(road.getX() * zoom_factor),
+                        (int) Math.round(road.getY() * zoom_factor),
+                        (int) Math.round(road.getLength() * zoom_factor),
+                        (int) Math.round(road.getWidth() * zoom_factor)
+                    );
+                } else {
+                    gc.fillRect(
+                        (int) Math.round(road.getX() * zoom_factor),
+                        (int) Math.round(road.getY() * zoom_factor),
+                        (int) Math.round(road.getWidth() * zoom_factor),
+                        (int) Math.round(road.getLength() * zoom_factor)
+                    );
+                }
+            }
+            return;
+        }
         gc.setColor(Color.DARK_GRAY);
         if (map == null)
             return;
@@ -322,6 +354,15 @@ public class MapPanel extends JPanel {
     }
     public void setStatisticsPanel(StatisticsPanel panel) {
         this.statisticsPanel = panel;
+    }
+
+    public void setSimplifiedView(boolean simplified) {
+        this.simplifiedView = simplified;
+        if (timer != null) {
+            if (simplified) timer.stop();
+            else timer.start();
+        }
+        repaint();
     }
 
 }
