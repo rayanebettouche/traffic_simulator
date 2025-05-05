@@ -49,6 +49,12 @@ public class Statistics {
 
     private List<Integer> trafficOverTime;
 
+    private int totalBuildings;
+    
+    private int totalRoads;
+
+    private int totalIntersections;
+
     Random random = new Random();
 
 
@@ -56,7 +62,7 @@ public class Statistics {
     /**
      * Statistics constructor
      */
-    public Statistics() {
+    public Statistics(CityMap cityMap) {
         this.totalTravelDistance = 0;
         this.totalTravelTime = 0;
         this.totalFuelConsumption = 0;
@@ -72,6 +78,10 @@ public class Statistics {
         for (int i = 0; i < 50; i++) {
             trafficOverTime.add(5 + random.nextInt(20)); 
         }
+        this.totalVehicles = cityMap.getVehicles().size();
+        this.totalBuildings = cityMap.getResidences().size();
+        this.totalRoads = cityMap.getRoads().size();
+        this.totalIntersections = cityMap.getIntersections().size();
     }
 
     /**
@@ -277,5 +287,17 @@ public class Statistics {
 
     public List<Integer> getTrafficOverTime() {
         return trafficOverTime;
+    }
+
+    public int getTotalBuildings() {
+        return totalBuildings;
+    }
+
+    public int getTotalIntersections() {
+        return totalIntersections;
+    }
+
+    public int getTotalRoads() {
+        return totalRoads;
     }
 }

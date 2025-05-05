@@ -5,7 +5,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.List;
-import java.util.Random;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -17,6 +16,7 @@ import model.Road;
 import model.Selectable;
 import model.Statistics;
 import model.Vehicules.Vehicles;
+import controller.Audio;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
 /**
@@ -32,14 +32,16 @@ public class StatisticsPanel extends JPanel {
     // Statistic labels
     private JLabel averageDistanceLabel, averageTravelTimeLabel, fuelConsumptionLabel, averageSpeedLabel,
                    averageWaitLabel, trafficJamLabel, roadTraversalTimeLabel;
-    private JLabel speed, traveledDistance, width, maxSpeed, accelerationSpeed;
-    private JLabel roadId, roadName, roadMaxSpeed, roadNumLanes, roadLength;
-    private JLabel intersectionId, intersectionName, intersectionX, intersectionY, intersectionWidth, intersectionHeight;
-    private JLabel buildingWidth, buildingLength;
+    private JLabel speed, traveledDistance, width, maxSpeed, accelerationSpeed,totalVehicles;
+    private JLabel roadId, roadName, roadMaxSpeed, roadNumLanes, roadLength, totalRoads;
+    private JLabel intersectionId, intersectionName, intersectionX, intersectionY, intersectionWidth, intersectionHeight, totalIntersections;
+    private JLabel buildingWidth, buildingLength, totalBuildings;
 
     // Map editor buttons
     private JButton addRoadButton, removeButton, addBuildingButton, deselectButton, saveMapButton;
     private JScrollPane scrollPane;
+
+    private JComboBox<String> options;
 
     /**
      * Constructs a StatisticsPanel with the provided statistics
@@ -71,8 +73,9 @@ public class StatisticsPanel extends JPanel {
      */
     private void initMainPanel() {
         JPanel statsPanel = createStatsPanel();
-        JComboBox<String> options = new JComboBox<>(new String[]{"Road statistics", "Vehicles statistics", "Buildings statistics", "Intersections statistics", "Other"});
+        options = new JComboBox<>(new String[]{"Road statistics", "Vehicles statistics", "Buildings statistics", "Intersections statistics", "Other"});
         options.setMaximumSize(new Dimension(500, 40));
+        options.addActionListener(e -> updateStatsVisibilityByCategory());
         statsPanel.add(options);
 
         initializeLabels(statsPanel);
@@ -113,12 +116,14 @@ public class StatisticsPanel extends JPanel {
         traveledDistance = addLabel(panel);
         maxSpeed = addLabel(panel);
         accelerationSpeed = addLabel(panel);
+        totalVehicles = addLabel(panel);
 
         roadId = addLabel(panel);
         roadName = addLabel(panel);
         roadMaxSpeed = addLabel(panel);
         roadNumLanes = addLabel(panel);
         roadLength = addLabel(panel);
+        totalRoads = addLabel(panel);
 
         intersectionId = addLabel(panel);
         intersectionName = addLabel(panel);
@@ -126,9 +131,24 @@ public class StatisticsPanel extends JPanel {
         intersectionY = addLabel(panel);
         intersectionWidth = addLabel(panel);
         intersectionHeight = addLabel(panel);
+        totalIntersections = addLabel(panel);
 
         buildingWidth = addLabel(panel);
         buildingLength = addLabel(panel);
+        totalBuildings = addLabel(panel);
+
+        hideAllSpecificStats();
+        averageDistanceLabel.setVisible(false);
+        averageTravelTimeLabel.setVisible(false);
+        fuelConsumptionLabel.setVisible(false);
+        averageSpeedLabel.setVisible(false);
+        averageWaitLabel.setVisible(false);
+        trafficJamLabel.setVisible(false);
+        roadTraversalTimeLabel.setVisible(false);
+        totalBuildings.setVisible(false);
+        totalIntersections.setVisible(false);
+        totalRoads.setVisible(false);
+        totalVehicles.setVisible(false);
     }
 
     /**
@@ -267,6 +287,10 @@ public class StatisticsPanel extends JPanel {
         fuelConsumptionLabel.setText("Average Fuel Consumption: " + statistics.getAverageFuelConsumption());
         averageSpeedLabel.setText("Average Speed: " + statistics.getAverageSpeed());
         averageWaitLabel.setText("Average Waiting Time: " + statistics.getAverageWaitingTime());
+        totalVehicles.setText("Total Vehicles : " + statistics.getTotalVehicles());
+        totalBuildings.setText("Total Buildings : " + statistics.getTotalBuildings());
+        totalIntersections.setText("Total Intersections : " + statistics.getTotalIntersections());
+        totalRoads.setText("Total Roads : " + statistics.getTotalRoads());
 
         List<String> trafficJamRoads = statistics.getTrafficJamRoads();
         if (trafficJamRoads.isEmpty()) {
@@ -294,6 +318,7 @@ public class StatisticsPanel extends JPanel {
         graphFrame.pack();
         graphFrame.setLocationRelativeTo(this);
         graphFrame.setVisible(true);
+        Audio.playClickSound();
     }
 
     /**
@@ -307,6 +332,8 @@ public class StatisticsPanel extends JPanel {
             topFrame.repaint();
         }
         Autosave.stopAutoSave();
+        Audio.playClickSound();
+        Audio.stopTrafficAudio();
     }
 
     /**
@@ -317,6 +344,7 @@ public class StatisticsPanel extends JPanel {
         updateEditorButtonsVisibility();
         revalidate();
         repaint();
+        Audio.playClickSound();
     }
 
     /**
@@ -358,6 +386,9 @@ public class StatisticsPanel extends JPanel {
         repaint();
     }
 
+    /**
+    * Hides all specific statistics related to roads, vehicles, intersections, and buildings
+    */
     private void hideAllSpecificStats() {
         setVisibleRoadStats(false);
         setVisibleVehicleStats(false);
@@ -365,6 +396,26 @@ public class StatisticsPanel extends JPanel {
         setVisibleBuildingStats(false);
     }
 
+    /**
+    * Sets the visibility of general simulation statistics such as average distance, travel time, fuel consumption, etc
+    *
+    * @param visible true to show the statistics, false to hide them
+    */
+    private void setVisibleOtherStats(boolean visible){
+        averageDistanceLabel.setVisible(visible);
+        averageTravelTimeLabel.setVisible(visible);
+        fuelConsumptionLabel.setVisible(visible);
+        averageSpeedLabel.setVisible(visible);
+        averageWaitLabel.setVisible(visible);
+        trafficJamLabel.setVisible(visible);
+        roadTraversalTimeLabel.setVisible(visible);
+    }
+
+    /**
+    * Sets the visibility of road-specific statistics labels
+    *
+    * @param visible true to show the road statistics, false to hide them
+    */
     private void setVisibleRoadStats(boolean visible) {
         roadId.setVisible(visible);
         roadName.setVisible(visible);
@@ -373,6 +424,11 @@ public class StatisticsPanel extends JPanel {
         roadLength.setVisible(visible);
     }
 
+    /**
+    * Sets the visibility of vehicle-specific statistics labels
+    *
+    * @param visible true to show the vehicle statistics, false to hide them
+    */
     private void setVisibleVehicleStats(boolean visible) {
         speed.setVisible(visible);
         width.setVisible(visible);
@@ -381,6 +437,11 @@ public class StatisticsPanel extends JPanel {
         accelerationSpeed.setVisible(visible);
     }
 
+    /**
+     * Sets the visibility of intersection-specific statistics labels
+     *
+     * @param visible true to show the intersection statistics, false to hide them
+     */
     private void setVisibleIntersectionStats(boolean visible) {
         intersectionId.setVisible(visible);
         intersectionName.setVisible(visible);
@@ -390,17 +451,28 @@ public class StatisticsPanel extends JPanel {
         intersectionHeight.setVisible(visible);
     }
 
+    /**
+     * Sets the visibility of building-specific statistics labels
+     *
+     * @param visible true to show the building statistics, false to hide them
+     */
     private void setVisibleBuildingStats(boolean visible) {
         buildingWidth.setVisible(visible);
         buildingLength.setVisible(visible);
     }
 
+    /**
+    * Adds a new road to the editor at coordinates (0, 0) and repaints the map panel if present
+    */
     private void addRoad() {
         selectorEditor.setEditorType(SELECTABLE.ROAD);
         selectorEditor.addItem(0, 0);
         if (mapPanel != null) mapPanel.repaint();
     }
 
+    /**
+    * Removes the currently selected item from the editor, if any is selected, and repaints the panel
+    */
     private void remove() {
         if (selectorEditor.isSelected()) {
             selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
@@ -408,11 +480,17 @@ public class StatisticsPanel extends JPanel {
         }
     }
 
+    /**
+    * Adds a new building to the editor at coordinates (0, 0)
+    */
     private void addBuilding() {
         selectorEditor.setEditorType(SELECTABLE.BUILDING);
         selectorEditor.addItem(0, 0);
     }
 
+    /**
+    * Saves the current city map to a file using object serialization
+    */
     private void saveMap() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("map.sav"))) {
             oos.writeObject(selectorEditor.getCity());
@@ -443,5 +521,60 @@ public class StatisticsPanel extends JPanel {
 
     public void setMapPanel(MapPanel mapPanel) {
         this.mapPanel = mapPanel;
+    }
+
+    /**
+     * Updates the visibility of statistics panels based on the selected category from the dropdown menu
+     */
+    private void updateStatsVisibilityByCategory() {
+        hideAllSpecificStats();
+    
+        String selected = (String) options.getSelectedItem();
+        if (selected == null) return;
+    
+        switch (selected) {
+            case "Road statistics" :
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(true);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Vehicles statistics" :
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(true);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Buildings statistics" : 
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(true);
+                totalIntersections.setVisible(false);
+                break;
+
+            case "Intersections statistics" : 
+                setVisibleOtherStats(false);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(true);
+                break;
+                
+            case "Other" :
+                setVisibleOtherStats(true);
+                totalRoads.setVisible(false);
+                totalVehicles.setVisible(false);
+                totalBuildings.setVisible(false);
+                totalIntersections.setVisible(false);
+                break;
+        }
+    
+        revalidate();
+        repaint();
     }
 }
