@@ -13,6 +13,8 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+
+import controller.Audio;
 import controller.SelectorEditor;
 
 import model.*;
@@ -32,6 +34,7 @@ public class MainFrame {
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         mainFrame.setSize(toolkit.getScreenSize());
+        Audio.init();
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
         mainFrame.setContentPane(welcomePanel); // Sets the WelcomePanel as the
                                                                                         // content pane

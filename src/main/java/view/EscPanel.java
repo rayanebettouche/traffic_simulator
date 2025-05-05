@@ -30,7 +30,6 @@ public class EscPanel extends JPanel {
      */
     public EscPanel(CityMap cityMap) {
         this.cityMap = cityMap;
-        this.audio = new Audio("");
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
@@ -121,20 +120,21 @@ public class EscPanel extends JPanel {
         JCheckBox muteCheckbox = new JCheckBox("Mute", true);
         muteCheckbox.addActionListener(e -> {
             if (muteCheckbox.isSelected()) {
-                audio.stop();
+                Audio.stopTrafficAudio();
                 System.out.println("Muted");
             } else {
-                audio.play(true);
+                Audio.playTrafficAudio();
+                Audio.loopTrafficAudio();
                 System.out.println("Unmuted");
             }
         });
 
-        JSlider volumeSlider = new JSlider(0, 100, 100);
+        JSlider volumeSlider = new JSlider(0, 100, 100);  // Volume range from 0 to 100
         volumeSlider.addChangeListener(e -> {
-            int volume = volumeSlider.getValue();
-            audio.setVolume(volume);
-            System.out.println("Volume: " + volume);
-        });
+        int volume = volumeSlider.getValue();  // Get the current value of the slider
+        Audio.setVolume(Audio.getTrafficAudio(), volume / 100.0f);  // Set the volume for trafficAudio
+        System.out.println("Volume: " + volume);
+    });
 
         audioPanel.add(muteCheckbox);
         audioPanel.add(volumeSlider);
@@ -178,6 +178,7 @@ public class EscPanel extends JPanel {
         if (window != null) {
             window.dispose();
         }
+        Audio.playClickSound();
     }
 
     /**
@@ -190,6 +191,7 @@ public class EscPanel extends JPanel {
         } else {
             System.out.println("Save error: cityMap is null");
         }
+        Audio.playClickSound();
     }
 
     /**
@@ -221,6 +223,8 @@ public class EscPanel extends JPanel {
         toggleVisibility(resumeButton, saveButton, settingsButton, quitButton, audioButton, themeButton, backButton);
         audioPanel.setVisible(false);
         themePanel.setVisible(false);
+        autosaveCheckbox.setVisible(false);
+        Audio.playClickSound();
     }
 
     /**
@@ -238,6 +242,7 @@ public class EscPanel extends JPanel {
         }
         revalidate();
         repaint();
+        Audio.playClickSound();
     }
 
     /**
@@ -251,5 +256,6 @@ public class EscPanel extends JPanel {
         }
         revalidate();
         repaint();
+        Audio.playClickSound();
     }
 }

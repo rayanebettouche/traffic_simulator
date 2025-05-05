@@ -16,6 +16,7 @@ import model.Road;
 import model.Selectable;
 import model.Statistics;
 import model.Vehicules.Vehicles;
+import controller.Audio;
 import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
 /**
@@ -317,6 +318,7 @@ public class StatisticsPanel extends JPanel {
         graphFrame.pack();
         graphFrame.setLocationRelativeTo(this);
         graphFrame.setVisible(true);
+        Audio.playClickSound();
     }
 
     /**
@@ -330,6 +332,8 @@ public class StatisticsPanel extends JPanel {
             topFrame.repaint();
         }
         Autosave.stopAutoSave();
+        Audio.playClickSound();
+        Audio.stopTrafficAudio();
     }
 
     /**
@@ -340,6 +344,7 @@ public class StatisticsPanel extends JPanel {
         updateEditorButtonsVisibility();
         revalidate();
         repaint();
+        Audio.playClickSound();
     }
 
     /**

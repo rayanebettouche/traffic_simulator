@@ -9,6 +9,8 @@ import model.Statistics;
 import java.awt.*;
 import java.awt.event.*;
 
+import controller.Audio;
+
 /**
  * Class representing the game's welcome panel
  * Contains options such as starting a new game, continuing, or quitting
@@ -72,6 +74,12 @@ public class WelcomePanel extends JPanel {
                 button.setBackground(Color.BLUE);
             }
         });
+
+        button.addActionListener(e -> {
+            Audio.playClickSound();
+            listener.actionPerformed(e); // Exécute l'action réelle du bouton
+        });
+
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Arial", Font.BOLD, 15));
         add(button); // Adds the button to the panel
