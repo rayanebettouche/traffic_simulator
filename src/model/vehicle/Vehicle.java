@@ -1,5 +1,6 @@
 package model.vehicle;
 
+import model.map.Intersection;
 import model.map.Lane;
 
 import java.util.List;
@@ -27,9 +28,8 @@ public class Vehicle {
     }
 
     public void update(double deltaTime, double simulationTime) {
-        if (path == null || pathIndex >= path.size()) {
+        if (path == null || pathIndex >= path.size())
             return;
-        }
 
         currentSpeed = Math.min(currentSpeed + 3.0 * deltaTime, maxSpeed);
         double distanceToMove = currentSpeed * deltaTime;
@@ -43,7 +43,22 @@ public class Vehicle {
                 positionOnLane += distanceToMove;
                 distanceToMove = 0;
             } else {
-                // change lane, remove vehicle from current lane
+                // 🚦⚠️ 正确位置：准备跨 Lane 时判断红绿灯
+                Intersection nextIntersection = lane.getTo();
+                boolean greenLight = true;
+
+                if (nextIntersection != null && nextIntersection.getTrafficLightManager() != null) {
+                    greenLight = nextIntersection.getTrafficLightManager().isGreen(lane);
+                }
+
+                if (!greenLight) {
+                    // 🚨红灯，不换 lane，只移动到 lane 尾部
+                    positionOnLane = laneLength - 0.1; // 安全距离
+                    currentSpeed = 0.0;
+                    return;
+                }
+
+                // ✅ 绿灯，执行换 lane
                 if (currentLane != null) {
                     currentLane.getVehicles().remove(this);
                 }
@@ -52,13 +67,13 @@ public class Vehicle {
                 pathIndex++;
                 positionOnLane = 0.0;
 
-                // adds to next lane if it exists
                 if (pathIndex < path.size()) {
                     currentLane = path.get(pathIndex);
                     currentLane.getVehicles().add(this);
                 } else {
                     currentLane = null;
                     System.out.println("Vehicle reached destination.");
+                    return;
                 }
             }
         }

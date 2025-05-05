@@ -191,22 +191,47 @@ public class MapPanel extends JPanel {
     private void drawVehicles(Graphics2D g) {
         if (vehicleController == null)
             return;
+
         g.setColor(Color.BLACK);
+        double offsetStep = 6 * scale;
 
         for (Vehicle v : vehicleController.getVehicles()) {
             Lane lane = v.getCurrentLane();
             if (lane == null)
                 continue;
 
-            Point pFrom = centerPoint(lane.getFrom().getLocation());
-            Point pTo = centerPoint(lane.getTo().getLocation());
+            Intersection from = lane.getFrom();
+            Intersection to = lane.getTo();
+            if (from == null || to == null)
+                continue;
 
-            double ratio = v.getPositionOnLane() / lane.getLength();
-            int x = (int) (pFrom.x + (pTo.x - pFrom.x) * ratio);
-            int y = (int) (pFrom.y + (pTo.y - pFrom.y) * ratio);
+            List<Lane> sameDirectionLanes = cityMap.getLanesFromTo(from, to); // 你需要提供这个函数，返回一条路上同方向的 lane 列表
+            int index = sameDirectionLanes.indexOf(lane);
+            if (index == -1)
+                index = 0; // fallback
+
+            Point pFrom = centerPoint(from.getLocation());
+            Point pTo = centerPoint(to.getLocation());
+
+            double dx = pTo.x - pFrom.x;
+            double dy = pTo.y - pFrom.y;
+            double len = Math.sqrt(dx * dx + dy * dy);
+            double ux = dx / len;
+            double uy = dy / len;
+
+            double nx = -uy;
+            double ny = ux;
+
+            double pos = v.getPositionOnLane();
+            double ratio = pos / lane.getLength();
+
+            double offset = (index + 0.5) * offsetStep;
+
+            double px = pFrom.x + nx * offset + ux * ratio * len;
+            double py = pFrom.y + ny * offset + uy * ratio * len;
 
             int r = (int) (5 * scale);
-            g.fillOval(x - r, y - r, 2 * r, 2 * r);
+            g.fillOval((int) px - r, (int) py - r, 2 * r, 2 * r);
         }
     }
 
@@ -400,22 +425,51 @@ public class MapPanel extends JPanel {
     }
 
     private void drawTrafficLights(Graphics2D g) {
-        for (Lane lane : cityMap.getLanes()) {
-            Intersection to = lane.getTo();
-            if (to == null || to.getTrafficLightManager() == null)
+        double offsetStep = 6 * scale; // 和 drawLanes 一致
+        Color red = new Color(200, 50, 50);
+        Color green = new Color(50, 200, 50);
+
+        for (Road road : cityMap.getRoads()) {
+            drawTrafficLightsForLanes(g, road.getLanesAtoB(), road.getA(), road.getB(), offsetStep, green, red);
+            drawTrafficLightsForLanes(g, road.getLanesBtoA(), road.getB(), road.getA(), offsetStep, green, red);
+        }
+    }
+
+    private void drawTrafficLightsForLanes(Graphics2D g, List<Lane> lanes, Intersection from, Intersection to,
+            double offsetStep, Color greenColor, Color redColor) {
+        if (lanes == null || lanes.isEmpty())
+            return;
+
+        Point pFrom = centerPoint(from.getLocation());
+        Point pTo = centerPoint(to.getLocation());
+
+        double dx = pTo.x - pFrom.x;
+        double dy = pTo.y - pFrom.y;
+        double len = Math.sqrt(dx * dx + dy * dy);
+        double ux = dx / len;
+        double uy = dy / len;
+
+        // 法向量
+        double nx = -uy;
+        double ny = ux;
+
+        for (int i = 0; i < lanes.size(); i++) {
+            Lane lane = lanes.get(i);
+            Intersection end = lane.getTo();
+            if (end == null || end.getTrafficLightManager() == null)
                 continue;
 
-            boolean green = to.getTrafficLightManager().isGreen(lane);
+            boolean green = end.getTrafficLightManager().isGreen(lane);
 
-            // 找 lane 的起点坐标，往前偏移一点显示灯
-            Point pFrom = centerPoint(lane.getFrom().getLocation());
-            Point pTo = centerPoint(lane.getTo().getLocation());
+            double offset = (i + 0.5) * offsetStep;
+            double px = pFrom.x + nx * offset + ux * 10; // 起点基础偏移
+            double py = pFrom.y + ny * offset + uy * 10;
 
-            int r = (int) (6 * scale);
-            int cx = (int) (pFrom.x + (pTo.x - pFrom.x) * 0.1);
-            int cy = (int) (pFrom.y + (pTo.y - pFrom.y) * 0.1);
+            int r = (int) (5 * scale);
+            int cx = (int) px;
+            int cy = (int) py;
 
-            g.setColor(green ? Color.GREEN : Color.RED);
+            g.setColor(green ? greenColor : redColor);
             g.fillOval(cx - r, cy - r, 2 * r, 2 * r);
             g.setColor(Color.BLACK);
             g.drawOval(cx - r, cy - r, 2 * r, 2 * r);

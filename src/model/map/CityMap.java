@@ -144,4 +144,17 @@ public class CityMap {
         lanes.removeAll(toRemove);
     }
 
+    public List<Lane> getLanesFromTo(Intersection from, Intersection to) {
+        List<Lane> result = new ArrayList<>();
+        for (Road road : roads) {
+            if (road.connects(from, to))
+                for (Lane l : road.getAllLanes()) {
+                    if (l.getFrom() == from && l.getTo() == to && result.contains(l) == false) {
+                        result.add(l);
+                    }
+                }
+        }
+        return result;
+    }
+
 }

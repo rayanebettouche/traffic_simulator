@@ -157,6 +157,11 @@ public class MainFrame extends JFrame {
             clock.advanceTime();
             vehicleController.updateAll();
             mapPanel.repaint();
+            for (Intersection i : cityMap.getIntersections()) {
+                if (i.getTrafficLightManager() != null) {
+                    i.getTrafficLightManager().update(clock.getCurrentTime());
+                }
+            }
         });
         simulationTimer.start();
         System.out.println("Simulation started.");
@@ -184,10 +189,14 @@ public class MainFrame extends JFrame {
         Road DA = cityMap.buildRoadBetween(D, A);
 
         // 每个方向设一条 Lane
-        controller.setLaneCount(AB, A, B, 1);
-        controller.setLaneCount(BC, B, C, 1);
-        controller.setLaneCount(CD, C, D, 1);
-        controller.setLaneCount(DA, D, A, 1);
+        controller.setLaneCount(AB, B, A, 2);
+        controller.setLaneCount(AB, A, B, 2);
+        controller.setLaneCount(BC, B, C, 2);
+        controller.setLaneCount(BC, C, B, 2);
+        controller.setLaneCount(CD, C, D, 2);
+        controller.setLaneCount(CD, D, C, 2);
+        controller.setLaneCount(DA, D, A, 2);
+        controller.setLaneCount(DA, A, D, 2);
     }
 
     public static void main(String[] args) {
