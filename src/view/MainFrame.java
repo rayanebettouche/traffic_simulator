@@ -43,6 +43,9 @@ public class MainFrame extends JFrame {
         // link panel with lane info
         mapPanel.setLaneInfoPanel(infoPanel);
 
+        JScrollPane scrollPane = new JScrollPane(mapPanel, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+                JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+
         // layout: left = map, right = info
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapPanel, infoPanel);
         split.setDividerLocation(1600);
@@ -64,6 +67,16 @@ public class MainFrame extends JFrame {
         JButton editLaneBtn = new JButton("edit lane");
         JButton buildBtn = new JButton("构建");
         JButton simulateBtn = new JButton("开始仿真");
+
+        JToggleButton editorToggle = new JToggleButton("Editor");
+        editorToggle.addItemListener(e -> {
+            boolean constructed = editorToggle.isSelected();
+            mapPanel.setConstructedView(constructed);
+            if (constructed) {
+                new MapStructureBuilder(cityMap).build();
+            }
+        });
+        panel.add(editorToggle);
 
         placeIntersectionBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.PLACE_INTERSECTION));
         connectRoadBtn.addActionListener(e -> controller.setMode(MapEditorController.Mode.CONNECT_ROAD));
