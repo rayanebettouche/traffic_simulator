@@ -41,13 +41,11 @@ public class Selector {
     private boolean isMultiSelection = false; // Indicates if multiple items are selected
     private List<Selectable> selectedItems; // List of selected items
 
-    private TraficManager m;
 
     // Constructor for the Selector class
     public Selector(CityMap city) {
         this.city = city; // Initialize the city map
         selectedItems = new ArrayList<>();
-        m = new TraficManager();
     }
 
     public void handleselction(int x, int y) {
@@ -161,7 +159,7 @@ public class Selector {
         for (Selectable s : selectedItems) {
             if(s instanceof Lane){
                 Lane lane =(Lane)s;
-                lane.getRoad().select();
+                lane.select();
             }
             s.select();
         }

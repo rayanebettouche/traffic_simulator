@@ -237,6 +237,14 @@ public class MapPanel extends JPanel {
                             (int) Math.round((road.getY() + Lane.getLANE_WIDTH() * i) * zoom_factor),
                             (int) Math.round(road.getLength() * zoom_factor),
                             (int) Math.round(Lane.getLANE_WIDTH() * zoom_factor));
+                            if(lane.isSelected()){
+                                gc.setColor(Color.green);
+                                gc.fillRect((int) Math.round(road.getX() * zoom_factor),
+                            (int) Math.round((road.getY() + Lane.getLANE_WIDTH() * i) * zoom_factor),
+                            (int) Math.round(road.getLength() * zoom_factor),
+                            (int) Math.round(Lane.getLANE_WIDTH() * zoom_factor));
+                            gc.setColor(Color.GRAY);
+                            }
                     Point point = lane.getCenter(50, 20);
                     gc.drawImage(imageManager.loadImageAsImage(lane.getDirectionpath()),
                             (int) Math.round(point.getX() * zoom_factor),
