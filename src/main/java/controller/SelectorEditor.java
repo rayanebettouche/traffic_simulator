@@ -80,8 +80,8 @@ public class SelectorEditor {
 												.getX()
 												|| intersectionView.getIntersection()
 														.getY() == ((Intersection) selectedItem).getY())){
-															Road road = new Road(1, "road1", (Intersection) selectedItem, intersectionView.getIntersection(), 130, 1, null);
-															city.getRoads().add(road);
+															//Road road = new Road(1, "road1", (Intersection) selectedItem, intersectionView.getIntersection(), 130, 1, null);
+															//city.getRoads().add(road);
 														}
 							}
 						} else if (editorDelete) {
