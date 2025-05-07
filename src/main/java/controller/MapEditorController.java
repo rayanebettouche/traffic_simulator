@@ -16,7 +16,7 @@ public class MapEditorController {
         this.gridOccupied = new boolean[gridWidth][gridHeight];
     }
 
-    // grid-based methods
+    // ------grid-based methods------
     private boolean isGridFree(int x, int y) {
         return x >= 0 && x < gridWidth && y >= 0 && y < gridHeight && !gridOccupied[x][y];
     }
@@ -33,7 +33,7 @@ public class MapEditorController {
         }
     }
 
-    // road operations
+    // -----road operations-------
     public boolean addRoad(int id, String name, Intersection from, Intersection to,
             int speedLimit, int numLanes) {
         int x1 = from.getX();
@@ -99,6 +99,25 @@ public class MapEditorController {
         // remove the road from the intersections
         road.getStartIntersection().getOutgoingRoads().remove(road);
         road.getEndIntersection().getIncomingRoads().remove(road);
+
+        return true;
+    }
+
+    // -----intersection operations-------
+    public boolean addIntersection(int id, String name, int x, int y) {
+        // checks if the intersection is already occupied and if the coordinates are
+        // valid
+        if (x < 0 || x >= gridWidth || y < 0 || y >= gridHeight)
+            return false;
+        if (!isGridFree(x, y))
+            return false;
+
+        // construct the intersection and add it to the city map
+        Intersection intersection = new Intersection(id, name, x, y);
+        cityMap.getIntersections().add(intersection);
+
+        // marks the coordinate as used
+        occupyGrid(x, y);
 
         return true;
     }
