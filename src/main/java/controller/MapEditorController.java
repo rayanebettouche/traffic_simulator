@@ -69,4 +69,38 @@ public class MapEditorController {
         return true;
     }
 
+    public boolean removeRoad(Road road) {
+        if (!cityMap.getRoads().contains(road))
+            return false;
+
+        int x1 = road.getStartIntersection().getX();
+        int y1 = road.getStartIntersection().getY();
+        int x2 = road.getEndIntersection().getX();
+        int y2 = road.getEndIntersection().getY();
+
+        // free the grids occupied by the road
+        if (x1 == x2) {
+            for (int y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) {
+                freeGrid(x1, y);
+            }
+        } else if (y1 == y2) {
+            for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
+                freeGrid(x, y1);
+            }
+        } else {
+            // illegal road, should not happen
+            System.out.println("Illegal road removal: not horizontal or vertical.");
+            return false;
+        }
+
+        // remove the road from the city map
+        cityMap.getRoads().remove(road);
+
+        // remove the road from the intersections
+        road.getStartIntersection().getOutgoingRoads().remove(road);
+        road.getEndIntersection().getIncomingRoads().remove(road);
+
+        return true;
+    }
+
 }
