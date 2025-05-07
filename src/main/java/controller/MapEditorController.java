@@ -16,4 +16,21 @@ public class MapEditorController {
         this.gridOccupied = new boolean[gridWidth][gridHeight];
     }
 
+    // grid-based methods
+    private boolean isGridFree(int x, int y) {
+        return x >= 0 && x < gridWidth && y >= 0 && y < gridHeight && !gridOccupied[x][y];
+    }
+
+    private void occupyGrid(int x, int y) {
+        if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
+            gridOccupied[x][y] = true;
+        }
+    }
+
+    private void freeGrid(int x, int y) {
+        if (x >= 0 && x < gridWidth && y >= 0 && y < gridHeight) {
+            gridOccupied[x][y] = false;
+        }
+    }
+
 }
