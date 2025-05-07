@@ -43,7 +43,7 @@ public class WelcomePanel extends JPanel {
         addButton("Start New Game", e -> startNewGame()); // Start a new game
         addButton("Continue Game", e -> loadGame()); // Continue a saved game
         addButton("Quit", e -> System.exit(0)); // Quit the game
-
+        addButton("Personnalise Map", e -> personalise_a_map());
 
     }
 
@@ -67,6 +67,7 @@ public class WelcomePanel extends JPanel {
             public void mouseEntered(MouseEvent evt) {
                 button.setBackground(new Color(0, 80, 180));
             }
+
             public void mouseExited(MouseEvent evt) {
                 button.setBackground(Color.BLUE);
             }
@@ -84,7 +85,6 @@ public class WelcomePanel extends JPanel {
         System.out.println("Start New Game");
 
         Statistics statistics = new Statistics();
-
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
             topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
@@ -110,6 +110,15 @@ public class WelcomePanel extends JPanel {
             }
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void personalise_a_map() {
+        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (topFrame != null) {
+            topFrame.setContentPane(new MapEditor(null));
+            topFrame.revalidate();
+            topFrame.repaint();
         }
     }
 
