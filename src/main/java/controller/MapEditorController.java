@@ -1,6 +1,8 @@
 package controller;
 
 import model.*;
+import model.Vehicules.Vehicles;
+
 import java.util.*;
 
 public class MapEditorController {
@@ -135,6 +137,67 @@ public class MapEditorController {
         cityMap.getIntersections().remove(intersection);
 
         freeGrid(intersection.getX(), intersection.getY());
+
+        return true;
+    }
+
+    // -----building operations-------
+    public boolean addBuilding(Buildings building) {
+        // TODO:adding buildings is not supported by the current version of the code
+
+        // int x0 = (int) building.getX();
+        // int y0 = (int) building.getY();
+        // int w = (int) building.getWidth();
+        // int h = (int) building.getLength();
+
+        // for (int x = x0; x < x0 + w; x++) {
+        // for (int y = y0; y < y0 + h; y++) {
+        // if (!isGridFree(x, y))
+        // return false;
+        // }
+        // }
+
+        // for (int x = x0; x < x0 + w; x++) {
+        // for (int y = y0; y < y0 + h; y++) {
+        // occupyGrid(x, y);
+        // }
+        // }
+
+        // cityMap.getResidences().(building);
+        return true;
+    }
+
+    public boolean removeBuilding(Buildings building) {
+        if (!cityMap.getResidences().contains(building))
+            return false;
+
+        int x0 = (int) building.getX();
+        int y0 = (int) building.getY();
+        int w = (int) building.getWidth();
+        int h = (int) building.getLength();
+
+        for (int x = x0; x < x0 + w; x++) {
+            for (int y = y0; y < y0 + h; y++) {
+                freeGrid(x, y);
+            }
+        }
+
+        cityMap.getResidences().remove(building);
+        return true;
+    }
+
+    // -----vehicle operations-------
+    public boolean addVehicle(Vehicles vehicle) {
+        // TODO:why is currentLane of vehicle protected?
+
+        Lane lane = vehicle.getLane();
+
+        if (lane == null || !cityMap.getRoads().contains(vehicle.getCurrentRoad())) {
+            return false; // vehicle's lane is not valid or the road is not in the city map
+        }
+
+        cityMap.getVehicles().add(vehicle);
+        lane.getVehicles().add(vehicle);
 
         return true;
     }
