@@ -9,11 +9,11 @@ public class MapEditorController {
     private final int gridWidth;
     private final int gridHeight;
 
-    public MapEditorController(CityMap cityMap, int width, int height) {
+    public MapEditorController(CityMap cityMap) {
         this.cityMap = cityMap;
-        this.gridWidth = width;
-        this.gridHeight = height;
-        this.gridOccupied = new boolean[width][height];
+        this.gridWidth = cityMap.getWidth();
+        this.gridHeight = cityMap.getHeight();
+        this.gridOccupied = new boolean[gridWidth][gridHeight];
     }
 
 }
