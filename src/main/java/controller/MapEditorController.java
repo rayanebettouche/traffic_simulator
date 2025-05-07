@@ -122,4 +122,21 @@ public class MapEditorController {
         return true;
     }
 
+    public boolean removeIntersection(Intersection intersection) {
+        if (!cityMap.getIntersections().contains(intersection))
+            return false;
+
+        // checks if the intersection is connected to any roads
+        if (!intersection.getIncomingRoads().isEmpty() || !intersection.getOutgoingRoads().isEmpty()) {
+            return false; // cannot remove an intersection with connected roads, need to remove roads
+                          // first
+        }
+
+        cityMap.getIntersections().remove(intersection);
+
+        freeGrid(intersection.getX(), intersection.getY());
+
+        return true;
+    }
+
 }
