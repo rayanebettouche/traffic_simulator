@@ -39,9 +39,13 @@ public class CityMap implements Serializable{
     private List<Vehicles> vehicles;
     private List<Residences> residences; // list of residences
     private List<TrafficlightManager> trafficlightManagers;
-    private List<Area> roadSides;
+    private transient List<Area> roadSides;
 
-    private Area occupiedArea;
+    private transient Area occupiedArea;
+
+    // champs sérialisables correspondants
+    private List<Polygon> occupiedPolygons;
+    private List<Polygon> roadSidePolygons;
     private Timer timer;
 
     /*
@@ -452,6 +456,57 @@ public class CityMap implements Serializable{
             trafficlightManagers.add(manager);
         }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
+    }
+
+    public void prepareForSave() {
+        occupiedPolygons = new ArrayList<>();
+        roadSidePolygons = new ArrayList<>();
+    
+        if (occupiedArea != null) {
+            appendPolygonsFromArea(occupiedArea, occupiedPolygons);
+        }
+    
+        if (roadSides != null) {
+            for (Area area : roadSides) {
+                appendPolygonsFromArea(area, roadSidePolygons);
+            }
+        }
+    }
+
+    private void appendPolygonsFromArea(Area area, List<Polygon> targetList) {
+        PathIterator iterator = area.getPathIterator(null);
+        double[] coords = new double[6];
+        Polygon poly = new Polygon();
+        while (!iterator.isDone()) {
+            int type = iterator.currentSegment(coords);
+            switch (type) {
+                case PathIterator.SEG_MOVETO:
+                case PathIterator.SEG_LINETO:
+                    poly.addPoint((int) coords[0], (int) coords[1]);
+                    break;
+                case PathIterator.SEG_CLOSE:
+                    targetList.add(poly);
+                    poly = new Polygon();
+                    break;
+            }
+            iterator.next();
+        }
+    }
+
+    public void rebuildAfterLoad() {
+        occupiedArea = new Area();
+        if (occupiedPolygons != null) {
+            for (Polygon p : occupiedPolygons) {
+                occupiedArea.add(new Area(p));
+            }
+        }
+    
+        roadSides = new ArrayList<>();
+        if (roadSidePolygons != null) {
+            for (Polygon p : roadSidePolygons) {
+                roadSides.add(new Area(p));
+            }
+        }
     }
 
 }

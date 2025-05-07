@@ -96,8 +96,7 @@ public abstract class Vehicles implements Selectable, Serializable{
 					continue;
 				}
 				double distance = distanceToVehicle(vehicle);
-				System.out
-						.println("distance: " + distance + "-- x: " + x + " -- y: " + y + "  type: " + this.getClass());
+				//System.out.println("distance: " + distance + "-- x: " + x + " -- y: " + y + "  type: " + this.getClass());
 				if (distance < 0) {
 					continue;
 				} else if (distance - length < 0) {

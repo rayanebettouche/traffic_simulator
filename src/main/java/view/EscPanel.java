@@ -186,6 +186,7 @@ public class EscPanel extends JPanel {
      */
     private void saveGame() {
         if (cityMap != null) {
+            cityMap.prepareForSave();
             Save.save(cityMap);
             showTemporaryMessage("Game saved", 2000);
         } else {
