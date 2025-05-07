@@ -33,4 +33,40 @@ public class MapEditorController {
         }
     }
 
+    // road operations
+    public boolean addRoad(int id, String name, Intersection from, Intersection to,
+            int speedLimit, int numLanes) {
+        int x1 = from.getX();
+        int y1 = from.getY();
+        int x2 = to.getX();
+        int y2 = to.getY();
+
+        // only horizontal or vertical roads are allowed
+        if (x1 != x2 && y1 != y2)
+            return false;
+
+        List<int[]> pathGrids = new ArrayList<>();
+        if (x1 == x2) {
+            for (int y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) {
+                if (!isGridFree(x1, y))
+                    return false;
+                pathGrids.add(new int[] { x1, y });
+            }
+        } else {
+            for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
+                if (!isGridFree(x, y1))
+                    return false;
+                pathGrids.add(new int[] { x, y1 });
+            }
+        }
+        Road road = new Road(id, name, from, to, speedLimit, numLanes, null);
+        cityMap.getRoads().add(road);
+
+        for (int[] grid : pathGrids) {
+            occupyGrid(grid[0], grid[1]);
+        }
+
+        return true;
+    }
+
 }
