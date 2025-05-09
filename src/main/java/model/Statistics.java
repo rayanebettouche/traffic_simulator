@@ -1,10 +1,7 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 /**
  * Class for the statistics model of the traffic
@@ -41,9 +38,6 @@ public class Statistics {
     /** Number of total vehicles on screen */
     private int totalVehicles;
 
-    /** Mapping of road names to their respective traversal times */
-    private Map<String, Double> roadTraversalTimes;
-
     /** List of roads experiencing traffic jam */
     private List<String> roadTrafficJam;
 
@@ -55,29 +49,27 @@ public class Statistics {
 
     private int totalIntersections;
 
-    Random random = new Random();
-
 
 
     /**
      * Statistics constructor
      */
     public Statistics(CityMap cityMap) {
-        this.totalTravelDistance = 0;
+        for (int i = 0; i<cityMap.getVehicles().size(); i++){
+            this.totalTravelDistance += cityMap.getVehicles().get(i).getDistanceTraveled();
+        }
         this.totalTravelTime = 0;
-        this.totalFuelConsumption = 0;
+        for (int i = 0; i<cityMap.getVehicles().size(); i++){
+            this.totalFuelConsumption += cityMap.getVehicles().get(i).getConsumption();
+        }
         this.totalWaitingTime = 0;
         this.vehiclesAtTrafficLights = 0;
-        this.averageTravelDistance = 0;
+        this.averageTravelDistance = getAverageTravelDistance();
         this.averageTravelTime = 0;
-        this.averageFuelConsumption = 0;
+        this.averageFuelConsumption = getAverageFuelConsumption();
         this.averageWaitingTime = 0;
-        this.roadTraversalTimes = new HashMap<>();
         this.roadTrafficJam = new ArrayList<>();
         this.trafficOverTime = new ArrayList<>();
-        for (int i = 0; i < 50; i++) {
-            trafficOverTime.add(5 + random.nextInt(20)); 
-        }
         this.totalVehicles = cityMap.getVehicles().size();
         this.totalBuildings = cityMap.getResidences().size();
         this.totalRoads = cityMap.getRoads().size();
@@ -121,15 +113,6 @@ public class Statistics {
         vehiclesAtTrafficLights++;
     }
 
-    /**
-     * Updates the travel time for a specific road
-     * 
-     * @param roadName name of the road
-     * @param traversalTime time taken to traverse the road
-     */
-    public void updateRoadTraversalTime(String roadName, double traversalTime) {
-        roadTraversalTimes.put(roadName, traversalTime);
-    }
 
     /**
      * Updates the TrafficJam list
@@ -225,15 +208,6 @@ public class Statistics {
         }
     }
 
-    /**
-     * Getter road travel time
-     * 
-     * @param roadName name of the road
-     * @return travel time or 0 if the road is not recorded
-     */
-    public double getRoadTravelTime(int roadId) {
-        return roadTraversalTimes.getOrDefault(roadId, 0.0);
-    }
 
     /**
      * Getter list of traffic jam roads
@@ -267,10 +241,6 @@ public class Statistics {
         System.out.println("Average Travel Time: " + averageTravelTime);
         System.out.println("Average Fuel Consumption: " + averageFuelConsumption);
         System.out.println("Average Speed: " + getAverageSpeed());
-        System.out.println("Road Traversal Times:");
-        for (Map.Entry<String, Double> entry : roadTraversalTimes.entrySet()) {
-            System.out.println(entry.getKey() + ": " + entry.getValue());
-        }
         System.out.println("Traffic Jam Roads:");
         for (String road : roadTrafficJam) {
             System.out.println(road);

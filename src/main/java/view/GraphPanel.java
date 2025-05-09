@@ -1,6 +1,9 @@
 package view;
 
 import javax.swing.*;
+
+import model.Statistics;
+
 import java.awt.*;
 import java.util.List;
 import java.util.Random;
@@ -13,14 +16,16 @@ public class GraphPanel extends JPanel {
     private List<Integer> data; // List of data points
     private int totalPointsAdded = 0;
     private Timer updateTimer;
+    private Statistics statistics;
 
     /**
      * Constructs a GraphPanel with the provided data points
      *
      * @param data the list of integers representing the graph values
      */
-    public GraphPanel(List<Integer> data) {
+    public GraphPanel(Statistics statistics, List<Integer> data) {
         this.data = data;
+        this.statistics = statistics;
         setPreferredSize(new Dimension(400, 300));
         setBackground(Color.WHITE);
         startAutoUpdate(); // starts dynamic update
@@ -110,7 +115,7 @@ public class GraphPanel extends JPanel {
      */
     private void startAutoUpdate() {
         updateTimer = new Timer(1000, e -> {
-            int newValue = new Random().nextInt(100);
+            int newValue = statistics.getTotalVehicles();
             addDataPoint(newValue);
         });
         updateTimer.start();

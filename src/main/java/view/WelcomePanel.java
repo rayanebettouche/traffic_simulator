@@ -19,6 +19,7 @@ public class WelcomePanel extends JPanel {
 
     private Image backgroundImage;
     private CityMap map;
+    private MapPanel mapPanel;
 
     /**
      * Constructor for WelcomePanel
@@ -92,12 +93,12 @@ public class WelcomePanel extends JPanel {
     private void startNewGame() {
         System.out.println("Start New Game");
 
-        map = new CityMap();
-        Statistics statistics = new Statistics(map);
+        mapPanel = new MapPanel();
+        Statistics statistics = new Statistics(mapPanel.getMap());
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
             topFrame.revalidate();
             topFrame.repaint();
         }

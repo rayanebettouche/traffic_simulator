@@ -165,6 +165,9 @@ public abstract class Vehicles implements Selectable, Serializable{
 		Road actualRoad = path.getActualRoad();
 		if (actualRoad == null || currentLane == null)
 			return;
+
+		double oldX = x;
+		double oldY = y;
 		Direction dir = currentLane.getDirection();
 		// if (counter == 1) {
 		// System.out.println("actualRoad x: " + actualRoad.getEndIntersection().getX()
@@ -186,6 +189,12 @@ public abstract class Vehicles implements Selectable, Serializable{
 				x -= speed;
 				break;
 		}
+
+		double dx = x - oldX;
+    	double dy = y - oldY;
+    	double distance = Math.sqrt(dx * dx + dy * dy);
+    
+   		distanceTraveled += distance;
 		Intersection next = actualRoad.getEndIntersection();
 		// System.out.println("distanceTo: " + distanceTo(next));
 
@@ -609,6 +618,10 @@ public abstract class Vehicles implements Selectable, Serializable{
 
 	public double getSpeedSignBoard() {
 		return speedSignBoard;
+	}
+
+	public double getConsumption() {
+		return consumption;
 	}
 
 }

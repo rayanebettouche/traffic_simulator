@@ -309,7 +309,7 @@ public class StatisticsPanel extends JPanel {
     private void showTrafficGraph() {
         List<Integer> trafficData = statistics.getTrafficOverTime();
         JFrame graphFrame = new JFrame("Traffic Graph");
-        GraphPanel graphPanel = new GraphPanel(trafficData);
+        GraphPanel graphPanel = new GraphPanel(statistics, trafficData);
         for (int i = 0; i<trafficData.size(); i++){
             graphPanel.addDataPoint(trafficData.get(i));
         }
