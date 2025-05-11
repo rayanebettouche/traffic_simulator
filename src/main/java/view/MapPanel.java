@@ -50,6 +50,7 @@ public class MapPanel extends JPanel {
     public MapPanel() {
         super();
         setLayout(null);
+        //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
         selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
@@ -59,6 +60,10 @@ public class MapPanel extends JPanel {
 
                     if (map == null) {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
+                        if (MainFrame.sharedEscPanel != null) {
+                            MainFrame.sharedEscPanel.setMap(map);
+                        }
+                        System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
                     }
                     add_labels();
                     selector = new Selector(map);
@@ -92,7 +97,11 @@ public class MapPanel extends JPanel {
         }
     }
 
+    
+
     public void drawMap() {
+
+        //System.out.println("Intersections at construction: " + map.getIntersections().size());
 
         for (Road road : map.getRoads()) {
             // System.out.println("the road has a direction " + road.getDirection());

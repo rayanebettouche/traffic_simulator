@@ -18,8 +18,10 @@ public class MainPanel extends JPanel {
 
     public MainPanel(StatisticsPanel statistics, MapPanel map) {
         this.statistics = statistics;
+        this.map = map;
         map.setStatisticsPanel(statistics);
         statistics.setMapPanel(map);
+        //System.out.println("Intersections at construction: " + map.getMap().getIntersections().size());
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
             setBounds(new Rectangle(window.getSize()));

@@ -61,7 +61,7 @@ public class WelcomePanel extends JPanel {
         JButton button = new JButton(text); // Creates a button with the given text
         button.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the button horizontally
         button.setMaximumSize(new Dimension(200, 40)); // Sets the button's maximum size
-        button.addActionListener(listener); // Associates the event listener
+        //button.addActionListener(listener); // Associates the event listener
         button.setBackground(Color.BLUE);
         button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -95,10 +95,12 @@ public class WelcomePanel extends JPanel {
 
         map = new CityMap();
         Statistics statistics = new Statistics(map);
+        MapPanel mapPanel = new MapPanel();
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+            //System.out.println("Intersections at construction: " + mapPanel.getMap().getIntersections().size());
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -116,6 +118,7 @@ public class WelcomePanel extends JPanel {
         if (loadedMap != null) {
             loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
+            System.out.println("Loaded intersections: " + (map != null ? map.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
                 topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
