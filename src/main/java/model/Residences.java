@@ -20,7 +20,7 @@ public class Residences implements Serializable{
     private int width;
 
     private int height;
-    private Area freeArea;
+    private transient Area freeArea;
 
     public Residences(int x, int y, int width, int height) {
         this.x = x;

@@ -118,7 +118,7 @@ public class WelcomePanel extends JPanel {
         if (loadedMap != null) {
             loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
-            System.out.println("Loaded intersections: " + (map != null ? map.getIntersections().size() : "—"));
+            System.out.println("Loaded intersections: " + (loadedMap != null ? loadedMap.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
                 topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));

@@ -60,11 +60,11 @@ public class MapPanel extends JPanel {
 
                     if (map == null) {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
-                        if (MainFrame.sharedEscPanel != null) {
-                            MainFrame.sharedEscPanel.setMap(map);
-                        }
-                        System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
                     }
+                    if (MainFrame.sharedEscPanel != null) {
+                        MainFrame.sharedEscPanel.setMap(map);
+                    }
+                    //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
                     add_labels();
                     selector = new Selector(map);
                     drawMap();
