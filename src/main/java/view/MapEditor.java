@@ -3,17 +3,24 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.LayoutManager;
 import java.awt.Rectangle;
+import java.awt.Window;
+import java.awt.event.WindowEvent;
+import java.lang.ModuleLayer.Controller;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JToolBar;
+import javax.swing.SwingUtilities;
 import javax.swing.border.Border;
 
 import controller.EditorController;
+import controller.MapEditorController;
 import model.CityMap;
 import model.Intersection;
 import utils.ImageManager;
@@ -23,7 +30,7 @@ public class MapEditor extends JPanel {
     private JToolBar toolBar;
     private JPanel mapPanel;
     private JPanel toolbarPanel;
-    private EditorController controller;
+    private MapEditorController controller;
 
     public MapEditor(CityMap city) {
         super();
@@ -31,44 +38,78 @@ public class MapEditor extends JPanel {
         setPreferredSize(new Dimension(3000, 3000));
         mapPanel = new MapCanvas();
         mapPanel.setLayout(null);
-        toolbarPanel = new JPanel();
-        toolBar.add(createToolBar());
-        add(toolBar,BorderLayout.NORTH);
-        add(mapPanel,BorderLayout.CENTER);
-
-
+        this.toolbarPanel = new JPanel();
+        toolBar = createToolBar();
+        toolbarPanel.add(toolBar, BorderLayout.CENTER);
+        add(toolbarPanel, BorderLayout.NORTH);
+        JScrollPane scrollPane = new JScrollPane(mapPanel);
+        add(scrollPane, BorderLayout.CENTER);
+        this.controller = new MapEditorController(city);
 
     }
 
     public JToolBar createToolBar() {
         ImageManager imageManager = ImageManager.getInstance();
-        JButton addRoad = new JButton(imageManager.loadImage("/addRoad.png"));
+        JButton addRoad = new JButton(new ImageIcon(
+                imageManager.loadImage("/addRoad.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addRoad.setToolTipText("Add a Road");
-        JButton addVehicle = new JButton(imageManager.loadImage("/addVehicle.png"));
+        addRoad.addActionListener(e -> controller.addRoad(WIDTH, TOOL_TIP_TEXT_KEY, null, null, ERROR, ALLBITS, ABORT));
+        JButton addVehicle = new JButton(new ImageIcon(
+                imageManager.loadImage("/addVehicle.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addVehicle.setToolTipText("Add a Vehicle");
-        JButton accept = new JButton(imageManager.loadImage("/accept.png"));
+        addVehicle.addActionListener(e -> controller.addVehicle(null));
+        JButton accept = new JButton(new ImageIcon(
+                imageManager.loadImage("/accept.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         accept.setToolTipText("Apply changes");
-        JButton deletCmp = new JButton(imageManager.loadImage("/deletCmp.png"));
+        accept.addActionListener(e -> {
+            int result = JOptionPane.showConfirmDialog(this, "voulez vous valider les changements?", "Accept",
+                    JOptionPane.YES_NO_CANCEL_OPTION);
+            if (result == JOptionPane.YES_OPTION) {
+                controller.updateMap();
+            }
+        });
+        JButton deletCmp = new JButton(new ImageIcon(
+                imageManager.loadImage("/deletCmp.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         deletCmp.setToolTipText("Delet a component");
+
+        JButton clearMap = new JButton(new ImageIcon(
+                imageManager.loadImageAsImage("/clear.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
+        clearMap.setToolTipText("Clear the map");
+        clearMap.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Are you sure to clear the map? if you confirm there is no way to reset this version",
+                    "confirmation", JOptionPane.YES_NO_CANCEL_OPTION);
+
+            if (confirm == JOptionPane.YES_OPTION)
+                controller.clearMap();
+        });
+
+        JButton exit = new JButton(new ImageIcon(
+                imageManager.loadImageAsImage("/exit.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
+        exit.setToolTipText("Exit");
+        exit.addActionListener(e -> exit());
         JToolBar toolBar = new JToolBar();
+        toolBar.setPreferredSize(new Dimension(1000, 100));
         toolBar.add(addRoad);
         toolBar.add(addVehicle);
         toolBar.add(accept);
         toolBar.add(deletCmp);
+        toolBar.add(clearMap);
         return toolBar;
 
     }
 
     @Override
     protected void paintComponent(Graphics gc) {
-        MapPanel.drawMap(mapPanel.getGraphics(), controller.getUpdatedCity(), 1, this);
+        super.paintComponent(gc);
+
     }
 
     private class MapCanvas extends JPanel {
         public MapCanvas() {
             super();
-            setLayout(null); 
-            add(new JScrollPane(this));
+            setLayout(null);
+
         }
 
         @Override
@@ -76,7 +117,20 @@ public class MapEditor extends JPanel {
             super.paintComponent(g);
             if (controller != null) {
                 MapPanel.drawMap(g, controller.getUpdatedCity(), 1, this);
+                for (int i = 0; i < controller.getGridOccupied().length; i++) {
+                    for (int j = 0; j < controller.getGridOccupied()[0].length; j++) {
+                        g.drawRect(i, j, 1, 1);
+
+                    }
+                }
             }
         }
+    }
+
+    public void exit() {
+        Window window = SwingUtilities.getWindowAncestor(this);
+        if (window != null)
+            window.removeAll();
+        window.add(new WelcomePanel());
     }
 }
