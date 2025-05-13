@@ -64,6 +64,8 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected boolean reachedTarget = false;
 	protected List<Intersection> intersectionPool;
 
+	protected double waitingTime = 0; 
+
 	public abstract void accelerate(double speedTarget);
 
 	public void setIntersectionPool(List<Intersection> pool) {
@@ -118,6 +120,12 @@ public abstract class Vehicles implements Selectable, Serializable{
 		accelerate(speedTarget);
 		if (trafficLight != null && trafficLight.getLights().size() > 0) {
 			light = trafficLight.getLights().get(0);
+		}
+
+		if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+    		waitingTime += 1; 
+    		stop();
+    		return false;
 		}
 
 		if (distanceToEnd(end) <= speed) {
@@ -622,6 +630,22 @@ public abstract class Vehicles implements Selectable, Serializable{
 
 	public double getConsumption() {
 		return consumption;
+	}
+
+	public double getTotalWaitingTime(List<Vehicles> vehicles) {
+    	double totalWaitingTime = 0;
+    	for (Vehicles vehicle : vehicles) {
+        	totalWaitingTime += vehicle.waitingTime;
+    	}
+    	return totalWaitingTime;
+	}
+
+	public double getTravelTime() {
+    	// Temps actuel en millisecondes
+    	double currentTime = System.currentTimeMillis();
+    
+    	// Temps de trajet (en secondes ou en minutes selon l'unité souhaitée)
+    	return (currentTime - timeStart) / 1000.0; // Temps en secondes
 	}
 
 }

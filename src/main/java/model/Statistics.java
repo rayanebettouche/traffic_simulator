@@ -58,14 +58,18 @@ public class Statistics {
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
             this.totalTravelDistance += cityMap.getVehicles().get(i).getDistanceTraveled();
         }
-        this.totalTravelTime = 0;
+        for (int i = 0; i<cityMap.getVehicles().size(); i++){
+            this.totalTravelTime += cityMap.getVehicles().get(i).getTravelTime();
+        }
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
             this.totalFuelConsumption += cityMap.getVehicles().get(i).getConsumption();
         }
-        this.totalWaitingTime = 0;
+        for (int i = 0; i<cityMap.getVehicles().size(); i++){
+            this.totalWaitingTime += cityMap.getVehicles().get(i).getTotalWaitingTime(cityMap.getVehicles());
+        }
         this.vehiclesAtTrafficLights = 0;
         this.averageTravelDistance = getAverageTravelDistance();
-        this.averageTravelTime = 0;
+        this.averageTravelTime = getAverageTravelTime();
         this.averageFuelConsumption = getAverageFuelConsumption();
         this.averageWaitingTime = 0;
         this.roadTrafficJam = new ArrayList<>();
@@ -204,7 +208,8 @@ public class Statistics {
             return 0;
         }
         else {
-            return totalFuelConsumption / totalVehicles;
+            double average = totalFuelConsumption / totalVehicles;
+            return Math.round(average * 100.0) / 100.0;      
         }
     }
 
