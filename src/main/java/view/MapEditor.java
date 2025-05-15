@@ -12,6 +12,7 @@ import java.lang.ModuleLayer.Controller;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -58,6 +59,10 @@ public class MapEditor extends JPanel {
                 imageManager.loadImage("/addVehicle.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addVehicle.setToolTipText("Add a Vehicle");
         addVehicle.addActionListener(e -> controller.addVehicle(null));
+        JButton addIntersection = new JButton(new ImageIcon(
+                imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
+        addIntersection.setToolTipText("Add an intersection");
+        addIntersection.addActionListener(e -> controller.addIntersection(WIDTH, TOOL_TIP_TEXT_KEY, ALLBITS, ABORT));
         JButton accept = new JButton(new ImageIcon(
                 imageManager.loadImage("/accept.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         accept.setToolTipText("Apply changes");
@@ -87,14 +92,26 @@ public class MapEditor extends JPanel {
         JButton exit = new JButton(new ImageIcon(
                 imageManager.loadImageAsImage("/exit.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         exit.setToolTipText("Exit");
-        exit.addActionListener(e -> exit());
+        exit.addActionListener(e -> {
+            int warning = JOptionPane.showConfirmDialog(this, "Do you want to save the changes before exiting?", "Save changes",
+                    JOptionPane.YES_NO_CANCEL_OPTION);
+            if (warning == JOptionPane.YES_OPTION) {
+                controller.updateMap();
+                exit();
+            }
+            if (warning == JOptionPane.NO_OPTION){
+                exit();
+            }
+        });
         JToolBar toolBar = new JToolBar();
         toolBar.setPreferredSize(new Dimension(1000, 100));
         toolBar.add(addRoad);
         toolBar.add(addVehicle);
+        toolBar.add(addIntersection);
         toolBar.add(accept);
         toolBar.add(deletCmp);
         toolBar.add(clearMap);
+        toolBar.add(exit);
         return toolBar;
 
     }
@@ -115,12 +132,41 @@ public class MapEditor extends JPanel {
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
-            if (controller != null) {
-                MapPanel.drawMap(g, controller.getUpdatedCity(), 1, this);
-                for (int i = 0; i < controller.getGridOccupied().length; i++) {
-                    for (int j = 0; j < controller.getGridOccupied()[0].length; j++) {
-                        g.drawRect(i, j, 1, 1);
 
+            int gridSize = 20; // Size of one grid cell in pixels
+
+            // Set color to light gray for the grid lines
+            g.setColor(java.awt.Color.LIGHT_GRAY);
+
+            int width = getWidth(); // Width of the panel
+            int height = getHeight(); // Height of the panel
+
+            // Draw vertical grid lines
+            for (int x = 0; x <= width; x += gridSize) {
+                g.drawLine(x, 0, x, height);
+            }
+
+            // Draw horizontal grid lines
+            for (int y = 0; y <= height; y += gridSize) {
+                g.drawLine(0, y, width, y);
+            }
+
+            // dessiner la carte existante (routes, intersections, etc.)
+            if (controller != null) {
+                // Draw the city map including roads and intersections
+                MapPanel.drawMap(g, controller.getUpdatedCity(), 1, this);
+
+                // Highlight occupied grid cells in red
+                boolean[][] gridOccupied = controller.getGridOccupied();
+                if (gridOccupied != null) {
+                    g.setColor(java.awt.Color.RED);
+                    for (int i = 0; i < gridOccupied.length; i++) {
+                        for (int j = 0; j < gridOccupied[0].length; j++) {
+                            if (gridOccupied[i][j]) {
+                                // Draw a red-filled rectangle for each occupied cell
+                                g.fillRect(i * gridSize, j * gridSize, gridSize, gridSize);
+                            }
+                        }
                     }
                 }
             }
@@ -128,9 +174,11 @@ public class MapEditor extends JPanel {
     }
 
     public void exit() {
-        Window window = SwingUtilities.getWindowAncestor(this);
-        if (window != null)
-            window.removeAll();
-        window.add(new WelcomePanel());
+        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (topFrame != null) {
+            topFrame.setContentPane(new WelcomePanel()); 
+            topFrame.revalidate();
+            topFrame.repaint();
+        }
     }
 }
