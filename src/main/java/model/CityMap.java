@@ -512,6 +512,7 @@ public class CityMap implements Serializable{
             manager.coordinateInitialState();
             trafficlightManagers.add(manager);
         }
+        attribute_Paths();
         launch_city();
     }
 
