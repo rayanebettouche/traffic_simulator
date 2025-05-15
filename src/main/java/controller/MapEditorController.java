@@ -72,13 +72,13 @@ public class MapEditorController {
         List<int[]> pathGrids = new ArrayList<>();
         if (x1 == x2) {
             for (int y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) {
-                if (!isGridFree(x1, y))
+                if ((y != y1 && y != y2) && !isGridFree(x1, y))
                     return false;
                 pathGrids.add(new int[] { x1, y });
             }
         } else {
             for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
-                if (!isGridFree(x, y1))
+                if ((x != x1 && x != x2) && !isGridFree(x, y1))
                     return false;
                 pathGrids.add(new int[] { x, y1 });
             }
