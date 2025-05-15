@@ -102,6 +102,7 @@ public class MapEditor extends JPanel {
 
             if (confirm == JOptionPane.YES_OPTION)
                 controller.clearMap();
+                mapPanel.repaint(); 
         });
 
         JButton exit = new JButton(new ImageIcon(

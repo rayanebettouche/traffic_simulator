@@ -242,7 +242,11 @@ public class MapEditorController {
     }
 
     public void clearMap() {
-        updatedCity = new CityMap();
+        updatedCity.getIntersections().clear();
+        updatedCity.getRoads().clear();
+        updatedCity.getVehicles().clear();
+        updatedCity.getResidences().clear(); 
+
         for (int i = 0; i < gridOccupied.length; i++) {
             for (int j = 0; j < gridOccupied[0].length; j++) {
                 gridOccupied[i][j] = false;
