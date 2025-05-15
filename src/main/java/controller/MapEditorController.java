@@ -14,6 +14,14 @@ public class MapEditorController {
     private final int defaultgridWidth = 2000;
     private final int defaultGridHeight = 1500;
     private CityMap updatedCity;
+    public enum EditorMode {
+        NONE,
+        ADD_INTERSECTION,
+        ADD_ROAD,
+        ADD_VEHICLE,
+        DELETE_COMPONENT
+    }
+    private EditorMode currentMode = EditorMode.NONE;
 
     public MapEditorController(CityMap cityMap) {
         this.cityMap = cityMap;
@@ -252,6 +260,14 @@ public class MapEditorController {
 
     public void setGridOccupied(boolean[][] gridOccupied) {
         this.gridOccupied = gridOccupied;
+    }
+
+    public EditorMode getCurrentMode() {
+        return currentMode;
+    }
+
+    public void setCurrentMode(EditorMode currentMode) {
+        this.currentMode = currentMode;
     }
 
 }

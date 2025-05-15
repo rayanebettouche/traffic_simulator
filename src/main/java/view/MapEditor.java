@@ -7,6 +7,8 @@ import java.awt.Image;
 import java.awt.LayoutManager;
 import java.awt.Rectangle;
 import java.awt.Window;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
 import java.lang.ModuleLayer.Controller;
 
@@ -20,8 +22,10 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.border.Border;
 
+
 import controller.EditorController;
 import controller.MapEditorController;
+import controller.MapEditorController.EditorMode;
 import model.CityMap;
 import model.Intersection;
 import utils.ImageManager;
@@ -32,6 +36,7 @@ public class MapEditor extends JPanel {
     private JPanel mapPanel;
     private JPanel toolbarPanel;
     private MapEditorController controller;
+    private int gridSize = 20; // Size of one grid cell in pixels
 
     public MapEditor(CityMap city) {
         super();
@@ -62,7 +67,9 @@ public class MapEditor extends JPanel {
         JButton addIntersection = new JButton(new ImageIcon(
                 imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addIntersection.setToolTipText("Add an intersection");
-        addIntersection.addActionListener(e -> controller.addIntersection(WIDTH, TOOL_TIP_TEXT_KEY, ALLBITS, ABORT));
+        addIntersection.addActionListener(e -> {
+            controller.setCurrentMode(EditorMode.ADD_INTERSECTION);
+        });
         JButton accept = new JButton(new ImageIcon(
                 imageManager.loadImage("/accept.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         accept.setToolTipText("Apply changes");
@@ -126,14 +133,17 @@ public class MapEditor extends JPanel {
         public MapCanvas() {
             super();
             setLayout(null);
-
+            addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                handleClick(e.getX(), e.getY());
+            }
+        });
         }
 
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
-
-            int gridSize = 20; // Size of one grid cell in pixels
 
             // Set color to light gray for the grid lines
             g.setColor(java.awt.Color.LIGHT_GRAY);
@@ -151,7 +161,6 @@ public class MapEditor extends JPanel {
                 g.drawLine(0, y, width, y);
             }
 
-            // dessiner la carte existante (routes, intersections, etc.)
             if (controller != null) {
                 // Draw the city map including roads and intersections
                 MapPanel.drawMap(g, controller.getUpdatedCity(), 1, this);
@@ -179,6 +188,22 @@ public class MapEditor extends JPanel {
             topFrame.setContentPane(new WelcomePanel()); 
             topFrame.revalidate();
             topFrame.repaint();
+        }
+    }
+
+    private void handleClick(int x, int y) {
+        if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION) {
+            int gridX = x / gridSize;
+            int gridY = y / gridSize;
+
+            int id = controller.getUpdatedCity().getIntersections().size() + 1;
+            String name = "Intersection " + id;
+
+            boolean success = controller.addIntersection(id, name, gridX, gridY);
+            if (!success) {
+                JOptionPane.showMessageDialog(this, "Cannot add intersection at (" + gridX + "," + gridY + ").");
+            }
+            repaint();
         }
     }
 }
