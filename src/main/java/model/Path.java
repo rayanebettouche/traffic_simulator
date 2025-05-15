@@ -1,11 +1,12 @@
 package model;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * Represents the path of a vehicle in the traffic simulation.
  */
-public class Path {
+public class Path implements Serializable{
     private Intersection startIntersection; // Starting intersection
     private Intersection stopIntersection; // Destination intersection
     private List<Road> path; // List of roads forming the road

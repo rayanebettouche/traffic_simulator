@@ -507,6 +507,12 @@ public class CityMap implements Serializable{
                 roadSides.add(new Area(p));
             }
         }
+        for (Intersection inter : intersections) {
+            TrafficlightManager manager = new TrafficlightManager(inter);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
+        }
+        launch_city();
     }
 
 }

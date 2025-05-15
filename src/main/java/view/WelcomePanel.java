@@ -124,6 +124,11 @@ public class WelcomePanel extends JPanel {
                 topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
                 topFrame.revalidate();
                 topFrame.repaint();
+                mapPanel.add_labels();
+                mapPanel.drawMap();
+                mapPanel.loop();
+                mapPanel.revalidate();
+                mapPanel.repaint();
             }
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);

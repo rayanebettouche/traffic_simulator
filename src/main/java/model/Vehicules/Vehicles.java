@@ -41,7 +41,7 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected boolean isWaiting = false; // The vehicle is waiting at the end of the intersection
 	// Current context
 	protected Lane currentLane;
-	protected transient Path path;
+	protected Path path;
 	public int id;
 	private boolean isSelected = false;
 	private static int idCounter = 0;
