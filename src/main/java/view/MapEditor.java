@@ -234,6 +234,12 @@ public class MapEditor extends JPanel {
                             g.fillOval(x + 5, y + 5, gridSize - 10, gridSize - 10);
                         }
                     }
+                    g.setColor(java.awt.Color.RED);
+                    for (Intersection inter : controller.getUpdatedCity().getIntersections()) {
+                        int x = inter.getX() * gridSize;
+                        int y = inter.getY() * gridSize;
+                        g.fillRect(x, y, gridSize, gridSize);
+                    }
                 }
             }
         }
