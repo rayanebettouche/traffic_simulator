@@ -288,22 +288,51 @@ public class MapEditor extends JPanel {
                     secondSelectedIntersection = null;
                     return;
                 }
+                
                 // add a road with addRoad of MapEditorController
-                boolean success = controller.addRoad(
-                    roadIdCounter++,
-                    "Road " + (roadIdCounter - 1),
-                    firstSelectedIntersection,
-                    secondSelectedIntersection,
-                    50, 
-                    1,   
-                    1    
-                );
+                String label1 = "";
+                String label2 = "";
 
-                if (success) {
-                    JOptionPane.showMessageDialog(this, "Road added successfully");
-                    repaint();
-                } else {
-                    JOptionPane.showMessageDialog(this, "Failed to add road");
+                if (firstSelectedIntersection.getY() == secondSelectedIntersection.getY()) {
+                    // Horizontal
+                    label1 = "number of lanes left to right";
+                    label2 = "number of lanes right to left";
+                } else if (firstSelectedIntersection.getX() == secondSelectedIntersection.getX()) {
+                    // Vertical
+                    label1 = "number of lanes up to down";
+                    label2 = "number of lanes down to up";
+                }
+
+                // ask lanes in each direction
+                String input1 = JOptionPane.showInputDialog(this, label1, "1");
+                if (input1 == null) return; // user cancel the input
+
+                String input2 = JOptionPane.showInputDialog(this, label2, "1");
+                if (input2 == null) return;
+
+                try {
+                    int lanesForward = Integer.parseInt(input1);
+                    int lanesBackward = Integer.parseInt(input2);
+
+                    boolean success = controller.addRoad(
+                        roadIdCounter++,
+                        "Road " + (roadIdCounter - 1),
+                        firstSelectedIntersection,
+                        secondSelectedIntersection,
+                        50,
+                        lanesForward,
+                        lanesBackward
+                    );
+
+                    if (success) {
+                        JOptionPane.showMessageDialog(this, "Road added successfully");
+                        repaint();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Failed to add road");
+                    }
+
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(this, "non valid input, please enter a number");
                 }
 
                 // reset selection
