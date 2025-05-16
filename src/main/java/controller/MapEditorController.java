@@ -147,7 +147,7 @@ public class MapEditorController {
     }
 
     public boolean removeIntersection(Intersection intersection) {
-        if (!cityMap.getIntersections().contains(intersection))
+        if (!updatedCity.getIntersections().contains(intersection))
             return false;
 
         // checks if the intersection is connected to any roads
@@ -156,7 +156,7 @@ public class MapEditorController {
                           // first
         }
 
-        cityMap.getIntersections().remove(intersection);
+        updatedCity.getIntersections().remove(intersection);
 
         freeGrid(intersection.getX(), intersection.getY());
 
@@ -274,4 +274,12 @@ public class MapEditorController {
         this.currentMode = currentMode;
     }
 
+    public Intersection getIntersectionAt(int x, int y) {
+        for (Intersection i : updatedCity.getIntersections()) {
+            if (i.getX() == x && i.getY() == y) {
+                return i;
+            }
+        }
+        return null;
+    }
 }

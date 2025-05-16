@@ -40,6 +40,7 @@ public class MapEditor extends JPanel {
     private Intersection firstSelectedIntersection = null;
     private Intersection secondSelectedIntersection = null;
     private int roadIdCounter = 1;
+    private static final int CLICK_RADIUS = 10;
 
     public MapEditor(CityMap city) {
         super();
@@ -91,6 +92,10 @@ public class MapEditor extends JPanel {
         JButton deletCmp = new JButton(new ImageIcon(
                 imageManager.loadImage("/deletCmp.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         deletCmp.setToolTipText("Delet a component");
+        deletCmp.addActionListener(e -> {
+        controller.setCurrentMode(EditorMode.DELETE_COMPONENT);
+        JOptionPane.showMessageDialog(this, "Click on an element to delete");
+    });
 
         JButton clearMap = new JButton(new ImageIcon(
                 imageManager.loadImageAsImage("/clear.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
@@ -245,7 +250,7 @@ public class MapEditor extends JPanel {
             repaint();
         }
         if (controller.getCurrentMode() == EditorMode.ADD_ROAD) {
-            Intersection clickedIntersection = getIntersectionAt(gridX, gridY);
+            Intersection clickedIntersection = controller.getIntersectionAt(gridX, gridY);
             if (clickedIntersection == null) {
                 JOptionPane.showMessageDialog(this, "Please click on an intersection");
                 return;
@@ -288,14 +293,15 @@ public class MapEditor extends JPanel {
                 secondSelectedIntersection = null;
             }
         }
-    }
-
-    private Intersection getIntersectionAt(int x, int y) {
-        for (Intersection inter : controller.getUpdatedCity().getIntersections()) {
-            if (inter.getX() == x && inter.getY() == y) {
-                return inter;
+        if (controller.getCurrentMode() == MapEditorController.EditorMode.DELETE_COMPONENT){
+            Intersection intersection = controller.getIntersectionAt(gridX, gridY);
+            if (intersection != null) {
+                boolean removed = controller.removeIntersection(intersection);
+                if (removed) {
+                    JOptionPane.showMessageDialog(this, "Intersection deleted");
+                    repaint();
+                }
             }
         }
-        return null;
     }
 }
