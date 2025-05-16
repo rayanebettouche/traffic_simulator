@@ -395,7 +395,7 @@ public class CityMap implements Serializable{
 
     }
 
-    void attribute_Paths() {
+    public void attribute_Paths() {
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
@@ -512,8 +512,10 @@ public class CityMap implements Serializable{
             manager.coordinateInitialState();
             trafficlightManagers.add(manager);
         }
-        attribute_Paths();
-        launch_city();
+    }
+
+    public Timer getTimer(){
+        return timer;
     }
 
 }

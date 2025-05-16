@@ -184,7 +184,7 @@ public class EscPanel extends JPanel {
     /**
      * Saves the current game state and displays a confirmation message
      */
-    private void saveGame() {
+    public void saveGame() {
         if (cityMap != null) {
             cityMap.prepareForSave();
             Save.save(cityMap);

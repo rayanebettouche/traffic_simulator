@@ -76,7 +76,7 @@ public class MainFrame {
                     JOptionPane.WARNING_MESSAGE
                 );
                 if (choice == JOptionPane.YES_OPTION) {
-                    Save.save(cityMap);
+                    sharedEscPanel.saveGame();
                     System.exit(0);
                 } else if (choice == JOptionPane.NO_OPTION) {
                     System.exit(0);

@@ -190,14 +190,14 @@ public class MapEditorController {
     public boolean addVehicle(Vehicles vehicle) {
         // TODO:why is currentLane of vehicle protected?
 
-        Lane lane = vehicle.getLane();
+        //Lane lane = vehicle.getLane();
 
-        if (lane == null || !cityMap.getRoads().contains(vehicle.getCurrentRoad())) {
-            return false; // vehicle's lane is not valid or the road is not in the city map
-        }
+        //if (lane == null || !cityMap.getRoads().contains(vehicle.getCurrentRoad())) {
+            //return false; // vehicle's lane is not valid or the road is not in the city map
+        //}
 
-        cityMap.getVehicles().add(vehicle);
-        lane.getVehicles().add(vehicle);
+        //cityMap.getVehicles().add(vehicle);
+        //lane.getVehicles().add(vehicle);
 
         return true;
     }

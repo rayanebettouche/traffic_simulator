@@ -5,6 +5,7 @@ import javax.swing.*;
 import model.CityMap;
 import model.Save;
 import model.Statistics;
+import model.Vehicules.Vehicles;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -117,6 +118,7 @@ public class WelcomePanel extends JPanel {
         Statistics statistics = new Statistics(loadedMap);
         if (loadedMap != null) {
             loadedMap.rebuildAfterLoad();
+            loadedMap.getTimer().start();
             System.out.println("Game loaded successfully");
             System.out.println("Loaded intersections: " + (loadedMap != null ? loadedMap.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
@@ -129,6 +131,9 @@ public class WelcomePanel extends JPanel {
                 mapPanel.loop();
                 mapPanel.revalidate();
                 mapPanel.repaint();
+            }
+            for (Vehicles vehicle : loadedMap.getVehicles()) {
+                vehicle.roll();
             }
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
