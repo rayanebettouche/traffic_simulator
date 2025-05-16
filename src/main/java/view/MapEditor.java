@@ -28,6 +28,8 @@ import controller.MapEditorController;
 import controller.MapEditorController.EditorMode;
 import model.CityMap;
 import model.Intersection;
+import model.Vehicules.Ambulance;
+import model.Vehicules.Vehicles;
 import utils.ImageManager;
 
 public class MapEditor extends JPanel {
@@ -40,7 +42,6 @@ public class MapEditor extends JPanel {
     private Intersection firstSelectedIntersection = null;
     private Intersection secondSelectedIntersection = null;
     private int roadIdCounter = 1;
-    private static final int CLICK_RADIUS = 10;
 
     public MapEditor(CityMap city) {
         super();
@@ -72,7 +73,10 @@ public class MapEditor extends JPanel {
         JButton addVehicle = new JButton(new ImageIcon(
                 imageManager.loadImage("/addVehicle.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addVehicle.setToolTipText("Add a Vehicle");
-        addVehicle.addActionListener(e -> controller.addVehicle(null));
+        addVehicle.addActionListener(e -> {
+            controller.setCurrentMode(EditorMode.ADD_VEHICLE);
+            JOptionPane.showMessageDialog(this, "Click on a road tile to add a vehicle");
+        });
         JButton addIntersection = new JButton(new ImageIcon(
                 imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addIntersection.setToolTipText("Add an intersection");
@@ -222,6 +226,14 @@ public class MapEditor extends JPanel {
                             }
                         }
                     }
+                    if (controller.getCurrentMode() == EditorMode.ADD_VEHICLE){
+                        g.setColor(java.awt.Color.ORANGE);
+                        for (Vehicles v : controller.getUpdatedCity().getVehicles()) {
+                            int x = (int) v.getX() * gridSize;
+                            int y = (int) v.getY() * gridSize;
+                            g.fillOval(x + 5, y + 5, gridSize - 10, gridSize - 10);
+                        }
+                    }
                 }
             }
         }
@@ -302,6 +314,42 @@ public class MapEditor extends JPanel {
                     repaint();
                 }
             }
+        }
+        if (controller.getCurrentMode() == EditorMode.ADD_VEHICLE) {
+            for (var road : controller.getUpdatedCity().getRoads()) {
+                int x1 = road.getStartIntersection().getX();
+                int y1 = road.getStartIntersection().getY();
+                int x2 = road.getEndIntersection().getX();
+                int y2 = road.getEndIntersection().getY();
+
+                boolean isOnRoad = false;
+                if (x1 == x2 && gridX == x1 && gridY >= Math.min(y1, y2) && gridY <= Math.max(y1, y2)) {
+                    isOnRoad = true; // vertical
+                } else if (y1 == y2 && gridY == y1 && gridX >= Math.min(x1, x2) && gridX <= Math.max(x1, x2)) {
+                    isOnRoad = true; // horizontal
+                }
+
+                if (isOnRoad) {
+                    // coordinates
+                    int startX = road.getStartIntersection().getX();
+                    int startY = road.getStartIntersection().getY();
+
+                    // creates a vehicle
+                    Ambulance ambulance = new Ambulance(startX, startY, null, road);
+
+                    // add via controller
+                    boolean success = controller.addVehicle(ambulance);
+
+                    if (success) {
+                        JOptionPane.showMessageDialog(this, "Vehicle added to road " + road.getName());
+                        repaint();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Failed to add vehicle");
+                    }
+                    return; // Stop after finding the first road clicked
+                }
+            }
+            JOptionPane.showMessageDialog(this, "Click on a road tile to add a vehicle");
         }
     }
 }
