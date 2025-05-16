@@ -314,6 +314,13 @@ public class MapEditor extends JPanel {
                     int lanesForward = Integer.parseInt(input1);
                     int lanesBackward = Integer.parseInt(input2);
 
+                    if (lanesForward + lanesBackward > 3) {
+                    JOptionPane.showMessageDialog(this, "number of lanes can't exceed 3");
+                    firstSelectedIntersection = null;
+                    secondSelectedIntersection = null;
+                    return;
+                }
+
                     boolean success = controller.addRoad(
                         roadIdCounter++,
                         "Road " + (roadIdCounter - 1),
