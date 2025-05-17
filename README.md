@@ -19,7 +19,11 @@ java -cp target/classes view.MainFrame
 
 ## Authors
 BETTOUCHE rayane
+
 RADICE roman
+
 YAO junyu 22200470
+
 ZHAN nicolas
+
 ZHANG wenxiang
