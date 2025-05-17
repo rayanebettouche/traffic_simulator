@@ -11,6 +11,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
 import java.lang.ModuleLayer.Controller;
+import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -28,21 +29,49 @@ import controller.MapEditorController;
 import controller.MapEditorController.EditorMode;
 import model.CityMap;
 import model.Intersection;
+import model.Lane;
+import model.Road;
 import model.Vehicules.Ambulance;
+import model.Vehicules.Car;
+import model.Vehicules.Motorcycle;
+import model.Vehicules.SportCar;
+import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.ImageManager;
 
+/**
+ * The MapEditor class provides a graphical editor for a CityMap object,
+ * allowing the user to interactively add intersections, roads, and vehicles,
+ * and to delete components
+ *
+ * It integrates a toolbar for mode selection and a grid-based panel for the map
+ */
 public class MapEditor extends JPanel {
 
+    // UI Components
     private JToolBar toolBar;
     private JPanel mapPanel;
     private JPanel toolbarPanel;
+
+    // Controller handling map modifications
     private MapEditorController controller;
-    private int gridSize = 20; // Size of one grid cell in pixels
+
+     // Grid cell size in pixels
+    private int gridSize = 20; 
+
+    // Intersections for road creation
     private Intersection firstSelectedIntersection = null;
     private Intersection secondSelectedIntersection = null;
+
+    // Auto-incremented road ID counter
     private int roadIdCounter = 1;
 
+
+    /**
+     * Constructs a new MapEditor panel with the specified city map
+     *
+     * @param city The CityMap to edit
+     */
     public MapEditor(CityMap city) {
         super();
         setLayout(new BorderLayout());
@@ -59,6 +88,11 @@ public class MapEditor extends JPanel {
 
     }
 
+    /**
+     * Creates the toolbar containing buttons for the editor actions
+     *
+     * @return The initialized JToolBar
+     */
     public JToolBar createToolBar() {
         ImageManager imageManager = ImageManager.getInstance();
         JButton addRoad = new JButton(new ImageIcon(
@@ -74,8 +108,21 @@ public class MapEditor extends JPanel {
                 imageManager.loadImage("/addVehicle.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         addVehicle.setToolTipText("Add a Vehicle");
         addVehicle.addActionListener(e -> {
+            String[] vehicleTypes = { "Ambulance", "Car", "Motorcycle", "SportCar", "Truck" };
+            String selectedType = (String) JOptionPane.showInputDialog(
+                this,
+                "Choose the vehicle type:",
+                "Vehicle Selection",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                vehicleTypes,
+                vehicleTypes[0]
+            );
+
+            if (selectedType == null) return; // user canceled the choice
+            controller.setSelectedVehicleType(selectedType);
             controller.setCurrentMode(EditorMode.ADD_VEHICLE);
-            JOptionPane.showMessageDialog(this, "Click on a road tile to add a vehicle");
+            JOptionPane.showMessageDialog(this, "Click on a road tile to add a " + selectedType);
         });
         JButton addIntersection = new JButton(new ImageIcon(
                 imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
@@ -147,7 +194,14 @@ public class MapEditor extends JPanel {
 
     }
 
+    /**
+     * A JPanel for rendering the map grid and elements
+     */
     private class MapCanvas extends JPanel {
+
+        /**
+         * Constructs the canvas and registers mouse click listener
+         */
         public MapCanvas() {
             super();
             setLayout(null);
@@ -159,6 +213,12 @@ public class MapEditor extends JPanel {
         });
         }
 
+
+        /**
+         * Renders the grid and city map components (roads, intersections, vehicles)
+         *
+         * @param g The Graphics context
+         */
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
@@ -191,7 +251,7 @@ public class MapEditor extends JPanel {
                         for (int i = 0; i < gridOccupied.length; i++) {
                             for (int j = 0; j < gridOccupied[0].length; j++) {
                                 if (gridOccupied[i][j]) {
-                                    // Draw a red-filled rectangle for each occupied cell
+                                    // Draw a red-filled rectangle for intersections
                                     g.fillRect(i * gridSize, j * gridSize, gridSize, gridSize);
                                 }
                             }
@@ -245,6 +305,9 @@ public class MapEditor extends JPanel {
         }
     }
 
+     /**
+     * Switches the view back to the welcome panel, exiting the editor
+     */
     public void exit() {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
@@ -254,12 +317,27 @@ public class MapEditor extends JPanel {
         }
     }
 
+
+    /**
+     * Handles clicks on the grid based on the current editor mode
+     *
+     * @param x The x pixel coordinate of the click
+     * @param y The y pixel coordinate of the click
+     */
     private void handleClick(int x, int y) {
         int gridX = x / gridSize;
         int gridY = y / gridSize;
+
+        // Add Intersection
         if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION) {
             int id = controller.getUpdatedCity().getIntersections().size() + 1;
             String name = "Intersection " + id;
+
+            // Verify if tile is occupied
+            if (!controller.isGridFree(gridX, gridY)) {
+                JOptionPane.showMessageDialog(this, "Tile (" + gridX + "," + gridY + ") already occupied");
+                return; // we don't continue
+            }
 
             boolean success = controller.addIntersection(id, name, gridX, gridY);
             if (!success) {
@@ -267,6 +345,8 @@ public class MapEditor extends JPanel {
             }
             repaint();
         }
+
+        // Add Road between two selected intersections
         if (controller.getCurrentMode() == EditorMode.ADD_ROAD) {
             Intersection clickedIntersection = controller.getIntersectionAt(gridX, gridY);
             if (clickedIntersection == null) {
@@ -347,6 +427,8 @@ public class MapEditor extends JPanel {
                 secondSelectedIntersection = null;
             }
         }
+
+        // Delete selected component
         if (controller.getCurrentMode() == MapEditorController.EditorMode.DELETE_COMPONENT){
             Intersection intersection = controller.getIntersectionAt(gridX, gridY);
             if (intersection != null) {
@@ -355,8 +437,19 @@ public class MapEditor extends JPanel {
                     JOptionPane.showMessageDialog(this, "Intersection deleted");
                     repaint();
                 }
+            } else {
+                Road road = controller.getRoadAt(gridX, gridY);
+                if (road != null) {
+                    boolean removed = controller.removeRoad(road);
+                    if (removed) {
+                        JOptionPane.showMessageDialog(this, "Road deleted");
+                        repaint();
+                    }
+                }
             }
         }
+
+        // Add vehicle to road
         if (controller.getCurrentMode() == EditorMode.ADD_VEHICLE) {
             for (var road : controller.getUpdatedCity().getRoads()) {
                 int x1 = road.getStartIntersection().getX();
@@ -372,21 +465,42 @@ public class MapEditor extends JPanel {
                 }
 
                 if (isOnRoad) {
-                    // coordinates
-                    int startX = road.getStartIntersection().getX();
-                    int startY = road.getStartIntersection().getY();
+                    List<Lane> lanes = road.getLanes();
+                    if (!lanes.isEmpty()) {
+                        Lane selectedLane = lanes.get(0);
 
-                    // creates a vehicle
-                    Ambulance ambulance = new Ambulance(startX, startY, null, road);
+                        Vehicles vehicle = null;
+                        String type = controller.getSelectedVehicleType();
+                        switch (type) {
+                            case "Ambulance":
+                                vehicle = new Ambulance(gridX, gridY, selectedLane, road);
+                                break;
+                            case "Car":
+                                vehicle = new Car(gridX, gridY, selectedLane, road);
+                                break;
+                            case "Motorcycle":
+                                vehicle = new Motorcycle(gridX, gridY, selectedLane, road);
+                                break;
+                            case "SportCar":
+                                vehicle = new SportCar(gridX, gridY, selectedLane, road);
+                                break;
+                            case "Truck": 
+                                vehicle = new Truck(gridX, gridY, selectedLane, road);
+                                break;
+                            default:
+                                JOptionPane.showMessageDialog(this, "Unknown vehicle type");
+                                return;
+                        }
+                        boolean success = controller.addVehicle(vehicle);
 
-                    // add via controller
-                    boolean success = controller.addVehicle(ambulance);
-
-                    if (success) {
-                        JOptionPane.showMessageDialog(this, "Vehicle added to road " + road.getName());
-                        repaint();
+                        if (success) {
+                            JOptionPane.showMessageDialog(this, type + " added in road : " + road.getName());
+                            repaint();
+                        } else {
+                            JOptionPane.showMessageDialog(this, "Failed to add vehicle");
+                        }
                     } else {
-                        JOptionPane.showMessageDialog(this, "Failed to add vehicle");
+                        JOptionPane.showMessageDialog(this, "No lanes on this road");
                     }
                     return; // Stop after finding the first road clicked
                 }
