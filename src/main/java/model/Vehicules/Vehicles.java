@@ -28,6 +28,7 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected double speedSignBoard; // Speed limit from road sign
 	protected String imagePath; // Path to vehicle image
 	protected double consumption; // Fuel consumption
+	protected double actualConsumption = 0;
 	// Movement metrics
 	protected double distanceTraveled; // Total distance traveled
 	protected double timeStart; // Start time
@@ -197,6 +198,8 @@ public abstract class Vehicles implements Selectable, Serializable{
 				x -= speed;
 				break;
 		}
+
+		actualConsumption += consumption * speed / maxSpeed;
 
 		double dx = x - oldX;
     	double dy = y - oldY;
@@ -630,6 +633,10 @@ public abstract class Vehicles implements Selectable, Serializable{
 
 	public double getConsumption() {
 		return consumption;
+	}
+
+	public double getActualConsumption(){
+		return actualConsumption;
 	}
 
 	public double getTotalWaitingTime(List<Vehicles> vehicles) {
