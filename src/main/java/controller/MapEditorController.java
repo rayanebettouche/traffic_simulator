@@ -314,7 +314,7 @@ public class MapEditorController {
     }
 
     /**
-     * Returns the current updated city map.
+     * Returns the current updated city map
      *
      * @return The CityMap
      */
