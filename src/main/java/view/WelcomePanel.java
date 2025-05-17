@@ -46,7 +46,8 @@ public class WelcomePanel extends JPanel {
         addButton("Start New Game", e -> startNewGame()); // Start a new game
         addButton("Continue Game", e -> loadGame()); // Continue a saved game
         addButton("Quit", e -> System.exit(0)); // Quit the game
-        addButton("Personnalise Map", e -> personalise_a_map());
+        addButton("Personnalise Map", e -> personalise_a_map()); // To create a personnalised map
+        addButton("Load Personnalised Map", e -> loadPersonnalisedMap()); // To load a personnalised map
 
     }
 
@@ -144,5 +145,9 @@ public class WelcomePanel extends JPanel {
 
     public void setmap(CityMap map){
         this.map = map;
+    }
+
+    private void loadPersonnalisedMap(){
+
     }
 }
