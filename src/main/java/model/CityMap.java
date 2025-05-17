@@ -46,7 +46,7 @@ public class CityMap implements Serializable{
     // champs sérialisables correspondants
     private List<Polygon> occupiedPolygons;
     private List<Polygon> roadSidePolygons;
-    private Timer timer;
+    private transient Timer timer;
 
     /*
      * Constructs of the CityMap
