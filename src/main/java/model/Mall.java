@@ -33,11 +33,5 @@ public class Mall extends Buildings {
         return imagePaths[new Random().nextInt(imagePaths.length)];
 
     }
-
-    @Override
-    public void select() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'select'");
-    }
     
 }

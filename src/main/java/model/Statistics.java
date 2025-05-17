@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * Class for the statistics model of the traffic
@@ -46,12 +47,22 @@ public class Statistics {
     /** List of roads experiencing traffic jam */
     private List<String> roadTrafficJam;
 
+    private List<Integer> trafficOverTime;
+
+    private int totalBuildings;
+    
+    private int totalRoads;
+
+    private int totalIntersections;
+
+    Random random = new Random();
+
 
 
     /**
      * Statistics constructor
      */
-    public Statistics() {
+    public Statistics(CityMap cityMap) {
         this.totalTravelDistance = 0;
         this.totalTravelTime = 0;
         this.totalFuelConsumption = 0;
@@ -63,6 +74,14 @@ public class Statistics {
         this.averageWaitingTime = 0;
         this.roadTraversalTimes = new HashMap<>();
         this.roadTrafficJam = new ArrayList<>();
+        this.trafficOverTime = new ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            trafficOverTime.add(5 + random.nextInt(20)); 
+        }
+        this.totalVehicles = cityMap.getVehicles().size();
+        this.totalBuildings = cityMap.getResidences().size();
+        this.totalRoads = cityMap.getRoads().size();
+        this.totalIntersections = cityMap.getIntersections().size();
     }
 
     /**
@@ -212,8 +231,8 @@ public class Statistics {
      * @param roadName name of the road
      * @return travel time or 0 if the road is not recorded
      */
-    public double getRoadTravelTime(String roadName) {
-        return roadTraversalTimes.getOrDefault(roadName, 0.0);
+    public double getRoadTravelTime(int roadId) {
+        return roadTraversalTimes.getOrDefault(roadId, 0.0);
     }
 
     /**
@@ -256,5 +275,29 @@ public class Statistics {
         for (String road : roadTrafficJam) {
             System.out.println(road);
         }
+    }
+
+    public int getTotalVehicles() {
+        return totalVehicles;
+    }
+
+    public void trafficVehicleData(int currentVehicleCount) {
+        trafficOverTime.add(currentVehicleCount);
+    }
+
+    public List<Integer> getTrafficOverTime() {
+        return trafficOverTime;
+    }
+
+    public int getTotalBuildings() {
+        return totalBuildings;
+    }
+
+    public int getTotalIntersections() {
+        return totalIntersections;
+    }
+
+    public int getTotalRoads() {
+        return totalRoads;
     }
 }

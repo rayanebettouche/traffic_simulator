@@ -5,9 +5,10 @@ import model.TrafficLight.Light;
 import model.TrafficLight.SignalType;
 import utils.Direction;
 
+import java.io.Serializable;
 import java.util.*;
 
-public abstract class Vehicles implements Selectable {
+public abstract class Vehicles implements Selectable, Serializable{
 
 	// Vehicle dimensions
 	protected double width;
@@ -580,6 +581,22 @@ public abstract class Vehicles implements Selectable {
 	@Override
 	public void select() {
 		isSelected = true;
+	}
+
+	public double getDistanceTraveled() {
+		return distanceTraveled;
+	}
+
+	public double getMaxSpeed() {
+		return maxSpeed;
+	}
+
+	public double getAccelerationSpeed() {
+		return accelerationSpeed;
+	}
+
+	public double getSpeedSignBoard() {
+		return speedSignBoard;
 	}
 
 }

@@ -2,6 +2,7 @@ package model;
 
 import model.Vehicules.Vehicles;
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -9,7 +10,7 @@ import java.util.ArrayList;
  * Each intersection has a unique ID, a name, and maintains lists
  * of incoming and outgoing roads.
  */
-public class Intersection implements Selectable {
+public class Intersection implements Selectable, Serializable{
     private int id; // Unique identifier for the intersection
     private String name; // Name of the intersection
     private int x, y; // Coordinates of thes intersection on a 2D plane
