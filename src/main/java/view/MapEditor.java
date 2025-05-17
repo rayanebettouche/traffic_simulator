@@ -140,6 +140,17 @@ public class MapEditor extends JPanel {
                 controller.updateMap();
             }
         });
+
+        JButton save = new JButton(new ImageIcon(
+                imageManager.loadImage("/save.jpg").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
+        save.setToolTipText("Save changes");
+        save.addActionListener(e -> {
+            int result = JOptionPane.showConfirmDialog(this, "do you want to save the changes", "save",
+                    JOptionPane.YES_NO_CANCEL_OPTION);
+            if (result == JOptionPane.YES_OPTION) {
+                //save map created in map editor
+            }
+        });
         JButton deletCmp = new JButton(new ImageIcon(
                 imageManager.loadImage("/deletCmp.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         deletCmp.setToolTipText("Delet a component");
@@ -181,6 +192,7 @@ public class MapEditor extends JPanel {
         toolBar.add(addVehicle);
         toolBar.add(addIntersection);
         toolBar.add(accept);
+        toolBar.add(save);
         toolBar.add(deletCmp);
         toolBar.add(clearMap);
         toolBar.add(exit);
