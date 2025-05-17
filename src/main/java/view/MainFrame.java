@@ -20,6 +20,7 @@ import controller.SelectorEditor;
 import model.*;
 
 public class MainFrame {
+    public static EscPanel sharedEscPanel;
 
     public static void main(String[] args) {
         try {
@@ -33,6 +34,7 @@ public class MainFrame {
         Statistics statistics = new Statistics(cityMap);
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
+        sharedEscPanel = new EscPanel(cityMap);
         mainFrame.setSize(toolkit.getScreenSize());
         Audio.init();
         WelcomePanel welcomePanel = new WelcomePanel(); // Creates an instance of WelcomePanel
@@ -47,9 +49,8 @@ public class MainFrame {
                 JDialog escDialog = new JDialog(mainFrame, "setting", true);
                 // pour continue sur la map
                 escDialog.setModal(false);
-                //creer le escpanel
-                EscPanel escPanel = new EscPanel(cityMap);
-                escDialog.setContentPane(escPanel);
+                //System.out.println("Intersections at construction: " + cityMap.getIntersections().size());
+                escDialog.setContentPane(sharedEscPanel);
                 escDialog.pack();
                 escDialog.setLocationRelativeTo(null);
                 escDialog.setVisible(true);
@@ -75,7 +76,7 @@ public class MainFrame {
                     JOptionPane.WARNING_MESSAGE
                 );
                 if (choice == JOptionPane.YES_OPTION) {
-                    Save.save(cityMap);
+                    sharedEscPanel.saveGame();
                     System.exit(0);
                 } else if (choice == JOptionPane.NO_OPTION) {
                     System.exit(0);

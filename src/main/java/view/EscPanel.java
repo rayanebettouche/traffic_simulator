@@ -184,9 +184,11 @@ public class EscPanel extends JPanel {
     /**
      * Saves the current game state and displays a confirmation message
      */
-    private void saveGame() {
+    public void saveGame() {
         if (cityMap != null) {
+            cityMap.prepareForSave();
             Save.save(cityMap);
+            //System.out.println("Saving intersections: " + cityMap.getIntersections().size() + " items");
             showTemporaryMessage("Game saved", 2000);
         } else {
             System.out.println("Save error: cityMap is null");
@@ -257,5 +259,9 @@ public class EscPanel extends JPanel {
         revalidate();
         repaint();
         Audio.playClickSound();
+    }
+
+    public void setMap(CityMap map){
+        this.cityMap = map;
     }
 }

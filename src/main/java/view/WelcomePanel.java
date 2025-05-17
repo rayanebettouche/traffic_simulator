@@ -5,6 +5,7 @@ import javax.swing.*;
 import model.CityMap;
 import model.Save;
 import model.Statistics;
+import model.Vehicules.Vehicles;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -19,6 +20,7 @@ public class WelcomePanel extends JPanel {
 
     private Image backgroundImage;
     private CityMap map;
+    private MapPanel mapPanel;
 
     /**
      * Constructor for WelcomePanel
@@ -60,7 +62,7 @@ public class WelcomePanel extends JPanel {
         JButton button = new JButton(text); // Creates a button with the given text
         button.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the button horizontally
         button.setMaximumSize(new Dimension(200, 40)); // Sets the button's maximum size
-        button.addActionListener(listener); // Associates the event listener
+        //button.addActionListener(listener); // Associates the event listener
         button.setBackground(Color.BLUE);
         button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -94,10 +96,12 @@ public class WelcomePanel extends JPanel {
 
         map = new CityMap();
         Statistics statistics = new Statistics(map);
+        MapPanel mapPanel = new MapPanel();
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+            //System.out.println("Intersections at construction: " + mapPanel.getMap().getIntersections().size());
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -108,16 +112,26 @@ public class WelcomePanel extends JPanel {
      */
     private void loadGame() {
         System.out.println("Load Game");
+        mapPanel = new MapPanel();
         CityMap loadedMap = Save.load();
-        Statistics statistics = new Statistics(map);
+        mapPanel.setMap(loadedMap);
+        Statistics statistics = new Statistics(loadedMap);
         if (loadedMap != null) {
+            loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
+            System.out.println("Loaded intersections: " + (loadedMap != null ? loadedMap.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
-                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
                 topFrame.revalidate();
                 topFrame.repaint();
+                mapPanel.add_labels();
+                mapPanel.drawMap();
+                mapPanel.loop();
+                mapPanel.revalidate();
+                mapPanel.repaint();
             }
+            loadedMap.launch_city();
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
         }
