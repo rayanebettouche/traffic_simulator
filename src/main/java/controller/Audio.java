@@ -52,44 +52,20 @@ public class Audio {
     }
 
     /**
-     * Gets a compatible audio input stream to ensure proper playback
-     * This method ensures that the audio files are compatible with the PCM format
-     *
-     * @param file The audio file to convert
-     * @return A compatible AudioInputStream for playback
-     * @throws UnsupportedAudioFileException If the audio file format is not supported
-     * @throws IOException If an I/O error occurs
-     */
-    public static AudioInputStream getCompatibleAudioInputStream(File file) throws UnsupportedAudioFileException, IOException {
-        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file);
-        AudioFormat baseFormat = audioInputStream.getFormat();
-        AudioFormat decodedFormat = new AudioFormat(
-            AudioFormat.Encoding.PCM_SIGNED,
-            baseFormat.getSampleRate(),
-            16,  // bits per sample
-            baseFormat.getChannels(),
-            baseFormat.getChannels() * 2,
-            baseFormat.getSampleRate(),
-            false  // Big Endian = false (bit storage order)
-        );
-        return AudioSystem.getAudioInputStream(decodedFormat, audioInputStream);
-    }
-
-    /**
      * Initializes the audio clips for different game events
      */
     public static void init() {
         try {
-            // Load click sound with PCM conversion
+            // Load click sound
             File clickFile = new File(Audio.class.getResource("/click.wav").toURI());
-            AudioInputStream clickAudioStream = getCompatibleAudioInputStream(clickFile);
+            AudioInputStream clickAudioStream = AudioSystem.getAudioInputStream(clickFile);
             clickSound = AudioSystem.getClip();
             clickSound.open(clickAudioStream);
-            setVolumeControl(clickSound);
+            setVolumeControl(clickSound); 
 
-            // Load traffic audio with PCM conversion
+            //Load traffic audio
             File trafficFile = new File(Audio.class.getResource("/traffic.wav").toURI());
-            AudioInputStream trafficAudioStream = getCompatibleAudioInputStream(trafficFile);
+            AudioInputStream trafficAudioStream = AudioSystem.getAudioInputStream(trafficFile);
             trafficAudio = AudioSystem.getClip();
             trafficAudio.open(trafficAudioStream);
             setVolumeControl(trafficAudio);
