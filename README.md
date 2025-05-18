@@ -16,7 +16,7 @@ Il permet de :
 
 ### Modes disponibles :
 - **Start New Game** : Génère une nouvelle carte
-- **Load Game** : Reprend une carte précédemment sauvegardée
+- **Load Game** : Reprend une carte sauvegardée
 - **Personnalised Map** : Permet de créer une carte personnalisée
 
 
