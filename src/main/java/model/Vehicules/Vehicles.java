@@ -49,6 +49,8 @@ public abstract class Vehicles implements Selectable, Serializable{
 	private static int idCounter = 0;
 	private static int counter = 0;
 	private static Random random = new Random();
+	public abstract String getType();
+
 
 	public Vehicles(int x, int y, Lane lane, Road road) {
 		this.x = x;

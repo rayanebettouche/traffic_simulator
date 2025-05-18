@@ -385,4 +385,9 @@ public class MapPanel extends JPanel {
         return map;
     }
 
+    public void setMap(CityMap map) {
+        this.map = map;
+        repaint();
+    }
+
 }

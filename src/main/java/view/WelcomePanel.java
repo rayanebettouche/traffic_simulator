@@ -8,6 +8,8 @@ import model.Statistics;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.File;
+import java.io.IOException;
 
 import controller.Audio;
 
@@ -147,7 +149,37 @@ public class WelcomePanel extends JPanel {
         this.map = map;
     }
 
-    private void loadPersonnalisedMap(){
+   private void loadPersonnalisedMap() {
+        JFileChooser chooser = new JFileChooser();
+        int result = chooser.showOpenDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File file = chooser.getSelectedFile();
+            try {
+                CityMap loadedMap = model.CityMapLoader.loadFromFile(file);
+                if (loadedMap == null) {
+                    JOptionPane.showMessageDialog(this, "null or unvalid map", "error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
 
+                System.out.println("successfully loaded map");
+                System.out.println("intersections : " + loadedMap.getIntersections().size());
+                System.out.println("roads : " + loadedMap.getRoads().size());
+                System.out.println("vehicles : " + loadedMap.getVehicles().size());
+
+                Statistics statistics = new Statistics(loadedMap);
+                MapPanel mapPanel = new MapPanel();
+                mapPanel.setMap(loadedMap);
+
+                JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+                if (topFrame != null) {
+                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+                    topFrame.revalidate();
+                    topFrame.repaint();
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, "error loading map", "error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 }

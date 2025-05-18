@@ -49,4 +49,9 @@ public class Truck extends Vehicles {
     public void resetImagePath() {
         imagePath = getImage();
     }
+
+    @Override
+    public String getType() {
+        return "Truck";
+    }
 }

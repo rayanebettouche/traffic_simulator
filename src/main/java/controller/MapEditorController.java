@@ -3,6 +3,8 @@ package controller;
 import model.*;
 import model.Vehicules.Vehicles;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 
 /**
@@ -441,4 +443,42 @@ public class MapEditorController {
         }
         return null;
     }
+
+    public void saveMapToFile(String filename) {
+        try (FileWriter writer = new FileWriter(filename)) {
+            CityMap map = getUpdatedCity();
+
+            // Save intersections
+            writer.write("INTERSECTIONS\n");
+            for (Intersection i : map.getIntersections()) {
+                writer.write(i.getId() + "," + i.getName() + "," + i.getX() + "," + i.getY() + "\n");
+            }
+
+            // Save roads
+            writer.write("ROADS\n");
+            for (Road r : map.getRoads()) {
+                int directLanes = (int) r.getLanes().stream()
+                    .filter(lane -> lane.getStartIntersection() == r.getStartIntersection())
+                    .count();
+
+                writer.write(r.getId() + "," + r.getName() + "," +
+                            r.getStartIntersection().getId() + "," +
+                            r.getEndIntersection().getId() + "," +
+                            r.getMaxSpeed() + "," +
+                            r.getNumLanes() + "," +
+                            directLanes + "\n");
+            }
+
+            // Save vehicles
+            writer.write("VEHICLES\n");
+            for (Vehicles v : map.getVehicles()) {
+                writer.write(v.getType() + "," + v.getX() + "," + v.getY() + "\n");
+            }
+
+            writer.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

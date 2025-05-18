@@ -138,6 +138,7 @@ public class MapEditor extends JPanel {
                     JOptionPane.YES_NO_CANCEL_OPTION);
             if (result == JOptionPane.YES_OPTION) {
                 controller.updateMap();
+                controller.saveMapToFile("personnalisedMap.txt");
             }
         });
 
