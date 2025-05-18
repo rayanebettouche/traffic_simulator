@@ -149,7 +149,7 @@ public class MapEditor extends JPanel {
             int result = JOptionPane.showConfirmDialog(this, "do you want to save the changes", "save",
                     JOptionPane.YES_NO_CANCEL_OPTION);
             if (result == JOptionPane.YES_OPTION) {
-                //save map created in map editor
+                controller.saveMapToFile("personnalisedMap.txt");
             }
         });
         JButton deletCmp = new JButton(new ImageIcon(

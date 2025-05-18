@@ -79,11 +79,24 @@ public class CityMapLoader {
                         String type = parts[0];
                         double x = Double.parseDouble(parts[1]);
                         double y = Double.parseDouble(parts[2]);
+                        int roadId  = Integer.parseInt(parts[3]);
+                        int laneId = Integer.parseInt(parts[4]);
+                        Road road = cityMap.findRoadById(roadId);
+                        if (road == null) {
+                            System.err.println("road not found for vehicle: " + roadId);
+                            break;
+                        }
+                        List<Lane> lanes = road.getLanes();
+                        if (laneId < 0 || laneId >= lanes.size()) {
+                            System.err.println("lane index out of bounds for vehicle: " + laneId);
+                            break;
+                        }
+                        Lane lane = lanes.get(laneId);
 
                         Vehicles v = switch (type) {
-                            case "Car" -> new Car((int) x, (int) y, null, null);
-                            case "Truck" -> new Truck((int) x, (int) y, null, null);
-                            case "SportCar" -> new SportCar((int) x, (int) y, null, null);
+                            case "Car" -> new Car((int) x, (int) y, lane, road);
+                            case "Truck" -> new Truck((int) x, (int) y, lane, road);
+                            case "SportCar" -> new SportCar((int) x, (int) y, lane, road);
                             default -> {
                                 System.err.println("unknown vehicle type " + type);
                                 yield null;

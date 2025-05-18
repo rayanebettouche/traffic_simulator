@@ -142,9 +142,31 @@ public class WelcomePanel extends JPanel {
     }
 
     private void personalise_a_map() {
+        File file = new File("personnalisedMap.txt");
+        CityMap loadedMap;
+        try {
+            loadedMap = model.CityMapLoader.loadFromFile(file);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Erreur lors du chargement de la carte :\n" + e.getMessage(),
+            "Load Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+        if (loadedMap == null) {
+            JOptionPane.showMessageDialog(
+                this,
+            "Aucune carte personnalisée trouvée (personnalisedMap.txt introuvable ou invalide).",
+            "Load Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MapEditor(null));
+            topFrame.setContentPane(new MapEditor(loadedMap));
             topFrame.revalidate();
             topFrame.repaint();
         }
