@@ -374,4 +374,22 @@ public class Road implements Selectable, Serializable{
         }
         return false;
     }
+
+    /**
+     * Gets the direction of the road.
+     * 
+     * @return le direction de road 
+     */
+    public Direction getDirection() {
+        int deltaX = endIntersection.getX() - startIntersection.getX();
+        int deltaY = endIntersection.getY() - startIntersection.getY();
+        
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            return deltaX > 0 ? Direction.EAST : Direction.WEST;
+        } else {
+            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
+        }
+    }
+
+    
 }

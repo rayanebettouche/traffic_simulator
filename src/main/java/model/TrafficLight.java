@@ -120,7 +120,9 @@ public class TrafficLight implements Serializable{
 		 * set the state at the start
 		 */
 		public void setInitialState(LightState state, int delay) {
-			timer.cancel(); // stop the old timer
+			if (timer != null) {
+            	timer.cancel();
+        	}
 			timer = new Timer(); // creat a new timer
 			this.currentState = state;
 			if(delay <= 0) {
