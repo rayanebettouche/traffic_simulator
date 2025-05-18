@@ -6,6 +6,7 @@ Urban Traffic Management Simulator
 
 ## Description
 Ce projet est un **simulateur de gestion de trafic urbain** développé en Java avec Swing.  
+
 Il permet de :
 - Générer un réseau routier interactif
 - Simuler la circulation de véhicules (voitures, camions)
