@@ -35,9 +35,7 @@ public class WelcomePanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50)); // Adds padding around the panel
 
         // Game title
-        JLabel titleLabel = new JLabel("Urban Traffic Management Simulator");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24)); // Sets font and size
-        titleLabel.setForeground(Color.ORANGE); // Color
+        JLabel titleLabel = new JLabel(new ImageIcon("src/main/resources/title.png"));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the title horizontally
         add(titleLabel); // Adds the title to the panel
 
