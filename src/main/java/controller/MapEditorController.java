@@ -472,7 +472,7 @@ public class MapEditorController {
             // Save vehicles
             writer.write("VEHICLES\n");
             for (Vehicles v : map.getVehicles()) {
-                writer.write(v.getType() + "," + v.getX() + "," + v.getY() + v.getCurrentRoad().getId() + "," 
+                writer.write(v.getType() + "," + (int) v.getX() + "," + (int) v.getY() + v.getCurrentRoad().getId() + "," 
              + v.getCurrentLane().getId() + "\n");
             }
 
