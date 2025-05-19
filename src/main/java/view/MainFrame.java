@@ -49,7 +49,6 @@ public class MainFrame {
                 JDialog escDialog = new JDialog(mainFrame, "setting", true);
                 // pour continue sur la map
                 escDialog.setModal(false);
-                //System.out.println("Intersections at construction: " + cityMap.getIntersections().size());
                 escDialog.setContentPane(sharedEscPanel);
                 escDialog.pack();
                 escDialog.setLocationRelativeTo(null);

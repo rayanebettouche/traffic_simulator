@@ -99,7 +99,6 @@ public class WelcomePanel extends JPanel {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
             topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
-            //System.out.println("Intersections at construction: " + mapPanel.getMap().getIntersections().size());
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -117,7 +116,6 @@ public class WelcomePanel extends JPanel {
         if (loadedMap != null) {
             loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
-            System.out.println("Loaded intersections: " + (loadedMap != null ? loadedMap.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
                 topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
@@ -129,7 +127,7 @@ public class WelcomePanel extends JPanel {
                 mapPanel.revalidate();
                 mapPanel.repaint();
             }
-            loadedMap.launch_city();
+            loadedMap.launch_city(); // let the car remove
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -144,6 +142,9 @@ public class WelcomePanel extends JPanel {
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
     }
 
+    /*
+     * set map for the welcomePanel
+     */
     public void setmap(CityMap map){
         this.map = map;
     }
