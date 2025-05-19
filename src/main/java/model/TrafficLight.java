@@ -2,6 +2,7 @@ package model;
 
 import java.util.Timer;
 import java.util.TimerTask;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,7 @@ import java.util.List;
  * It automatically cycles between RED, GREEN, and YELLOW states based on
  * specified durations.
  */
-public class TrafficLight {
+public class TrafficLight implements Serializable{
 
 	/**
 	 * Enum representing the states of the traffic light.
@@ -27,14 +28,14 @@ public class TrafficLight {
 	/*
 	 * inner class light for the signal light
 	 */
-	public class Light {
+	public class Light implements Serializable{
 		private int id; // Traffic light ID
 		private Road road; // Associated road
 		private LightState currentState; // Current traffic light state
 		private int redDuration; // Duration of red light (milliseconds)
 		private int greenDuration; // Duration of green light (milliseconds)
 		private int yellowDuration; // Duration of yellow light (milliseconds)
-		private Timer timer; // Timer for state switching
+		private transient Timer timer; // Timer for state switching
 		private SignalType type; // traffic light type
 
 		/**
@@ -119,7 +120,9 @@ public class TrafficLight {
 		 * set the state at the start
 		 */
 		public void setInitialState(LightState state, int delay) {
-			timer.cancel(); // stop the old timer
+			if (timer != null) {
+            	timer.cancel();
+        	}
 			timer = new Timer(); // creat a new timer
 			this.currentState = state;
 			if(delay <= 0) {

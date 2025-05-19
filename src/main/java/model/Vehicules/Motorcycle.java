@@ -52,4 +52,9 @@ public class Motorcycle extends Vehicles {
         imagePath = getImage();
     }
 
+    @Override
+    public String getType() {
+        return "Motorcycle";
+    }
+
 }

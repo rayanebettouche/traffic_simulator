@@ -16,6 +16,7 @@ public class Save {
      * @param cityMap cityMap object to be saved
      */
     public static void save(CityMap cityMap) {
+        System.out.println("Saving intersections: " + cityMap.getIntersections().size() + " items");
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(SAVE_FILE))) {
             out.writeObject(cityMap);
             System.out.println("Sauvegardé");

@@ -3,6 +3,7 @@ package model;
 import java.awt.BasicStroke;
 import java.awt.Polygon;
 import java.awt.Rectangle;
+import java.io.Serializable;
 import java.awt.Shape;
 import java.awt.geom.Area;
 import java.awt.geom.PathIterator;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import model.Vehicules.Vehicles;
 import utils.Direction;
@@ -25,7 +27,7 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Utils;
 
-public class CityMap {
+public class CityMap implements Serializable {
     private int width;
 
     private int height;
@@ -36,10 +38,14 @@ public class CityMap {
     private List<Vehicles> vehicles;
     private List<Residences> residences; // list of residences
     private List<TrafficlightManager> trafficlightManagers;
-    private List<Area> roadSides;
+    private transient List<Area> roadSides;
 
-    private Area occupiedArea;
-    private Timer timer;
+    private transient Area occupiedArea;
+
+    // champs sérialisables correspondants
+    private List<Polygon> occupiedPolygons;
+    private List<Polygon> roadSidePolygons;
+    private transient Timer timer;
 
     /*
      * Constructs of the CityMap
@@ -389,7 +395,7 @@ public class CityMap {
 
     }
 
-    void attribute_Paths() {
+    public void attribute_Paths() {
         if (vehicles == null)
             return;
         for (Vehicles vehicle : vehicles) {
@@ -400,11 +406,16 @@ public class CityMap {
     public void launch_city() {
         if (timer == null)
             timer = new Timer(100, e -> {
-                for (Vehicles vehicle : vehicles) {
+                for (Vehicles vehicle: vehicles){
                     vehicle.roll();
-                    if (vehicle.isBlocked()) {
-                        remplaceVehicles(vehicle);
-                    }
+                    SwingUtilities.invokeLater(() -> {
+                        if (vehicle.isBlocked()) {
+                            remplaceVehicles(vehicle);
+                            vehicles.remove(vehicle);
+                            System.out.println("removed");
+                        }
+                    });
+
                 }
             });
         timer.start();
@@ -412,13 +423,11 @@ public class CityMap {
 
     public void remplaceVehicles(Vehicles vehicle) {
         Random random = new Random();
-        vehicles.remove(vehicle);
         vehicle.getCurrentLane().getVehicles().remove(vehicle);
         Road r = roads.get(random.nextInt(roads.size()));
         Lane l = r.getLanes().get(random.nextInt(r.getLanes().size()));
 
         Vehicles v = new Car(0, 0, l, r);
-        ;
         int type = random.nextInt(5);
         if (type == 0)
             v = new Car(0, 0, l, r);
@@ -431,8 +440,8 @@ public class CityMap {
         if (type == 4)
             v = new SportCar(0, 0, l, r);
 
-        double x = r.isVertical() ? l.getX() + (-v.getWidth() + Lane.LANE_WIDTH) / 2 : l.getX();
-        double y = r.isVertical() ? l.getY() : l.getY() + (-v.getWidth() + Lane.LANE_WIDTH) / 2;
+        double x = r.isVertical() ? l.getX() + (-v.getWidth() + Lane.LANE_WIDTH) / 2 : l.getStartIntersection().getX() + random.nextInt(100);
+        double y = r.isVertical() ? l.getStartIntersection().getY() + random.nextInt(100) : l.getY() + (-v.getWidth() + Lane.LANE_WIDTH) / 2;
         v.setX(x);
         v.setY(y);
         l.getVehicles().add(v);
@@ -464,12 +473,12 @@ public class CityMap {
     public void genearte_city(int width, int height) {
         this.width = width;
         this.height = height;
-        // generate_Intersections_and_Roads(width, height);
-        // genreate_buildings(get_FreeArea(width, height));
-        // randomise_city();
+        generate_Intersections_and_Roads(width, height);
+        genreate_buildings(get_FreeArea(width, height));
+        randomise_city();
         // clean_city();
-        generate_testMap();
-        // generate_Vehicles();
+        // generate_testMap();
+        generate_Vehicles();
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
         launch_city();
@@ -481,6 +490,66 @@ public class CityMap {
             trafficlightManagers.add(manager);
         }
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
+    }
+
+    public void prepareForSave() {
+        occupiedPolygons = new ArrayList<>();
+        roadSidePolygons = new ArrayList<>();
+
+        if (occupiedArea != null) {
+            appendPolygonsFromArea(occupiedArea, occupiedPolygons);
+        }
+
+        if (roadSides != null) {
+            for (Area area : roadSides) {
+                appendPolygonsFromArea(area, roadSidePolygons);
+            }
+        }
+    }
+
+    private void appendPolygonsFromArea(Area area, List<Polygon> targetList) {
+        PathIterator iterator = area.getPathIterator(null);
+        double[] coords = new double[6];
+        Polygon poly = new Polygon();
+        while (!iterator.isDone()) {
+            int type = iterator.currentSegment(coords);
+            switch (type) {
+                case PathIterator.SEG_MOVETO:
+                case PathIterator.SEG_LINETO:
+                    poly.addPoint((int) coords[0], (int) coords[1]);
+                    break;
+                case PathIterator.SEG_CLOSE:
+                    targetList.add(poly);
+                    poly = new Polygon();
+                    break;
+            }
+            iterator.next();
+        }
+    }
+
+    public void rebuildAfterLoad() {
+        occupiedArea = new Area();
+        if (occupiedPolygons != null) {
+            for (Polygon p : occupiedPolygons) {
+                occupiedArea.add(new Area(p));
+            }
+        }
+
+        roadSides = new ArrayList<>();
+        if (roadSidePolygons != null) {
+            for (Polygon p : roadSidePolygons) {
+                roadSides.add(new Area(p));
+            }
+        }
+        for (Intersection inter : intersections) {
+            TrafficlightManager manager = new TrafficlightManager(inter);
+            manager.coordinateInitialState();
+            trafficlightManagers.add(manager);
+        }
+    }
+
+    public Timer getTimer() {
+        return timer;
     }
 
 }

@@ -175,4 +175,9 @@ public class Selector {
     public List<Selectable> getSelectedItems() {
         return selectedItems;
     }
+
+    public SELECTABLE getTypeSelected() {
+        return typeSelected;
+    }
+    
 }

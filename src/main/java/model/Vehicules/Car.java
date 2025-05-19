@@ -50,4 +50,9 @@ public class Car extends Vehicles {
         imagePath=getImage();
     }
 
+    @Override
+    public String getType() {
+        return "Car";
+    }
+
 }

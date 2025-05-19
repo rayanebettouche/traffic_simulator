@@ -5,9 +5,10 @@ import model.TrafficLight.Light;
 import model.TrafficLight.SignalType;
 import utils.Direction;
 
+import java.io.Serializable;
 import java.util.*;
 
-public abstract class Vehicles implements Selectable {
+public abstract class Vehicles implements Selectable, Serializable{
 
 	// Vehicle dimensions
 	protected double width;
@@ -41,12 +42,15 @@ public abstract class Vehicles implements Selectable {
 	protected boolean isWaiting = false; // The vehicle is waiting at the end of the intersection
 	// Current context
 	protected Lane currentLane;
+
 	protected Path path;
 	public int id;
 	private boolean isSelected = false;
 	private static int idCounter = 0;
 	private static int counter = 0;
 	private static Random random = new Random();
+	public abstract String getType();
+
 
 	public Vehicles(int x, int y, Lane lane, Road road) {
 		this.x = x;
@@ -83,8 +87,8 @@ public abstract class Vehicles implements Selectable {
 			return false;
 		Intersection end = currentLane.getEndIntersection();
 		Lane nextLane = path.getNextLane();
-		Light light  =null;
-		if (nextLane != null){
+		Light light = null;
+		if (nextLane != null) {
 			light = getLight(currentLane, nextLane);
 		}
 
@@ -119,7 +123,8 @@ public abstract class Vehicles implements Selectable {
 		accelerate(speedTarget);
 
 		if (distanceToEnd(end) <= speed) {
-			//System.out.println("ID: " + id + " " +  getClass() + " distanceToEnd: "  + distanceToEnd(end) + " idInter: " + end.getX());
+			// System.out.println("ID: " + id + " " + getClass() + " distanceToEnd: " +
+			// distanceToEnd(end) + " idInter: " + end.getX());
 			if (!isWaiting) {
 				end.addWaitingcar(this);
 				isWaiting = true;
@@ -131,15 +136,18 @@ public abstract class Vehicles implements Selectable {
 
 			if (!end.canMove(this)) {
 				// printVehicles(end);
-				//System.out.println("waiting!");
+				// System.out.println("ID: " + id + " " + getClass() );
+				// System.out.println("waiting!");
 				stop();
 				return false;
 			}
 			Lane next = path.getNextLane();
 			if (next != null && distanceStartLanes(next) < safeDistance) {
-				System.out.println("ID: " + id + " " +  getClass() + " distance: "  + distanceStartLanes(next));
-				System.out.println("x: " + next.getStartIntersection().getX() + " -- y: " + next.getStartIntersection().getY());
-				System.out.println("x: " + next.getEndIntersection().getX() + " -- y: " + next.getEndIntersection().getY());
+				// System.out.println("ID: " + id + " " + getClass() + " distance: " + distanceStartLanes(next));
+				// System.out.println(
+				// 		"x: " + next.getStartIntersection().getX() + " -- y: " + next.getStartIntersection().getY());
+				// System.out.println(
+				// 		"x: " + next.getEndIntersection().getX() + " -- y: " + next.getEndIntersection().getY());
 				boolean canSwitch = false;
 				for (Lane l : next.getRoad().getOtherLanes(next)) {
 					if (distanceStartLanes(l) > safeDistance) {
@@ -148,8 +156,8 @@ public abstract class Vehicles implements Selectable {
 					}
 				}
 				if (!canSwitch) {
-					//System.out.println("ID: " + id + " " +  getClass() + " switch!: ");
-					//printVehicles(next.getEndIntersection());
+					// System.out.println("ID: " + id + " " + getClass() + " switch!: ");
+					// printVehicles(next.getEndIntersection());
 					stop();
 					return false;
 				}
@@ -235,28 +243,13 @@ public abstract class Vehicles implements Selectable {
 				x -= speed;
 				break;
 		}
-		Intersection next = currentLane.getEndIntersection();
-		// System.out.println("distanceTo: " + distanceTo(next));
 
-		/// System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +
-		/// " -- fin x: "
-		// + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-		// System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +
-		/// "fin y: "
-		// + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
-		// System.out.println("Direction: " + actualRoad.getDirection());
 
 		if ((currentLane.getDirection() == Direction.EAST && x >= currentLane.getEndIntersection().getX()) ||
 				(currentLane.getDirection() == Direction.WEST && x <= currentLane.getEndIntersection().getX()) ||
 				(currentLane.getDirection() == Direction.NORTH && y <= currentLane.getEndIntersection().getY()) ||
 				(currentLane.getDirection() == Direction.SOUTH && y >= currentLane.getEndIntersection().getY())) {
-			// System.out.println("Actual ->");
-			// System.out.println("debut x: " + actualRoad.getStartIntersection().getX() +"
-			// -- fin x: " + actualRoad.getEndIntersection().getX() + "-- vehicle x: " + x);
-			// System.out.println("debut y: " + actualRoad.getStartIntersection().getY() +"
-			// fin y: " + actualRoad.getEndIntersection().getY() + "-- vehicle y: " + y);
-			// x = next.getX();
-			// y = next.getY();
+
 			Lane nextLane = path.getNextLane();
 			if (nextLane != null) {
 
@@ -270,13 +263,6 @@ public abstract class Vehicles implements Selectable {
 						}
 					}
 				}
-
-				// System.out.println("Next ->");
-				// System.out.println("debut x: " + nextLane.getStartIntersection().getX() +" --
-				// fin x: " + nextLane.getEndIntersection().getX() + "-- vehicle x: " + x);
-				// System.out.println("debut y: " + nextLane.getStartIntersection().getY() +"
-				// fin y: " + nextLane.getEndIntersection().getY() + "-- vehicle y: " + y);
-				// System.out.println("changeRoad -> " + counter);
 
 				changeLane(nextLane);
 				path.nextPath();
@@ -301,8 +287,8 @@ public abstract class Vehicles implements Selectable {
 			}
 			if (l.getDirection() == Direction.EAST || l.getDirection() == Direction.WEST) {
 				distance = (int) Math.abs(startX - (v.getX() - v.getLength()));
-			} 
-			
+			}
+
 			else if (l.getDirection() == Direction.SOUTH || l.getDirection() == Direction.NORTH) {
 				distance = (int) Math.abs(startY - (v.getY() - v.getLength()));
 			}
@@ -454,6 +440,11 @@ public abstract class Vehicles implements Selectable {
 		return path;
 	}
 
+
+	public void setCurrentLane(Lane currentLane) {
+		this.currentLane = currentLane;
+	}
+
 	public void setPath(Path path) {
 		this.path = path;
 	}
@@ -512,15 +503,12 @@ public abstract class Vehicles implements Selectable {
 	public double distanceToEnd(Intersection intersection) {
 		if (currentDirection == Direction.EAST) {
 			return intersection.getX() - x;
-		}
-		else if (currentDirection == Direction.WEST){
+		} else if (currentDirection == Direction.WEST) {
 			return x - intersection.getX();
-		}
-		else if (currentDirection == Direction.NORTH){
+		} else if (currentDirection == Direction.NORTH) {
 			return y - intersection.getY();
-			
-		}
-		else {
+
+		} else {
 			return intersection.getY() - y;
 		}
 
@@ -600,6 +588,22 @@ public abstract class Vehicles implements Selectable {
 	@Override
 	public void select() {
 		isSelected = true;
+	}
+
+	public double getDistanceTraveled() {
+		return distanceTraveled;
+	}
+
+	public double getMaxSpeed() {
+		return maxSpeed;
+	}
+
+	public double getAccelerationSpeed() {
+		return accelerationSpeed;
+	}
+
+	public double getSpeedSignBoard() {
+		return speedSignBoard;
 	}
 
 }

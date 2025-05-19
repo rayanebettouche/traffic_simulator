@@ -1,13 +1,14 @@
 package model;
 
 import java.awt.Rectangle;
+import java.io.Serializable;
 
 /**
  * Abstract class representing a building
  * This model contains the dimensions, position, and a path to an associated
  * image of the building
  */
-public abstract class Buildings implements Selectable {
+public abstract class Buildings implements Selectable, Serializable{
 
     /** Width of the building */
     protected double width;
@@ -111,6 +112,10 @@ public abstract class Buildings implements Selectable {
 
     public void setLength(double length) {
         this.length = length;
+    }
+
+    public void select(){
+        selected = true;
     }
 
     /**

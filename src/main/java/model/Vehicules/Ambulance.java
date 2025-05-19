@@ -52,4 +52,9 @@ public class Ambulance extends Vehicles {
     public void resetImagePath() {
         imagePath = getImage();
     }
+
+    @Override
+    public String getType() {
+        return "Ambulance";
+    }
 }
