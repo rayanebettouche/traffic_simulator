@@ -446,6 +446,10 @@ public abstract class Vehicles implements Selectable {
 		return currentRoad;
 	}
 
+	public Lane getCurrentLane(){
+		return currentLane;
+	}
+
 	public Path getPath() {
 		return path;
 	}
@@ -577,6 +581,10 @@ public abstract class Vehicles implements Selectable {
 			default:
 				return 0.0;
 		}
+	}
+
+	public boolean isBlocked(){
+		return (path == null && currentLane.getEndIntersection().getOutgoingLanes().size() == 0);
 	}
 
 	@Override
