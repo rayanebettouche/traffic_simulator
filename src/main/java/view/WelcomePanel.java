@@ -126,7 +126,6 @@ public class WelcomePanel extends JPanel {
                 topFrame.revalidate();
                 topFrame.repaint();
                 mapPanel.add_labels();
-                mapPanel.drawMap();
                 mapPanel.loop();
                 mapPanel.revalidate();
                 mapPanel.repaint();

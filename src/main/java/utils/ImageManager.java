@@ -25,6 +25,7 @@ public class ImageManager {
     }
 
     public ImageIcon loadImage(String imagePath) {
+        imageMap.clear();
        
         if (imageMap.containsKey(imagePath)) {
             return imageMap.get(imagePath);
