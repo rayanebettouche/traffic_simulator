@@ -54,7 +54,7 @@
   ```bash
   cd 2024-cb1-c-secondtermproject
   javac -d bin src/**/*.java
-  java -cp bin MainFrame
+  java -cp target/classes view.MainFrame
   ```
 
   
