@@ -8,6 +8,17 @@ import utils.Direction;
 import java.io.Serializable;
 import java.util.*;
 
+
+/**
+ * The {@code Vehicles} class represents a generic vehicle in the traffic simulation
+ * It defines the behaviors shared among all types of vehicles
+ * 
+ * <p>This class is abstract and should be extended by specific vehicle types
+ * Each vehicle maintains a reference to the road it is on, its current direction, speed, and visual representation using a {@link JLabel}.
+ * 
+ * <p>The {@code Vehicles} class also provides logic for movement, intersection handling,
+ * traffic light checking, and vehicle replacement if blocked
+ */
 public abstract class Vehicles implements Selectable, Serializable{
 
 	// Vehicle dimensions

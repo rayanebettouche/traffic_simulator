@@ -27,28 +27,83 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Utils;
 
+/**
+ * Represents a city map containing roads, intersections, vehicles, and buildings.
+ * Provides functionality for generating and managing the layout of the city,
+ * including roads, intersections, traffic lights, vehicles, and residences.
+ * Supports serialization and deserialization to save and restore city state
+ */
 public class CityMap implements Serializable {
+    /**
+     * Width of the city map in pixels
+     */
     private int width;
 
+    /**
+     * Height of the city map in pixels
+     */
     private int height;
 
-    private List<Intersection> intersections;// list of intersections
-    private List<Road> roads;// list of roads
-    private List<Point> stopPoints;// list of stop points;
+    /**
+     * List of all intersections within the city
+     */
+    private List<Intersection> intersections;
+
+    /**
+     * List of all roads within the city
+     */
+    private List<Road> roads;
+
+    /**
+     * List of designated stop points on the map
+     */
+    private List<Point> stopPoints;
+
+    /**
+     * List of vehicles currently in the city.
+     */
     private List<Vehicles> vehicles;
-    private List<Residences> residences; // list of residences
+
+    /**
+     * List of residences/buildings in the city.
+     */
+    private List<Residences> residences;
+
+    /**
+     * Managers responsible for controlling traffic lights at intersections
+     */
     private List<TrafficlightManager> trafficlightManagers;
+
+    /**
+     * Areas occupied by roads, used for collision and layout calculations
+     * Transient because it is recalculated and not serialized directly
+     */
     private transient List<Area> roadSides;
 
+    /**
+     * Area occupied by all elements (roads, buildings) on the map
+     * Transient and rebuilt on load
+     */
     private transient Area occupiedArea;
 
-    // champs sérialisables correspondants
+    /**
+     * Serializable polygons representing occupied areas, for saving/loading
+     */
     private List<Polygon> occupiedPolygons;
+
+    /**
+     * Serializable polygons representing road sides, for saving/loading
+     */
     private List<Polygon> roadSidePolygons;
+
+    /**
+     * Timer controlling the city simulation, updating vehicle movement
+     * Marked transient since it is not serialized
+     */
     private transient Timer timer;
 
     /*
-     * Constructs of the CityMap
+     * Constructor of the CityMap
      */
 
     public CityMap() {
@@ -109,10 +164,12 @@ public class CityMap implements Serializable {
         residences.add(residence);
     }
 
-    /*
-     * find a intersection by id
+    /**
+     * Finds an intersection by its id
+     * 
+     * @param id the id of the intersection to find
+     * @return the intersection with the given id, or null if not found
      */
-
     public Intersection findIntersectionByid(int id) {
         for (Intersection intersection : intersections) {
             if (intersection.getId() == id) {
@@ -122,10 +179,12 @@ public class CityMap implements Serializable {
         return null;
     }
 
-    /*
-     * find road by id
+    /**
+     * Finds a road by its id
+     * 
+     * @param id the id of the road to find
+     * @return the road with the given id, or null if not found
      */
-
     public Road findRoadById(int id) {
         for (Road road : roads) {
             if (road.getId() == id) {
@@ -135,6 +194,12 @@ public class CityMap implements Serializable {
         return null;
     }
 
+    /**
+     * Finds a stop point by its id
+     * 
+     * @param id the id of the stop point to find
+     * @return the stop point with the given id, or null if not found
+     */
     public Point findPointById(int id) {
         for (Point point : stopPoints) {
             if (point.getId() == id) {
@@ -167,6 +232,13 @@ public class CityMap implements Serializable {
         return roadSides;
     }
 
+    /**
+     * Generates a list of horizontal road rectangles positioned randomly within the specified dimensions
+     * 
+     * @param width  the total width available
+     * @param height the total height available
+     * @return list of rectangles representing horizontal roads
+     */
     public ArrayList<Rectangle> generate_Y_positions(int width, int height) {
         ArrayList<Rectangle> Y_positions = new ArrayList<>();
         int acc = 0;
@@ -499,6 +571,10 @@ public class CityMap implements Serializable {
         System.out.println("le nommbre de vehicules est :" + vehicles.size());
     }
 
+    /**
+     * Prepares the city map for serialization by converting the occupied and roadside areas
+     * into polygon representations, which can be serialized
+     */
     public void prepareForSave() {
         occupiedPolygons = new ArrayList<>();
         roadSidePolygons = new ArrayList<>();

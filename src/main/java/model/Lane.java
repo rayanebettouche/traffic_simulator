@@ -13,17 +13,47 @@ import model.Vehicules.Vehicles;
 import utils.Direction;
 
 public class Lane implements Selectable, Serializable{
+
+    /** The road this lane belongs to */
     private Road road;
+
+    /** List of vehicles currently on the lane */
     private ArrayList<Vehicles> vehicles;
+
+    /** Direction of travel for this lane */
     private Direction direction;
+
+    /** Length of the lane in pixels or units */
     private int length;
+
+    /** Constant width of lanes */
     public static int LANE_WIDTH = 75;
+
+    /** Path to the arrow image representing the lane's direction */
     private String directionpath;
+
+    /** Id for this lane within the road */
     private int id;
-    private Intersection startIntersection; // Starting intersection of the lane
-    private Intersection endIntersection; // Ending intersection of the lane
+
+    /** Intersection where the lane starts */
+    private Intersection startIntersection;
+
+    /** Intersection where the lane ends. */
+    private Intersection endIntersection;
+
+    /** Whether the lane is currently selected */
     private boolean selected;
 
+
+    /**
+     * Constructs a lane with specified road, ID, and start/end intersections
+     * Initializes direction and generates vehicles along the lane
+     *
+     * @param road the road this lane belongs to
+     * @param id unique identifier of the lane within the road
+     * @param startIntersection the intersection where this lane starts
+     * @param endIntersection the intersection where this lane ends
+     */
     public Lane(Road road, int id, Intersection startIntersection, Intersection endIntersection) {
         this.road = road;
         length = (int) road.getLength();
@@ -42,6 +72,10 @@ public class Lane implements Selectable, Serializable{
 
     }
 
+    /**
+     * Randomly generates vehicles (cars, trucks, motorcycles, sport cars, ambulances)
+     * along the lane at spaced intervals, considering the lane orientation
+     */
     public void generate_Vehicles() {
         int counter = 0;
         Random random = new Random();
@@ -125,6 +159,9 @@ public class Lane implements Selectable, Serializable{
         }
     }
 
+    /**
+     * Updates the direction arrow image path based on the lane's current direction
+     */
     public void direction() {
         switch (getDirection()) {
             case NORTH:
@@ -142,6 +179,8 @@ public class Lane implements Selectable, Serializable{
 
         }
     }
+
+    // Getters and Setters
 
     public Intersection getStartIntersection() {
         return startIntersection;
@@ -216,6 +255,11 @@ public class Lane implements Selectable, Serializable{
         LANE_WIDTH = lANE_WIDTH;
     }
 
+    /**
+     * Calculates and returns the x-coordinate of this lane on the map
+     * 
+     * @return the x coordinate
+     */
     public int getX() {
         if (road.isVertical()) {
             return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
@@ -228,6 +272,11 @@ public class Lane implements Selectable, Serializable{
         }
     }
 
+    /**
+     * Calculates and returns the y-coordinate of this lane on the map
+     * 
+     * @return the y coordinate
+     */
     public int getY() {
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
@@ -248,6 +297,14 @@ public class Lane implements Selectable, Serializable{
         this.directionpath = directionpath;
     }
 
+    /**
+     * Returns the central point of the lane for drawing vehicles or icons,
+     * considering the lane orientation and the size of the image to be centered
+     * 
+     * @param imageWidth width of the image to center
+     * @param imageHeight height of the image to center
+     * @return the center point of the lane for the given image size
+     */
     public java.awt.Point getCenter(int imageWidth, int imageHeight) {
         int x, y = 0;
 
@@ -262,16 +319,27 @@ public class Lane implements Selectable, Serializable{
 
     }
 
+    /**
+     * Marks this lane as selected
+     */
     @Override
     public void select() {
         selected = true;
     }
 
+    /**
+     * Marks this lane as deselected
+     */
     @Override
     public void deselect() {
         selected = false;
     }
 
+    /**
+     * Checks if this lane is currently selected
+     * 
+     * @return true if selected, false otherwise
+     */
     @Override
     public boolean isSelected() {
 

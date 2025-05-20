@@ -13,9 +13,9 @@ import java.util.Set;
 import javax.swing.DropMode;
 
 /**
- * Represents a road in a city traffic simulation.
+ * Represents a road in a city traffic simulation
  * Each road connects two intersections and has properties such as length, speed
- * limit, number of lanes, and traffic lights.
+ * limit, number of lanes, and traffic lights
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */

@@ -37,6 +37,14 @@ import model.TrafficLight.LightState;
 import utils.Direction;
 import controller.*;
 
+/**
+ * The {@code MapPanel} class is a custom Swing {@link JPanel} that displays a
+ * dynamic and interactive representation of a {@link CityMap}
+ * <p>
+ * It supports zooming, clickable elements, traffic light rendering, and updates via a timer loop
+ * It also integrates with {@link StatisticsPanel} and uses {@link Selector} for element selection
+ * </p>
+ */
 public class MapPanel extends JPanel {
     private CityMap map;
     private double zoom_factor = 1.0;
@@ -47,6 +55,9 @@ public class MapPanel extends JPanel {
     private StatisticsPanel statisticsPanel;
 
 
+    /**
+     * Constructor for MapPanel
+     */
     public MapPanel() {
         super();
         setLayout(null);
@@ -89,7 +100,14 @@ public class MapPanel extends JPanel {
         }
     }
 
-    
+    /**
+     * Draws intersections on a given Graphics context using the current zoom factor
+     *
+     * @param gc the Graphics context to draw on
+     * @param map the CityMap to draw
+     * @param zoom_factor the current zoom level
+     * @param imageObserver the image observer
+     */
     public static void drawMap(Graphics gc,CityMap map,double zoom_factor ,ImageObserver imageObserver){
         ImageManager imageManager = ImageManager.getInstance();
         gc.setColor(Color.DARK_GRAY);
@@ -108,6 +126,10 @@ public class MapPanel extends JPanel {
         }
         gc.setColor(Color.GRAY);
     }
+
+    /**
+     * Zooms in the view by multiplying the zoom factor
+     */
     public void zoom_In() {
         if (zoom_factor < 2) {
             zoom_factor *= scale;
@@ -117,6 +139,9 @@ public class MapPanel extends JPanel {
 
     }
 
+    /**
+     * Zooms out the view by dividing the zoom factor
+     */
     public void zoom_Out() {
         if (zoom_factor > 0.3) {
             zoom_factor /= scale;
@@ -126,6 +151,9 @@ public class MapPanel extends JPanel {
 
     }
 
+    /**
+     * Starts the repaint loop using a timer
+     */
     void loop() {
         if (timer == null)
             timer = new Timer(100, e -> {
@@ -134,6 +162,9 @@ public class MapPanel extends JPanel {
         timer.start();
     }
 
+    /**
+     * Adds zoom control buttons to the panel
+     */
     void add_labels() {
         JLabel minus = new JLabel(
                 new ImageIcon((new ImageIcon(getClass().getResource("/minus.png")).getImage()
@@ -164,6 +195,11 @@ public class MapPanel extends JPanel {
 
     }
 
+    /**
+     * Paints the entire city map, including intersections, roads, vehicles, buildings, and traffic lights
+     *
+     * @param gc the Graphics context
+     */
     @Override
     protected void paintComponent(Graphics gc) {
         super.paintComponent(gc);
@@ -375,14 +411,30 @@ public class MapPanel extends JPanel {
             }
         }
     }
+
+    /**
+     * Sets the panel that displays statistics related to the map
+     *
+     * @param panel the statistics panel
+     */
     public void setStatisticsPanel(StatisticsPanel panel) {
         this.statisticsPanel = panel;
     }
 
+    /**
+     * Returns the current city map being displayed
+     *
+     * @return the {@link CityMap}
+     */
     public CityMap getMap() {
         return map;
     }
 
+    /**
+     * Updates the map to be displayed and repaints the panel
+     *
+     * @param map the new {@link CityMap} to display
+     */
     public void setMap(CityMap map) {
         this.map = map;
         repaint();
