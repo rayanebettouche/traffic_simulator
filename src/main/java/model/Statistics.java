@@ -62,7 +62,7 @@ public class Statistics {
             this.totalTravelTime += cityMap.getVehicles().get(i).getTravelTime();
         }
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
-            this.totalFuelConsumption += cityMap.getVehicles().get(i).getActualConsumption();
+            this.totalFuelConsumption += cityMap.getVehicles().get(i).getConsumption();
         }
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
             this.totalWaitingTime += cityMap.getVehicles().get(i).getTotalWaitingTime(cityMap.getVehicles());

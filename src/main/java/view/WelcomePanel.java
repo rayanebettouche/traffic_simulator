@@ -101,7 +101,7 @@ public class WelcomePanel extends JPanel {
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -121,7 +121,7 @@ public class WelcomePanel extends JPanel {
             System.out.println("Game loaded successfully");
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
-                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
                 topFrame.revalidate();
                 topFrame.repaint();
                 mapPanel.add_labels();
@@ -184,7 +184,7 @@ public class WelcomePanel extends JPanel {
 
                 JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
                 if (topFrame != null) {
-                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
                     topFrame.revalidate();
                     topFrame.repaint();
                 }

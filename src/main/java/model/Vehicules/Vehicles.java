@@ -32,7 +32,7 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected double actualConsumption = 0;
 	// Movement metrics
 	protected double distanceTraveled; // Total distance traveled
-	protected double timeStart; // Start time
+	protected double timeStart = 0; // Start time
 	// Following parameters
 	protected double safeDistance; // Safe distance to maintain
 	protected boolean followMode; // Following mode active

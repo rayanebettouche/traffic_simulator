@@ -11,6 +11,7 @@ import javax.swing.border.EmptyBorder;
 
 import model.Autosave;
 import model.Buildings;
+import model.CityMap;
 import model.Intersection;
 import model.Road;
 import model.Selectable;
@@ -25,7 +26,7 @@ import controller.Selector.SELECTABLE;
 public class StatisticsPanel extends JPanel {
 
     private final Statistics statistics; // Statistics data
-    private MapPanel mapPanel; // Associated map panel
+    private final CityMap cityMap;
 
     // Statistic labels
     private JLabel averageDistanceLabel, averageTravelTimeLabel, fuelConsumptionLabel, averageSpeedLabel,
@@ -35,8 +36,6 @@ public class StatisticsPanel extends JPanel {
     private JLabel intersectionId, intersectionName, intersectionX, intersectionY, intersectionWidth, intersectionHeight, totalIntersections;
     private JLabel buildingWidth, buildingLength, totalBuildings;
 
-    // Map editor buttons
-    private JButton addRoadButton, removeButton, addBuildingButton, deselectButton, saveMapButton;
     private JScrollPane scrollPane;
 
     private JComboBox<String> options;
@@ -46,9 +45,10 @@ public class StatisticsPanel extends JPanel {
      *
      * @param statistics the statistics data 
      */
-    public StatisticsPanel(Statistics statistics) {
+    public StatisticsPanel(Statistics statistics, CityMap cityMap) {
         super(new BorderLayout());
         this.statistics = statistics;
+        this.cityMap = cityMap;
 
         setBackground(new Color(45, 59, 80));
         initTitle();
@@ -260,12 +260,8 @@ public class StatisticsPanel extends JPanel {
      * Displays a graph showing traffic over time
      */
     private void showTrafficGraph() {
-        List<Integer> trafficData = statistics.getTrafficOverTime();
         JFrame graphFrame = new JFrame("Traffic Graph");
-        GraphPanel graphPanel = new GraphPanel(statistics, trafficData);
-        for (int i = 0; i<trafficData.size(); i++){
-            graphPanel.addDataPoint(trafficData.get(i));
-        }
+        GraphPanel graphPanel = new GraphPanel(statistics, cityMap);
         graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         graphFrame.getContentPane().add(graphPanel);
         graphFrame.pack();
@@ -421,10 +417,6 @@ public class StatisticsPanel extends JPanel {
 
     public Statistics getStatistics() {
         return statistics;
-    }
-
-    public void setMapPanel(MapPanel mapPanel) {
-        this.mapPanel = mapPanel;
     }
 
     /**
