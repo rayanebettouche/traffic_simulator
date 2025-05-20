@@ -282,11 +282,11 @@ public class StatisticsPanel extends JPanel {
      * Updates all general traffic statistics displayed on the panel
      */
     public void updateStatistics() {
-        averageDistanceLabel.setText("Average Distance Traveled: " + statistics.getAverageTravelDistance());
-        averageTravelTimeLabel.setText("Average Travel Time: " + statistics.getAverageTravelTime());
-        fuelConsumptionLabel.setText("Average Fuel Consumption: " + statistics.getAverageFuelConsumption());
-        averageSpeedLabel.setText("Average Speed: " + statistics.getAverageSpeed());
-        averageWaitLabel.setText("Average Waiting Time: " + statistics.getAverageWaitingTime());
+        averageDistanceLabel.setText("Average Distance Traveled: " + statistics.getAverageTravelDistance() + " meters");
+        averageTravelTimeLabel.setText("Average Travel Time: " + statistics.getAverageTravelTime() + " seconds");
+        fuelConsumptionLabel.setText("Average Fuel Consumption: " + statistics.getAverageFuelConsumption() + " l/100km");
+        averageSpeedLabel.setText("Average Speed: " + statistics.getAverageSpeed() + " km/h");
+        averageWaitLabel.setText("Average Waiting Time: " + statistics.getAverageWaitingTime() + " seconds");
         totalVehicles.setText("Total Vehicles : " + statistics.getTotalVehicles());
         totalBuildings.setText("Total Buildings : " + statistics.getTotalBuildings());
         totalIntersections.setText("Total Intersections : " + statistics.getTotalIntersections());
@@ -358,28 +358,28 @@ public class StatisticsPanel extends JPanel {
         if (selected instanceof Road road) {
             roadId.setText("Road id : " + road.getId());
             roadName.setText("Road name : " + road.getName());
-            roadMaxSpeed.setText("Max speed : " + road.getMaxSpeed());
+            roadMaxSpeed.setText("Max speed : " + road.getMaxSpeed() + " km/h");
             roadNumLanes.setText("Number of lanes : " + road.getNumLanes());
             roadLength.setText("Road length in meters : " + road.getLength());
             setVisibleRoadStats(true);
         } else if (selected instanceof Vehicles v) {
-            speed.setText("Speed: " + v.getSpeed());
+            speed.setText("Speed: " + v.getSpeed() + " km/h");
             width.setText("Width: " + v.getWidth());
-            traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled());
+            traveledDistance.setText("Traveled Distance: " + v.getDistanceTraveled() + " meters");
             maxSpeed.setText("Max Speed: " + v.getMaxSpeed());
-            accelerationSpeed.setText("Acceleration Speed: " + v.getAccelerationSpeed());
+            accelerationSpeed.setText("Acceleration Speed: " + v.getAccelerationSpeed() + " m/s^2");
             setVisibleVehicleStats(true);
         } else if (selected instanceof Intersection i) {
             intersectionId.setText("Intersection id: " + i.getId());
             intersectionName.setText("Intersection name: " + i.getName());
             intersectionX.setText("X coordinate: " + i.getX());
             intersectionY.setText("Y coordinate: " + i.getY());
-            intersectionWidth.setText("Width: " + i.getWidth());
-            intersectionHeight.setText("Height: " + i.getHeight());
+            intersectionWidth.setText("Width: " + i.getWidth() + " meters");
+            intersectionHeight.setText("Height: " + i.getHeight() + " meters");
             setVisibleIntersectionStats(true);
         } else if (selected instanceof Buildings b) {
-            buildingWidth.setText("Building Width: " + b.getWidth());
-            buildingLength.setText("Building Length: " + b.getLength());
+            buildingWidth.setText("Building Width: " + b.getWidth() + " meters");
+            buildingLength.setText("Building Length: " + b.getLength() + " meters");
             setVisibleBuildingStats(true);
         }
         revalidate();

@@ -1,7 +1,7 @@
 INTERSECTIONS
-1,Intersection 1,24,11
-2,Intersection 2,43,11
+1,Intersection 1,24,9
+2,Intersection 2,39,9
 ROADS
 1,Road 1,1,2,50,1,1
 VEHICLES
-Car,28,111,1
+Car,31,91,1
