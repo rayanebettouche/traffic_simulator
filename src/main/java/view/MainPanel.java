@@ -41,7 +41,6 @@ public class MainPanel extends JPanel {
         this.statistics = statistics;
         this.map = map;
         map.setStatisticsPanel(statistics);
-        statistics.setMapPanel(map);
 
         // Schedule layout and UI setup on the EDT after the component is added to the window hierarchy
         SwingUtilities.invokeLater(() -> {

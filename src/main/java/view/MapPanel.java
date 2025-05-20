@@ -62,12 +62,18 @@ public class MapPanel extends JPanel {
         super();
         setLayout(null);
         //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
-        setPreferredSize(new Dimension(3000, 3000));
+        /*setPreferredSize(new Dimension(3000, 3000));
+        map = new CityMap(3000, 3000); 
+        add_labels();
+        selector = new Selector(map);
+        loop();**/
         try {
             addComponentListener(new ComponentAdapter() {
                 @Override
                 public void componentResized(ComponentEvent e) {
 
+                    map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
+            
                     if (map == null) {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
                     }

@@ -106,6 +106,7 @@ public class WelcomePanel extends JPanel {
             topFrame.revalidate();
             topFrame.repaint();
         }
+
     }
 
     /**
