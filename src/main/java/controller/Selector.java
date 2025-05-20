@@ -1,17 +1,11 @@
 package controller;
 
-import java.awt.Color;
 import java.awt.Rectangle;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JComponent;
-
 import model.Buildings;
 import model.CityMap;
-import model.TraficManager;
 import model.Intersection;
 import model.Lane;
 import model.Path;
@@ -19,8 +13,7 @@ import model.Residences;
 import model.Road;
 import model.Selectable;
 import model.Vehicules.Vehicles;
-import view.IntersectionView;
-import view.RoadView;
+
 
 public class Selector {
     private CityMap city; // The city map being managed
