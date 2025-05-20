@@ -35,7 +35,6 @@ import utils.ImageManager;
 import model.TrafficLight;
 import utils.Direction;
 import controller.*;
-import controller.Selector.SELECTABLE;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -44,7 +43,6 @@ public class MapPanel extends JPanel {
     final double scale = 1.2;
     private Timer timer;
     private Selector selector;
-    private SelectorEditor selectorEditor;
     private StatisticsPanel statisticsPanel;
 
 
@@ -52,7 +50,6 @@ public class MapPanel extends JPanel {
         super();
         setLayout(null);
         //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
-        selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
@@ -63,9 +60,8 @@ public class MapPanel extends JPanel {
                         map = new CityMap(2 * getWidth(), 2 * getHeight());// initilizes the city
                     }
                     if (MainFrame.sharedEscPanel != null) {
-                        MainFrame.sharedEscPanel.setMap(map);
+                        MainFrame.sharedEscPanel.setMap(map); // change the map of the escpanel for the save
                     }
-                    //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
                     add_labels();
                     selector = new Selector(map);
                     loop();
@@ -79,13 +75,8 @@ public class MapPanel extends JPanel {
                     System.out.println("clique detecte");
                     selector.handleselction(e.getX(), e.getY());
                     List<Selectable> items = selector.getSelectedItems();
-                    if (!items.isEmpty()) {
-                        Selectable picked = items.get(0);
-                        SELECTABLE type = selector.getTypeSelected();
-                        selectorEditor.handleSelectable(picked, type);
-                        statisticsPanel.displaySelectedStats(picked);
+                   
                         repaint();
-                    }
 
                 }
             });
@@ -118,8 +109,6 @@ public class MapPanel extends JPanel {
     }
 
     public void drawMap() {
-
-        //System.out.println("Intersections at construction: " + map.getIntersections().size());
 
         for (Road road : map.getRoads()) {
             // System.out.println("the road has a direction " + road.getDirection());

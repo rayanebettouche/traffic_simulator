@@ -37,9 +37,7 @@ public class WelcomePanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50)); // Adds padding around the panel
 
         // Game title
-        JLabel titleLabel = new JLabel("Urban Traffic Management Simulator");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24)); // Sets font and size
-        titleLabel.setForeground(Color.ORANGE); // Color
+        JLabel titleLabel = new JLabel(new ImageIcon("src/main/resources/title.png"));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the title horizontally
         add(titleLabel); // Adds the title to the panel
 
@@ -105,7 +103,6 @@ public class WelcomePanel extends JPanel {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
             topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
-            //System.out.println("Intersections at construction: " + mapPanel.getMap().getIntersections().size());
             topFrame.revalidate();
             topFrame.repaint();
         }
@@ -123,7 +120,6 @@ public class WelcomePanel extends JPanel {
         if (loadedMap != null) {
             loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
-            System.out.println("Loaded intersections: " + (loadedMap != null ? loadedMap.getIntersections().size() : "—"));
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
                 topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
@@ -135,7 +131,7 @@ public class WelcomePanel extends JPanel {
                 mapPanel.revalidate();
                 mapPanel.repaint();
             }
-            loadedMap.launch_city();
+            loadedMap.launch_city(); // let the car remove
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -181,6 +177,9 @@ public class WelcomePanel extends JPanel {
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
     }
 
+    /*
+     * set map for the welcomePanel
+     */
     public void setmap(CityMap map){
         this.map = map;
     }

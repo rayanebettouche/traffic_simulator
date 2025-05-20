@@ -15,7 +15,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
 import controller.Audio;
-import controller.SelectorEditor;
 
 import model.*;
 
@@ -29,8 +28,6 @@ public class MainFrame {
             e.printStackTrace();
         }
         CityMap cityMap = new CityMap();
-        SelectorEditor selectorEditor = new SelectorEditor(cityMap);
-        SelectorEditor.setInstance(selectorEditor);
         Statistics statistics = new Statistics(cityMap);
         JFrame mainFrame = new JFrame();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
@@ -49,7 +46,6 @@ public class MainFrame {
                 JDialog escDialog = new JDialog(mainFrame, "setting", true);
                 // pour continue sur la map
                 escDialog.setModal(false);
-                //System.out.println("Intersections at construction: " + cityMap.getIntersections().size());
                 escDialog.setContentPane(sharedEscPanel);
                 escDialog.pack();
                 escDialog.setLocationRelativeTo(null);

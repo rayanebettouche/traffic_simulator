@@ -188,7 +188,6 @@ public class EscPanel extends JPanel {
         if (cityMap != null) {
             cityMap.prepareForSave();
             Save.save(cityMap);
-            //System.out.println("Saving intersections: " + cityMap.getIntersections().size() + " items");
             showTemporaryMessage("Game saved", 2000);
         } else {
             System.out.println("Save error: cityMap is null");

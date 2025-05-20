@@ -5,9 +5,19 @@ Urban Traffic Management Simulator
 2024-CB1-c 
 
 ## Description
-Il s’agit d’un simulateur de trafic urbain basé sur Java Swing, capable de générer le réseau routier de la ville, de simuler la circulation des véhicules et la gestion des feux de signalisation, et offrant un mapeditor ainsi qu’un panneau de statistiques.
+Ce projet est un **simulateur de gestion de trafic urbain** développé en Java avec Swing.  
 
-Vous pouvez utiliser « Start New Game » pour créer une nouvelle carte, ou « Load Game » pour reprendre la carte précédente, ou encore vider la carte et la créer vous-même
+Il permet de :
+- Générer un réseau routier interactif
+- Simuler la circulation de véhicules (voitures, camions)
+- Gérer les feux de signalisation de manière manuelle ou automatique
+- Créer et éditer des cartes grâce à un éditeur de carte intégré (Map Editor)
+- Afficher des statistiques de trafic
+
+### Modes disponibles :
+- **Start New Game** : Génère une nouvelle carte
+- **Load Game** : Reprend une carte sauvegardée
+- **Personnalised Map** : Permet de créer une carte personnalisée
 
 
 ## Démarrage
@@ -18,12 +28,12 @@ cd 2024-cb1-c-secondtermproject
 java -cp target/classes view.MainFrame
 
 ## Authors
-BETTOUCHE rayane
+- BETTOUCHE rayane
 
-RADICE roman
+- RADICE roman
 
-YAO junyu 22200470
+- YAO junyu 22200470
 
-ZHAN nicolas
+- ZHAN nicolas
 
-ZHANG wenxiang
+- ZHANG wenxiang

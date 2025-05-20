@@ -23,7 +23,6 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.border.Border;
 
-
 import controller.EditorController;
 import controller.MapEditorController;
 import controller.MapEditorController.EditorMode;
@@ -56,8 +55,8 @@ public class MapEditor extends JPanel {
     // Controller handling map modifications
     private MapEditorController controller;
 
-     // Grid cell size in pixels
-    private int gridSize = 20; 
+    // Grid cell size in pixels
+    private int gridSize = 20;
 
     // Intersections for road creation
     private Intersection firstSelectedIntersection = null;
@@ -65,7 +64,6 @@ public class MapEditor extends JPanel {
 
     // Auto-incremented road ID counter
     private int roadIdCounter = 1;
-
 
     /**
      * Constructs a new MapEditor panel with the specified city map
@@ -85,7 +83,21 @@ public class MapEditor extends JPanel {
         JScrollPane scrollPane = new JScrollPane(mapPanel);
         add(scrollPane, BorderLayout.CENTER);
         this.controller = new MapEditorController(city);
+        printcels();
 
+    }
+
+    public void printcels() {
+        for (int i = 0; i < controller.getGridOccupied().length; i++) {
+            for (int j = 0; j < controller.getGridOccupied()[0].length; i++) {
+                if (controller.getGridOccupied()[i][j]) {
+                    System.out.print(" true ");
+                } else {
+                    System.out.print(" false ");
+                }
+            }
+            System.out.println();
+        }
     }
 
     /**
@@ -110,22 +122,23 @@ public class MapEditor extends JPanel {
         addVehicle.addActionListener(e -> {
             String[] vehicleTypes = { "Ambulance", "Car", "Motorcycle", "SportCar", "Truck" };
             String selectedType = (String) JOptionPane.showInputDialog(
-                this,
-                "Choose the vehicle type:",
-                "Vehicle Selection",
-                JOptionPane.PLAIN_MESSAGE,
-                null,
-                vehicleTypes,
-                vehicleTypes[0]
-            );
+                    this,
+                    "Choose the vehicle type:",
+                    "Vehicle Selection",
+                    JOptionPane.PLAIN_MESSAGE,
+                    null,
+                    vehicleTypes,
+                    vehicleTypes[0]);
 
-            if (selectedType == null) return; // user canceled the choice
+            if (selectedType == null)
+                return; // user canceled the choice
             controller.setSelectedVehicleType(selectedType);
             controller.setCurrentMode(EditorMode.ADD_VEHICLE);
             JOptionPane.showMessageDialog(this, "Click on a road tile to add a " + selectedType);
         });
         JButton addIntersection = new JButton(new ImageIcon(
-                imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
+                imageManager.loadImage("/addIntersection.png").getImage().getScaledInstance(50, 50,
+                        Image.SCALE_SMOOTH)));
         addIntersection.setToolTipText("Add an intersection");
         addIntersection.addActionListener(e -> {
             controller.setCurrentMode(EditorMode.ADD_INTERSECTION);
@@ -156,9 +169,9 @@ public class MapEditor extends JPanel {
                 imageManager.loadImage("/deletCmp.png").getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         deletCmp.setToolTipText("Delet a component");
         deletCmp.addActionListener(e -> {
-        controller.setCurrentMode(EditorMode.DELETE_COMPONENT);
-        JOptionPane.showMessageDialog(this, "Click on an element to delete");
-    });
+            controller.setCurrentMode(EditorMode.DELETE_COMPONENT);
+            JOptionPane.showMessageDialog(this, "Click on an element to delete");
+        });
 
         JButton clearMap = new JButton(new ImageIcon(
                 imageManager.loadImageAsImage("/clear.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
@@ -170,20 +183,21 @@ public class MapEditor extends JPanel {
 
             if (confirm == JOptionPane.YES_OPTION)
                 controller.clearMap();
-                mapPanel.repaint(); 
+            mapPanel.repaint();
         });
 
         JButton exit = new JButton(new ImageIcon(
                 imageManager.loadImageAsImage("/exit.png").getScaledInstance(50, 50, Image.SCALE_SMOOTH)));
         exit.setToolTipText("Exit");
         exit.addActionListener(e -> {
-            int warning = JOptionPane.showConfirmDialog(this, "Do you want to save the changes before exiting?", "Save changes",
+            int warning = JOptionPane.showConfirmDialog(this, "Do you want to save the changes before exiting?",
+                    "Save changes",
                     JOptionPane.YES_NO_CANCEL_OPTION);
             if (warning == JOptionPane.YES_OPTION) {
                 controller.updateMap();
                 exit();
             }
-            if (warning == JOptionPane.NO_OPTION){
+            if (warning == JOptionPane.NO_OPTION) {
                 exit();
             }
         });
@@ -219,13 +233,12 @@ public class MapEditor extends JPanel {
             super();
             setLayout(null);
             addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                handleClick(e.getX(), e.getY());
-            }
-        });
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    handleClick(e.getX(), e.getY());
+                }
+            });
         }
-
 
         /**
          * Renders the grid and city map components (roads, intersections, vehicles)
@@ -259,7 +272,7 @@ public class MapEditor extends JPanel {
                 // Highlight occupied grid cells in red
                 boolean[][] gridOccupied = controller.getGridOccupied();
                 if (gridOccupied != null) {
-                    if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION){
+                    if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION) {
                         g.setColor(java.awt.Color.RED);
                         for (int i = 0; i < gridOccupied.length; i++) {
                             for (int j = 0; j < gridOccupied[0].length; j++) {
@@ -270,7 +283,7 @@ public class MapEditor extends JPanel {
                             }
                         }
                     }
-                    if (controller.getCurrentMode() == EditorMode.ADD_ROAD){
+                    if (controller.getCurrentMode() == EditorMode.ADD_ROAD) {
                         g.setColor(java.awt.Color.BLUE); // Road color
                         for (var road : controller.getUpdatedCity().getRoads()) {
                             Intersection start = road.getStartIntersection();
@@ -299,7 +312,7 @@ public class MapEditor extends JPanel {
                             }
                         }
                     }
-                    if (controller.getCurrentMode() == EditorMode.ADD_VEHICLE){
+                    if (controller.getCurrentMode() == EditorMode.ADD_VEHICLE) {
                         g.setColor(java.awt.Color.ORANGE);
                         for (Vehicles v : controller.getUpdatedCity().getVehicles()) {
                             int x = (int) v.getX() * gridSize;
@@ -318,18 +331,17 @@ public class MapEditor extends JPanel {
         }
     }
 
-     /**
+    /**
      * Switches the view back to the welcome panel, exiting the editor
      */
     public void exit() {
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new WelcomePanel()); 
+            topFrame.setContentPane(new WelcomePanel());
             topFrame.revalidate();
             topFrame.repaint();
         }
     }
-
 
     /**
      * Handles clicks on the grid based on the current editor mode
@@ -343,11 +355,12 @@ public class MapEditor extends JPanel {
 
         // Add Intersection
         if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION) {
+            System.out.println("je suis en mode interresction");
             int id = controller.getUpdatedCity().getIntersections().size() + 1;
             String name = "Intersection " + id;
-
             // Verify if tile is occupied
             if (!controller.isGridFree(gridX, gridY)) {
+                System.out.println("la cellule clique  est occupe");
                 JOptionPane.showMessageDialog(this, "Tile (" + gridX + "," + gridY + ") already occupied");
                 return; // we don't continue
             }
@@ -369,19 +382,20 @@ public class MapEditor extends JPanel {
 
             if (firstSelectedIntersection == null) {
                 firstSelectedIntersection = clickedIntersection;
-                JOptionPane.showMessageDialog(this, "First intersection selected: " + firstSelectedIntersection.getName());
+                JOptionPane.showMessageDialog(this,
+                        "First intersection selected: " + firstSelectedIntersection.getName());
             } else {
                 secondSelectedIntersection = clickedIntersection;
                 // Check horizontal or vertical alignment
                 if (firstSelectedIntersection.getX() != secondSelectedIntersection.getX() &&
-                    firstSelectedIntersection.getY() != secondSelectedIntersection.getY()) {
+                        firstSelectedIntersection.getY() != secondSelectedIntersection.getY()) {
                     JOptionPane.showMessageDialog(this, "The road must be horizontal or vertical");
                     // reset selection to retry
                     firstSelectedIntersection = null;
                     secondSelectedIntersection = null;
                     return;
                 }
-                
+
                 // add a road with addRoad of MapEditorController
                 String label1 = "";
                 String label2 = "";
@@ -398,10 +412,12 @@ public class MapEditor extends JPanel {
 
                 // ask lanes in each direction
                 String input1 = JOptionPane.showInputDialog(this, label1, "1");
-                if (input1 == null) return; // user cancel the input
+                if (input1 == null)
+                    return; // user cancel the input
 
                 String input2 = JOptionPane.showInputDialog(this, label2, "1");
-                if (input2 == null) return;
+                if (input2 == null)
+                    return;
 
                 try {
                     int lanesForward = Integer.parseInt(input1);
@@ -414,7 +430,7 @@ public class MapEditor extends JPanel {
                         return;
                     }
 
-                    if (lanesForward + lanesBackward < 1){
+                    if (lanesForward + lanesBackward < 1) {
                         JOptionPane.showMessageDialog(this, "a road must have at least 1 lane");
                         firstSelectedIntersection = null;
                         secondSelectedIntersection = null;
@@ -422,14 +438,13 @@ public class MapEditor extends JPanel {
                     }
 
                     boolean success = controller.addRoad(
-                        roadIdCounter++,
-                        "Road " + (roadIdCounter - 1),
-                        firstSelectedIntersection,
-                        secondSelectedIntersection,
-                        50,
-                        lanesForward,
-                        lanesBackward
-                    );
+                            roadIdCounter++,
+                            "Road " + (roadIdCounter - 1),
+                            firstSelectedIntersection,
+                            secondSelectedIntersection,
+                            50,
+                            lanesForward,
+                            lanesBackward);
 
                     if (success) {
                         JOptionPane.showMessageDialog(this, "Road added successfully");
@@ -449,7 +464,7 @@ public class MapEditor extends JPanel {
         }
 
         // Delete selected component
-        if (controller.getCurrentMode() == MapEditorController.EditorMode.DELETE_COMPONENT){
+        if (controller.getCurrentMode() == MapEditorController.EditorMode.DELETE_COMPONENT) {
             Intersection intersection = controller.getIntersectionAt(gridX, gridY);
             if (intersection != null) {
                 boolean removed = controller.removeIntersection(intersection);
@@ -504,7 +519,7 @@ public class MapEditor extends JPanel {
                             case "SportCar":
                                 vehicle = new SportCar(gridX, gridY, selectedLane, road);
                                 break;
-                            case "Truck": 
+                            case "Truck":
                                 vehicle = new Truck(gridX, gridY, selectedLane, road);
                                 break;
                             default:
