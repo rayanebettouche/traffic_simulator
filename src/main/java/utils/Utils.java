@@ -9,8 +9,21 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Utility class providing methods for geometric shape processing
+ */
 public class Utils {
 
+    /**
+     * Splits a complex {@link Area} object into a list of simple {@link Polygon} objects
+     * <p>
+     * The method traverses the path segments of the given Area, extracting its contours as a list of polygons 
+     * It handles path segments of type MOVE_TO, LINE_TO, and CLOSE
+     * The resulting polygons correspond to the sub-areas within the original Area
+     *
+     * @param area the {@link Area} to be decomposed into polygons
+     * @return an {@link ArrayList} of {@link Polygon} objects representing the decomposed area
+     */
     public static ArrayList<Polygon> decoup_Area(Area area) {
         PathIterator iterator = area.getPathIterator(null);
         double[] coords = new double[6];
@@ -66,6 +79,16 @@ public class Utils {
         return result;
     }
 
+    /**
+     * Returns a new {@link Polygon} by reducing the coordinates of the original polygon's points
+     * <p>
+     * Each point in the original polygon is shifted by subtracting the reduction amount from both
+     * its x and y coordinates, effectively shrinking the polygon
+     *
+     * @param original the original {@link Polygon} to be reduced
+     * @param reductionAmount the amount to reduce from each coordinate of the polygon's points
+     * @return a new {@link Polygon} with reduced coordinates
+     */
     public static Polygon reducePolygon(Polygon original, int reductionAmount) {
         Polygon reduced = new Polygon();
         for (int i = 0; i < original.npoints; i++) {

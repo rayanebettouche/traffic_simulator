@@ -13,9 +13,9 @@ import java.util.Set;
 import javax.swing.DropMode;
 
 /**
- * Represents a road in a city traffic simulation.
+ * Represents a road in a city traffic simulation
  * Each road connects two intersections and has properties such as length, speed
- * limit, number of lanes, and traffic lights.
+ * limit, number of lanes, and traffic lights
  * 
  * Roads are [one-way] and connect two intersections: a start and an end
  */
@@ -59,8 +59,8 @@ public class Road implements Selectable, Serializable{
         this.numLanes = numLanes;
         this.directLanes = directLanes;
         createLane();
-        this.endTrafficLight = buildTrafficLights(endIntersection);
-        this.startTrafficLight = buildTrafficLights(startIntersection);
+        this.endTrafficLight = null;
+        this.startTrafficLight = null;
     }
 
     public void createLane() {
@@ -348,21 +348,17 @@ public class Road implements Selectable, Serializable{
 
         int redDuration = 15000;
         int yellowDuration = 2000;
-        int greenDuration = 13000;
-        int leftredDuration = 30000;
-        int leftgreenDuration = 13000;
-        int rightgreenDuration = 13000;
-        int rightredDuration = 13000;
+        int greenDuration = 3000;
+        int leftredDuration = 15000;
+        int leftgreenDuration = 3000;
+        int rightgreenDuration = 3000;
+        int rightredDuration = 15000;
 
         TrafficLight t1 = new TrafficLight();
 
         // add trafficlight depend on the lane Direction
-        if (hasleft)
-            t1.addLight(TrafficLight.SignalType.LEFT, leftredDuration, leftgreenDuration, yellowDuration);
-        if (hasright)
-            t1.addLight(TrafficLight.SignalType.STRAIGHT, rightredDuration, rightgreenDuration, yellowDuration);
-        if (hasstraigth)
-            t1.addLight(TrafficLight.SignalType.STRAIGHT, redDuration, greenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.STRAIGHT, rightredDuration, rightgreenDuration, yellowDuration);
+        t1.addLight(TrafficLight.SignalType.LEFT, rightredDuration, rightgreenDuration, yellowDuration);
 
         return t1;
     }

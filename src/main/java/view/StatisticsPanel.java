@@ -11,6 +11,7 @@ import javax.swing.border.EmptyBorder;
 
 import model.Autosave;
 import model.Buildings;
+import model.CityMap;
 import model.Intersection;
 import model.Road;
 import model.Selectable;
@@ -25,7 +26,6 @@ import controller.Selector.SELECTABLE;
 public class StatisticsPanel extends JPanel {
 
     private final Statistics statistics; // Statistics data
-    private MapPanel mapPanel; // Associated map panel
 
     // Statistic labels
     private JLabel averageDistanceLabel, averageTravelTimeLabel, fuelConsumptionLabel, averageSpeedLabel,
@@ -35,8 +35,6 @@ public class StatisticsPanel extends JPanel {
     private JLabel intersectionId, intersectionName, intersectionX, intersectionY, intersectionWidth, intersectionHeight, totalIntersections;
     private JLabel buildingWidth, buildingLength, totalBuildings;
 
-    // Map editor buttons
-    private JButton addRoadButton, removeButton, addBuildingButton, deselectButton, saveMapButton;
     private JScrollPane scrollPane;
 
     private JComboBox<String> options;
@@ -272,6 +270,7 @@ public class StatisticsPanel extends JPanel {
         graphFrame.setLocationRelativeTo(this);
         graphFrame.setVisible(true);
         Audio.playClickSound();
+
     }
 
     /**
@@ -421,10 +420,6 @@ public class StatisticsPanel extends JPanel {
 
     public Statistics getStatistics() {
         return statistics;
-    }
-
-    public void setMapPanel(MapPanel mapPanel) {
-        this.mapPanel = mapPanel;
     }
 
     /**

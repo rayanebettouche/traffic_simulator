@@ -15,7 +15,6 @@ import java.awt.event.*;
 public class EscPanel extends JPanel {
 
     private CityMap cityMap;
-    private Audio audio;
     private String selectedTheme;
 
     private JButton resumeButton, saveButton, settingsButton, audioButton, quitButton, backButton, themeButton;
