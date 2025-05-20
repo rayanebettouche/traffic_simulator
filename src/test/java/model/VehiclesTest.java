@@ -208,12 +208,10 @@ public class VehiclesTest {
         @Override
         public void accelerate(double speedTarget) {
             speed = speedTarget;
-            System.out.println("TestVehicle accélère à " + speed + " unités/s");
         }
 
         @Override
         protected void move(double speed) {
-            System.out.println("TestVehicle en mouvement - Position actuelle: (" + x + "," + y + ")");
             super.move(speed);
         }
     }

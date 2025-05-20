@@ -44,7 +44,6 @@ public class Selector {
     public void handleselction(int x, int y) {
         if (!canSelect)
             return;
-        System.out.println("coordonne de la souris " + x + " y " + y);
         for (Intersection intersection : city.getIntersections()) {
             Rectangle r = new Rectangle(intersection.getX(), intersection.getY(), intersection.getWidth(),
                     intersection.getHeight());
@@ -124,17 +123,14 @@ public class Selector {
     private void handleSelectable(Selectable selectable, SELECTABLE type) {
         if (selectable == null)
             return; // Exit if null
-        System.out.println("le type selctionne est " + type.name());
 
         if (isSelected && !multiSelection || isMultiSelection) {
             deselect(); // Deselect if already selected
             isMultiSelection = false; // Reset multi-selection flag
-            System.out.println("je suis dans le cas ou isselcted !multi");
         } else if (isSelected && multiSelection) {
             // Handle specific logic for intersections
             if (type == typeSelected && type == SELECTABLE.INTERSECTION && selectedItems.size() == 1
                     && !selectedItems.get(0).equals(selectable)) {
-                System.out.println("je suis dans le cas ou deux intersections sont selctionne");
                 Intersection start = (Intersection) selectedItems.get(0);
                 Intersection end = (Intersection) selectable;
                 Path path = Vehicles.getShortestPath(start, end, city.getIntersections()); // Find roads between
@@ -147,7 +143,6 @@ public class Selector {
                 deselect(); // Deselect if conditions are not met
             }
         }
-        System.out.println("Selected item: " + selectable); // Log selected item
         selectedItems.add(selectable); // Add to selected items
         for (Selectable s : selectedItems) {
             if(s instanceof Lane){
