@@ -25,7 +25,7 @@ public class MainPanel extends JPanel {
             Window window = SwingUtilities.getWindowAncestor(this);
             setBounds(new Rectangle(window.getSize()));
             setLayout(new BorderLayout());
-            JScrollPane mapscroll=new JScrollPane(map);
+            JScrollPane mapscroll = new JScrollPane(map);
             add(mapscroll, BorderLayout.CENTER);
             add(statistics.getScrollPane(), BorderLayout.EAST);
             map.setBorder(BorderFactory.createLineBorder(Color.GREEN));
@@ -33,8 +33,9 @@ public class MainPanel extends JPanel {
             statistics.setBorder(BorderFactory.createLineBorder(Color.BLACK));
             // Crée un timer qui se déclenche toutes les 1000 ms (1 seconde)
             Timer trafficTimer = new Timer(1000, e -> {
-                int vehicleCount = statistics.getStatistics().getTotalVehicles(); 
+                int vehicleCount = statistics.getStatistics().getTotalVehicles();
                 statistics.getStatistics().trafficVehicleData(vehicleCount);
+                statistics.updateStatistics();
             });
             trafficTimer.start();
         });

@@ -413,6 +413,7 @@ public class CityMap implements Serializable {
                             remplaceVehicles(vehicle);
                             vehicles.remove(vehicle);
                             System.out.println("removed");
+                            
                         }
                     });
 
@@ -476,7 +477,7 @@ public class CityMap implements Serializable {
         generate_Intersections_and_Roads(width, height);
         genreate_buildings(get_FreeArea(width, height));
         randomise_city();
-        // clean_city();
+        
         // generate_testMap();
         generate_Vehicles();
         attribute_Paths();
