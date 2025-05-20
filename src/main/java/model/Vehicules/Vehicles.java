@@ -432,13 +432,14 @@ public abstract class Vehicles implements Selectable, Serializable{
 		return currentRoad;
 	}
 
+	public Lane getCurrentLane(){
+		return currentLane;
+	}
+
 	public Path getPath() {
 		return path;
 	}
 
-	public Lane getCurrentLane() {
-		return currentLane;
-	}
 
 	public void setCurrentLane(Lane currentLane) {
 		this.currentLane = currentLane;
@@ -568,6 +569,10 @@ public abstract class Vehicles implements Selectable, Serializable{
 			default:
 				return 0.0;
 		}
+	}
+
+	public boolean isBlocked(){
+		return (path == null && currentLane.getEndIntersection().getOutgoingLanes().size() == 0);
 	}
 
 	@Override

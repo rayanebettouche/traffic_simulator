@@ -15,17 +15,19 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import model.Vehicules.Vehicles;
 import utils.Direction;
-
+import model.Vehicules.Ambulance;
 import model.Vehicules.Car;
+import model.Vehicules.Motorcycle;
 import model.Vehicules.SportCar;
 import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Utils;
 
-public class CityMap implements Serializable{
+public class CityMap implements Serializable {
     private int width;
 
     private int height;
@@ -221,10 +223,10 @@ public class CityMap implements Serializable{
         Intersection i2 = new Intersection(2, "intersection2", 600, 0, 150, 150);
         Intersection i3 = new Intersection(3, "intersection3", 600, 600, 150, 150);
         Intersection i4 = new Intersection(4, "intersection4", 0, 600, 150, 150);
-        Road r1 = new Road(1, "road1", i1, i2, 50, 2, 1,null);
-        Road r2 = new Road(2, "road2", i2, i3, 60, 2, 1,null);
-        Road r3 = new Road(3, "road3", i3, i4, 30, 2, 1,null);
-        Road r4 = new Road(4, "road4", i4, i1, 50, 2, 1,null);
+        Road r1 = new Road(1, "road1", i1, i2, 50, 2, 1, null);
+        Road r2 = new Road(2, "road2", i2, i3, 60, 2, 1, null);
+        Road r3 = new Road(3, "road3", i3, i4, 30, 2, 1, null);
+        Road r4 = new Road(4, "road4", i4, i1, 50, 2, 1, null);
 
         intersections.addAll(List.of(i1, i2, i3, i4));
         roads.addAll(List.of(r1, r2, r3, r4));
@@ -239,7 +241,7 @@ public class CityMap implements Serializable{
         r2.getLanes().get(0).getVehicles().add(truck);
         r3.getLanes().get(0).getVehicles().add(sport);
 
-        Vehicles car2  = new Car(150, 0, r1.getLanes().get(1), r1);
+        Vehicles car2 = new Car(150, 0, r1.getLanes().get(1), r1);
         Vehicles truck2 = new Truck(600, 150, r2.getLanes().get(1), r2);
         Vehicles sport2 = new SportCar(500, 600, r3.getLanes().get(1), r3);
         vehicles.add(sport2);
@@ -404,12 +406,46 @@ public class CityMap implements Serializable{
     public void launch_city() {
         if (timer == null)
             timer = new Timer(100, e -> {
-                for (Vehicles vehicle : vehicles) {
+                for (Vehicles vehicle: vehicles){
                     vehicle.roll();
+                    SwingUtilities.invokeLater(() -> {
+                        if (vehicle.isBlocked()) {
+                            remplaceVehicles(vehicle);
+                            vehicles.remove(vehicle);
+                            System.out.println("removed");
+                        }
+                    });
 
                 }
             });
         timer.start();
+    }
+
+    public void remplaceVehicles(Vehicles vehicle) {
+        Random random = new Random();
+        vehicle.getCurrentLane().getVehicles().remove(vehicle);
+        Road r = roads.get(random.nextInt(roads.size()));
+        Lane l = r.getLanes().get(random.nextInt(r.getLanes().size()));
+
+        Vehicles v = new Car(0, 0, l, r);
+        int type = random.nextInt(5);
+        if (type == 0)
+            v = new Car(0, 0, l, r);
+        if (type == 1)
+            v = new Ambulance(0, 0, l, r);
+        if (type == 2)
+            v = new Truck(0, 0, l, r);
+        if (type == 3)
+            v = new Motorcycle(0, 0, l, r);
+        if (type == 4)
+            v = new SportCar(0, 0, l, r);
+
+        double x = r.isVertical() ? l.getX() + (-v.getWidth() + Lane.LANE_WIDTH) / 2 : l.getStartIntersection().getX() + random.nextInt(100);
+        double y = r.isVertical() ? l.getStartIntersection().getY() + random.nextInt(100) : l.getY() + (-v.getWidth() + Lane.LANE_WIDTH) / 2;
+        v.setX(x);
+        v.setY(y);
+        l.getVehicles().add(v);
+        vehicles.add(v);
     }
 
     void generate_Road_Sides(Area area) {
@@ -437,11 +473,11 @@ public class CityMap implements Serializable{
     public void genearte_city(int width, int height) {
         this.width = width;
         this.height = height;
-         generate_Intersections_and_Roads(width, height);
+        generate_Intersections_and_Roads(width, height);
         genreate_buildings(get_FreeArea(width, height));
-         randomise_city();
-         //clean_city();
-       //generate_testMap();
+        randomise_city();
+        // clean_city();
+        // generate_testMap();
         generate_Vehicles();
         attribute_Paths();
         // generate_Road_Sides(get_FreeArea(width, height));
@@ -459,11 +495,11 @@ public class CityMap implements Serializable{
     public void prepareForSave() {
         occupiedPolygons = new ArrayList<>();
         roadSidePolygons = new ArrayList<>();
-    
+
         if (occupiedArea != null) {
             appendPolygonsFromArea(occupiedArea, occupiedPolygons);
         }
-    
+
         if (roadSides != null) {
             for (Area area : roadSides) {
                 appendPolygonsFromArea(area, roadSidePolygons);
@@ -498,7 +534,7 @@ public class CityMap implements Serializable{
                 occupiedArea.add(new Area(p));
             }
         }
-    
+
         roadSides = new ArrayList<>();
         if (roadSidePolygons != null) {
             for (Polygon p : roadSidePolygons) {
@@ -512,7 +548,7 @@ public class CityMap implements Serializable{
         }
     }
 
-    public Timer getTimer(){
+    public Timer getTimer() {
         return timer;
     }
 

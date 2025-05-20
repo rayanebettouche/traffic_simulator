@@ -77,8 +77,8 @@ public class CityMapLoader {
                             break;
                         }
                         String type = parts[0];
-                        double x = Double.parseDouble(parts[1]);
-                        double y = Double.parseDouble(parts[2]);
+                        int x = Integer.parseInt(parts[1]);
+                        int y = Integer.parseInt(parts[2]);
                         int roadId  = Integer.parseInt(parts[3]);
                         int laneId = Integer.parseInt(parts[4]);
                         Road road = cityMap.findRoadById(roadId);
