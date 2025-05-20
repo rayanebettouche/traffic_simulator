@@ -17,7 +17,6 @@ import model.Selectable;
 import model.Statistics;
 import model.Vehicules.Vehicles;
 import controller.Audio;
-import controller.SelectorEditor;
 import controller.Selector.SELECTABLE;
 /**
  * Panel displaying statistics about the traffic simulation, including roads, vehicles,
@@ -26,7 +25,6 @@ import controller.Selector.SELECTABLE;
 public class StatisticsPanel extends JPanel {
 
     private final Statistics statistics; // Statistics data
-    private final SelectorEditor selectorEditor; // Editor controller for map edition
     private MapPanel mapPanel; // Associated map panel
 
     // Statistic labels
@@ -51,7 +49,6 @@ public class StatisticsPanel extends JPanel {
     public StatisticsPanel(Statistics statistics) {
         super(new BorderLayout());
         this.statistics = statistics;
-        this.selectorEditor = SelectorEditor.getInstance();
 
         setBackground(new Color(45, 59, 80));
         initTitle();
@@ -79,7 +76,6 @@ public class StatisticsPanel extends JPanel {
         statsPanel.add(options);
 
         initializeLabels(statsPanel);
-        initializeEditorButtons(statsPanel);
 
         add(statsPanel, BorderLayout.CENTER);
     }
@@ -151,26 +147,8 @@ public class StatisticsPanel extends JPanel {
         totalVehicles.setVisible(false);
     }
 
-    /**
-     * Initializes the map editor buttons and adds them to the panel
-     *
-     * @param panel the container panel
-     */
-    private void initializeEditorButtons(JPanel panel) {
-        addRoadButton = createEditorButton("Add Road", e -> addRoad());
-        removeButton = createEditorButton("Remove", e -> remove());
-        addBuildingButton = createEditorButton("Add Building", e -> addBuilding());
-        deselectButton = createEditorButton("Deselect", e -> selectorEditor.deselect());
-        saveMapButton = createEditorButton("Save Map", e -> saveMap());
-
-        panel.add(addRoadButton);
-        panel.add(removeButton);
-        panel.add(addBuildingButton);
-        panel.add(deselectButton);
-        panel.add(saveMapButton);
-
-        updateEditorButtonsVisibility();
-    }
+   
+   
 
     /**
      * Initializes the bottom menu buttons
@@ -182,11 +160,9 @@ public class StatisticsPanel extends JPanel {
         buttonPanel.setBorder(new EmptyBorder(20, 0, 20, 0));
 
         JButton graphButton = createMenuButton("Show Traffic Graph", e -> showTrafficGraph());
-        JButton editButton = createMenuButton("Map Edit", e -> toggleEditMode());
         JButton menuButton = createMenuButton("Menu", e -> returnToMenu());
 
         buttonPanel.add(graphButton);
-        buttonPanel.add(editButton);
         buttonPanel.add(menuButton);
 
         add(buttonPanel, BorderLayout.SOUTH);
@@ -234,19 +210,6 @@ public class StatisticsPanel extends JPanel {
         return label;
     }
 
-    /**
-     * Creates a JButton for map editing
-     *
-     * @param text the text to display on the button
-     * @param action the action listener to trigger on click
-     * @return the created JButton
-     */
-    private JButton createEditorButton(String text, java.awt.event.ActionListener action) {
-        JButton button = new JButton(text);
-        button.addActionListener(action);
-        button.setVisible(selectorEditor.getEditorMode());
-        return button;
-    }
 
     /**
      * Creates a styled menu JButton 
@@ -266,17 +229,7 @@ public class StatisticsPanel extends JPanel {
         return button;
     }
 
-    /**
-     * Updates the visibility of map editor buttons based on the current editor mode
-     */
-    private void updateEditorButtonsVisibility() {
-        boolean visible = selectorEditor.getEditorMode();
-        addRoadButton.setVisible(visible);
-        removeButton.setVisible(visible);
-        addBuildingButton.setVisible(visible);
-        deselectButton.setVisible(visible);
-        saveMapButton.setVisible(visible);
-    }
+    
 
     /**
      * Updates all general traffic statistics displayed on the panel
@@ -336,16 +289,7 @@ public class StatisticsPanel extends JPanel {
         Audio.stopTrafficAudio();
     }
 
-    /**
-     * Toggles the map editor mode and updates button visibility    
-     */
-    private void toggleEditMode() {
-        selectorEditor.toggleEditorMode();
-        updateEditorButtonsVisibility();
-        revalidate();
-        repaint();
-        Audio.playClickSound();
-    }
+    
 
     /**
      * Displays detailed statistics for a selected map object
@@ -459,46 +403,6 @@ public class StatisticsPanel extends JPanel {
     private void setVisibleBuildingStats(boolean visible) {
         buildingWidth.setVisible(visible);
         buildingLength.setVisible(visible);
-    }
-
-    /**
-    * Adds a new road to the editor at coordinates (0, 0) and repaints the map panel if present
-    */
-    private void addRoad() {
-        selectorEditor.setEditorType(SELECTABLE.ROAD);
-        selectorEditor.addItem(0, 0);
-        if (mapPanel != null) mapPanel.repaint();
-    }
-
-    /**
-    * Removes the currently selected item from the editor, if any is selected, and repaints the panel
-    */
-    private void remove() {
-        if (selectorEditor.isSelected()) {
-            selectorEditor.delete(selectorEditor.getSelectedItem(), selectorEditor.getTypeSelected());
-            repaint();
-        }
-    }
-
-    /**
-    * Adds a new building to the editor at coordinates (0, 0)
-    */
-    private void addBuilding() {
-        selectorEditor.setEditorType(SELECTABLE.BUILDING);
-        selectorEditor.addItem(0, 0);
-    }
-
-    /**
-    * Saves the current city map to a file using object serialization
-    */
-    private void saveMap() {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("map.sav"))) {
-            oos.writeObject(selectorEditor.getCity());
-            System.out.println("Map saved to map.sav");
-        } catch (IOException e) {
-            System.err.println("Error saving: " + e.getMessage());
-        }
-        repaint();
     }
 
     /**

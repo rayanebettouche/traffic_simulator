@@ -26,11 +26,11 @@ public class Motorcycle extends Vehicles {
 
         if (this.currentLane == null)
             return null;
-        if (currentLane.getRoad().getDirection() == null) {
+        if (currentLane.getDirection() == null) {
             return null;
         }
         String res = "";
-        switch (currentLane.getRoad().getDirection()) {
+        switch (currentLane.getDirection()) {
             case EAST:
                 res = "/MotoCycleRight.png";
                 break;
@@ -50,6 +50,11 @@ public class Motorcycle extends Vehicles {
     @Override
     public void resetImagePath() {
         imagePath = getImage();
+    }
+
+    @Override
+    public String getType() {
+        return "Motorcycle";
     }
 
 }

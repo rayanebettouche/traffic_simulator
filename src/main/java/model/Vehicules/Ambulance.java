@@ -26,12 +26,12 @@ public class Ambulance extends Vehicles {
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getRoad().getDirection() == null) {
+        if (currentLane.getDirection() == null) {
             System.out.println("la direction est null");
             System.exit(1);
         }
         String res = "";
-        switch (currentLane.getRoad().getDirection()) {
+        switch (currentLane.getDirection()) {
             case EAST:
                 res = "/AmbulanceRight.png";
                 break;
@@ -51,5 +51,10 @@ public class Ambulance extends Vehicles {
     @Override
     public void resetImagePath() {
         imagePath = getImage();
+    }
+
+    @Override
+    public String getType() {
+        return "Ambulance";
     }
 }

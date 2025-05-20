@@ -11,6 +11,8 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import java.awt.image.ImageObserver;
 import java.awt.event.MouseListener;
 import java.awt.geom.Area;
 import java.util.List;
@@ -33,7 +35,6 @@ import utils.ImageManager;
 import model.TrafficLight;
 import utils.Direction;
 import controller.*;
-import controller.Selector.SELECTABLE;
 
 public class MapPanel extends JPanel {
     private CityMap map;
@@ -41,9 +42,7 @@ public class MapPanel extends JPanel {
     int counter = 0;
     final double scale = 1.2;
     private Timer timer;
-    private boolean candraw = true;
     private Selector selector;
-    private SelectorEditor selectorEditor;
     private StatisticsPanel statisticsPanel;
 
 
@@ -51,7 +50,6 @@ public class MapPanel extends JPanel {
         super();
         setLayout(null);
         //System.out.println("Saving intersections: " + map.getIntersections().size() + " items");
-        selectorEditor = SelectorEditor.getInstance();
         setPreferredSize(new Dimension(3000, 3000));
         try {
             addComponentListener(new ComponentAdapter() {
@@ -66,7 +64,6 @@ public class MapPanel extends JPanel {
                     }
                     add_labels();
                     selector = new Selector(map);
-                    drawMap();
                     loop();
                     revalidate();
                     repaint();
@@ -78,13 +75,8 @@ public class MapPanel extends JPanel {
                     System.out.println("clique detecte");
                     selector.handleselction(e.getX(), e.getY());
                     List<Selectable> items = selector.getSelectedItems();
-                    if (!items.isEmpty()) {
-                        Selectable picked = items.get(0);
-                        SELECTABLE type = selector.getTypeSelected();
-                        selectorEditor.handleSelectable(picked, type);
-                        statisticsPanel.displaySelectedStats(picked);
+                   
                         repaint();
-                    }
 
                 }
             });
@@ -97,6 +89,24 @@ public class MapPanel extends JPanel {
     }
 
     
+    public static void drawMap(Graphics gc,CityMap map,double zoom_factor ,ImageObserver imageObserver){
+        ImageManager imageManager = ImageManager.getInstance();
+        gc.setColor(Color.DARK_GRAY);
+        if (map == null)
+            return;
+        for (Intersection intersection : map.getIntersections()) {
+            gc.setColor(Color.DARK_GRAY);
+            if (intersection.isSelected()) {
+                gc.setColor(Color.GREEN);
+            }
+            gc.fillRect((int) Math.round(intersection.getX() * zoom_factor),
+                    (int) Math.round(intersection.getY() * zoom_factor),
+                    (int) Math.round(intersection.getWidth() * zoom_factor),
+                    (int) Math.round(intersection.getHeight() * zoom_factor));
+
+        }
+        gc.setColor(Color.GRAY);
+    }
 
     public void drawMap() {
 
@@ -104,7 +114,7 @@ public class MapPanel extends JPanel {
             // System.out.println("the road has a direction " + road.getDirection());
             // add trafficlight view
             if (road.hasTrafficLight()) {
-                TrafficLight TL = road.getTrafficLight();
+                TrafficLight TL = road.getStartTrafficLight();
                 if (TL != null) {
                     int numLights = TL.getLights().size();
                     TrafficLightView TLView;
@@ -161,11 +171,9 @@ public class MapPanel extends JPanel {
         }
 
     }
-
     public void zoom_In() {
         if (zoom_factor < 2) {
             zoom_factor *= scale;
-            candraw = true;
             revalidate();
             repaint();
         }
@@ -175,7 +183,6 @@ public class MapPanel extends JPanel {
     public void zoom_Out() {
         if (zoom_factor > 0.3) {
             zoom_factor /= scale;
-            candraw = true;
             revalidate();
             repaint();
         }
@@ -336,6 +343,7 @@ public class MapPanel extends JPanel {
 
     public void setMap(CityMap map) {
         this.map = map;
+        repaint();
     }
 
 }

@@ -12,7 +12,7 @@ import model.Vehicules.Truck;
 import model.Vehicules.Vehicles;
 import utils.Direction;
 
-public class Lane implements Serializable{
+public class Lane implements Selectable, Serializable{
     private Road road;
     private ArrayList<Vehicles> vehicles;
     private Direction direction;
@@ -20,13 +20,25 @@ public class Lane implements Serializable{
     public static int LANE_WIDTH = 75;
     private String directionpath;
     private int id;
-    public Lane(Road road, int id) {
+    private Intersection startIntersection; // Starting intersection of the lane
+    private Intersection endIntersection; // Ending intersection of the lane
+    private boolean selected;
+
+    public Lane(Road road, int id, Intersection startIntersection, Intersection endIntersection) {
         this.road = road;
         length = (int) road.getLength();
         this.id = id;
         vehicles = new ArrayList<>();
+        this.startIntersection = startIntersection;
+        this.endIntersection = endIntersection;
+        startIntersection.addOutgoingLane(this);
+        endIntersection.addIncomingLane(this);
+        this.direction = getInitialDirection();
         direction();
+       
+        
         generate_Vehicles();
+        selected = false;
 
     }
 
@@ -38,7 +50,7 @@ public class Lane implements Serializable{
         } else {
             counter = getY();
         }
-        while (counter <= length-150) {
+        while (counter <= length - 150) {
             int rand = random.nextInt(0, 1000);
             if (rand < 500) {
                 if (road.isVertical()) {
@@ -110,12 +122,11 @@ public class Lane implements Serializable{
                 }
             }
             counter += 10;
-
         }
     }
 
     public void direction() {
-        switch (road.getDirection()) {
+        switch (getDirection()) {
             case NORTH:
                 directionpath = "/UpArrow.png";
                 break;
@@ -130,7 +141,14 @@ public class Lane implements Serializable{
                 break;
 
         }
+    }
 
+    public Intersection getStartIntersection() {
+        return startIntersection;
+    }
+
+    public Intersection getEndIntersection() {
+        return endIntersection;
     }
 
     public Road getRoad() {
@@ -165,6 +183,23 @@ public class Lane implements Serializable{
         this.direction = direction;
     }
 
+    /**
+     * Gets the direction of the lane.
+     * 
+     * @return le direction de lane
+     */
+    public Direction getInitialDirection() {
+        int deltaX = endIntersection.getX() - startIntersection.getX();
+        int deltaY = endIntersection.getY() - startIntersection.getY();
+
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            return deltaX > 0 ? Direction.EAST : Direction.WEST;
+        } else {
+            return deltaY < 0 ? Direction.NORTH : Direction.SOUTH;
+        }
+
+    }
+
     public int getId() {
         return id;
     }
@@ -185,10 +220,10 @@ public class Lane implements Serializable{
         if (road.isVertical()) {
             return road.getStartIntersection().getX() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.EAST) {
-                return road.getStartIntersection().getX() + road.getStartIntersection().getWidth();
+            if (getDirection() == Direction.EAST) {
+                return getStartIntersection().getX() + getStartIntersection().getWidth();
             } else {
-                return road.getEndIntersection().getX() + road.getEndIntersection().getWidth();
+                return getEndIntersection().getX() + getEndIntersection().getWidth();
             }
         }
     }
@@ -197,10 +232,10 @@ public class Lane implements Serializable{
         if (road.isHorizontal()) {
             return road.getStartIntersection().getY() + (id - 1) * LANE_WIDTH;
         } else {
-            if (road.getDirection() == Direction.SOUTH) {
-                return road.getStartIntersection().getY() + road.getStartIntersection().getHeight();
+            if (getDirection() == Direction.SOUTH) {
+                return getStartIntersection().getY() + getStartIntersection().getHeight();
             } else {
-                return road.getEndIntersection().getY() + road.getEndIntersection().getHeight();
+                return getEndIntersection().getY() + getEndIntersection().getHeight();
             }
         }
     }
@@ -225,6 +260,22 @@ public class Lane implements Serializable{
         }
         return new java.awt.Point(x, y);
 
+    }
+
+    @Override
+    public void select() {
+        selected = true;
+    }
+
+    @Override
+    public void deselect() {
+        selected = false;
+    }
+
+    @Override
+    public boolean isSelected() {
+
+        return selected;
     }
 
 }
