@@ -4,8 +4,20 @@ import model.Vehicules.*;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Class responsible for loading a citymap from a structured text file
+ */
 public class CityMapLoader {
-
+    
+    /**
+     * Loads a citymap instance from a given file
+     * The file must contain properly formatted sections for intersections, roads, and vehicles
+     * This method parses the file line by line and reconstructs the map's structure and entities
+     *
+     * @param file the file to load the city map from
+     * @return a fully constructed citymap instance containing intersections, roads, and vehicles
+     * @throws IOException if an I/O error occurs while reading the file
+     */
     public static CityMap loadFromFile(File file) throws IOException {
         CityMap cityMap = new CityMap();
         Map<Integer, Intersection> intersectionMap = new HashMap<>();

@@ -40,13 +40,17 @@ public class Statistics {
 
     /** List of roads experiencing traffic jam */
     private List<String> roadTrafficJam;
-
+    
+    /** List of traffic overtime */
     private List<Integer> trafficOverTime;
 
+    /** Number of total buildings */
     private int totalBuildings;
     
+    /** Number of total roads */
     private int totalRoads;
 
+    /** Number of total intersections */
     private int totalIntersections;
 
 
