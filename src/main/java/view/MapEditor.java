@@ -83,21 +83,7 @@ public class MapEditor extends JPanel {
         JScrollPane scrollPane = new JScrollPane(mapPanel);
         add(scrollPane, BorderLayout.CENTER);
         this.controller = new MapEditorController(city);
-        printcels();
 
-    }
-
-    public void printcels() {
-        for (int i = 0; i < controller.getGridOccupied().length; i++) {
-            for (int j = 0; j < controller.getGridOccupied()[0].length; i++) {
-                if (controller.getGridOccupied()[i][j]) {
-                    System.out.print(" true ");
-                } else {
-                    System.out.print(" false ");
-                }
-            }
-            System.out.println();
-        }
     }
 
     /**
@@ -355,12 +341,10 @@ public class MapEditor extends JPanel {
 
         // Add Intersection
         if (controller.getCurrentMode() == EditorMode.ADD_INTERSECTION) {
-            System.out.println("je suis en mode interresction");
             int id = controller.getUpdatedCity().getIntersections().size() + 1;
             String name = "Intersection " + id;
             // Verify if tile is occupied
             if (!controller.isGridFree(gridX, gridY)) {
-                System.out.println("la cellule clique  est occupe");
                 JOptionPane.showMessageDialog(this, "Tile (" + gridX + "," + gridY + ") already occupied");
                 return; // we don't continue
             }
