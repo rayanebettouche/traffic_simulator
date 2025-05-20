@@ -13,6 +13,7 @@ import model.Buildings;
 import model.CityMap;
 import model.TraficManager;
 import model.Intersection;
+import model.Lane;
 import model.Path;
 import model.Residences;
 import model.Road;
@@ -31,7 +32,8 @@ public class Selector {
         INTERSECTION,
         VEHICLES,
         TRAFFICLIGHT,
-        BUILDING
+        BUILDING,
+        LANE
     };
 
     private SELECTABLE typeSelected; // Type of the currently selected item
@@ -39,13 +41,11 @@ public class Selector {
     private boolean isMultiSelection = false; // Indicates if multiple items are selected
     private List<Selectable> selectedItems; // List of selected items
 
-    private TraficManager m;
 
     // Constructor for the Selector class
     public Selector(CityMap city) {
         this.city = city; // Initialize the city map
         selectedItems = new ArrayList<>();
-        m = new TraficManager();
     }
 
     public void handleselction(int x, int y) {
@@ -58,6 +58,7 @@ public class Selector {
             if (r.contains(x, y)) {
                 handleSelectable(intersection, SELECTABLE.INTERSECTION);
                 intersection.select();
+                multiSelection = true;
                 return;
             }
         }
@@ -135,14 +136,19 @@ public class Selector {
         if (isSelected && !multiSelection || isMultiSelection) {
             deselect(); // Deselect if already selected
             isMultiSelection = false; // Reset multi-selection flag
+            System.out.println("je suis dans le cas ou isselcted !multi");
         } else if (isSelected && multiSelection) {
             // Handle specific logic for intersections
             if (type == typeSelected && type == SELECTABLE.INTERSECTION && selectedItems.size() == 1
                     && !selectedItems.get(0).equals(selectable)) {
-                Intersection start = ((IntersectionView) selectedItems.get(0)).getIntersection();
-                Intersection end = ((IntersectionView) selectable).getIntersection();
-                Path path = m.getShortestPath(start, end); // Find roads between intersections
+                System.out.println("je suis dans le cas ou deux intersections sont selctionne");
+                Intersection start = (Intersection) selectedItems.get(0);
+                Intersection end = (Intersection) selectable;
+                Path path = Vehicles.getShortestPath(start, end, city.getIntersections()); // Find roads between
+                                                                                           // intersections
                 selectedItems.addAll(path.getPath()); // Add found roads
+
+
                 isMultiSelection = true; // Set multi-selection flag
             } else {
                 deselect(); // Deselect if conditions are not met
@@ -150,6 +156,13 @@ public class Selector {
         }
         System.out.println("Selected item: " + selectable); // Log selected item
         selectedItems.add(selectable); // Add to selected items
+        for (Selectable s : selectedItems) {
+            if(s instanceof Lane){
+                Lane lane =(Lane)s;
+                lane.select();
+            }
+            s.select();
+        }
         isSelected = true; // Set selection flag
         typeSelected = type; // Set type of selected item
     }

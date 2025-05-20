@@ -5,9 +5,12 @@ import javax.swing.*;
 import model.CityMap;
 import model.Save;
 import model.Statistics;
+import model.Vehicules.Vehicles;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.File;
+import java.io.IOException;
 
 import controller.Audio;
 
@@ -34,9 +37,7 @@ public class WelcomePanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50)); // Adds padding around the panel
 
         // Game title
-        JLabel titleLabel = new JLabel("Urban Traffic Management Simulator");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24)); // Sets font and size
-        titleLabel.setForeground(Color.ORANGE); // Color
+        JLabel titleLabel = new JLabel(new ImageIcon("src/main/resources/title.png"));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the title horizontally
         add(titleLabel); // Adds the title to the panel
 
@@ -47,7 +48,8 @@ public class WelcomePanel extends JPanel {
         addButton("Start New Game", e -> startNewGame()); // Start a new game
         addButton("Continue Game", e -> loadGame()); // Continue a saved game
         addButton("Quit", e -> System.exit(0)); // Quit the game
-
+        addButton("Personnalise Map", e -> personalise_a_map()); // To create a personnalised map
+        addButton("Load Personnalised Map", e -> loadPersonnalisedMap()); // To load a personnalised map
 
     }
 
@@ -61,7 +63,7 @@ public class WelcomePanel extends JPanel {
         JButton button = new JButton(text); // Creates a button with the given text
         button.setAlignmentX(Component.CENTER_ALIGNMENT); // Centers the button horizontally
         button.setMaximumSize(new Dimension(200, 40)); // Sets the button's maximum size
-        button.addActionListener(listener); // Associates the event listener
+        //button.addActionListener(listener); // Associates the event listener
         button.setBackground(Color.BLUE);
         button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -71,6 +73,7 @@ public class WelcomePanel extends JPanel {
             public void mouseEntered(MouseEvent evt) {
                 button.setBackground(new Color(0, 80, 180));
             }
+
             public void mouseExited(MouseEvent evt) {
                 button.setBackground(Color.BLUE);
             }
@@ -109,18 +112,36 @@ public class WelcomePanel extends JPanel {
      */
     private void loadGame() {
         System.out.println("Load Game");
+        mapPanel = new MapPanel();
         CityMap loadedMap = Save.load();
-        Statistics statistics = new Statistics(map);
+        mapPanel.setMap(loadedMap);
+        Statistics statistics = new Statistics(loadedMap);
         if (loadedMap != null) {
+            loadedMap.rebuildAfterLoad();
             System.out.println("Game loaded successfully");
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
-                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), new MapPanel()));
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
                 topFrame.revalidate();
                 topFrame.repaint();
+                mapPanel.add_labels();
+                mapPanel.drawMap();
+                mapPanel.loop();
+                mapPanel.revalidate();
+                mapPanel.repaint();
             }
+            loadedMap.launch_city(); // let the car remove
         } else {
             JOptionPane.showMessageDialog(this, "No saved game found", "Load Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void personalise_a_map() {
+        JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (topFrame != null) {
+            topFrame.setContentPane(new MapEditor(null));
+            topFrame.revalidate();
+            topFrame.repaint();
         }
     }
 
@@ -133,7 +154,44 @@ public class WelcomePanel extends JPanel {
         g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
     }
 
+    /*
+     * set map for the welcomePanel
+     */
     public void setmap(CityMap map){
         this.map = map;
+    }
+
+   private void loadPersonnalisedMap() {
+        JFileChooser chooser = new JFileChooser();
+        int result = chooser.showOpenDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File file = chooser.getSelectedFile();
+            try {
+                CityMap loadedMap = model.CityMapLoader.loadFromFile(file);
+                if (loadedMap == null) {
+                    JOptionPane.showMessageDialog(this, "null or unvalid map", "error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                System.out.println("successfully loaded map");
+                System.out.println("intersections : " + loadedMap.getIntersections().size());
+                System.out.println("roads : " + loadedMap.getRoads().size());
+                System.out.println("vehicles : " + loadedMap.getVehicles().size());
+
+                Statistics statistics = new Statistics(loadedMap);
+                MapPanel mapPanel = new MapPanel();
+                mapPanel.setMap(loadedMap);
+
+                JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+                if (topFrame != null) {
+                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
+                    topFrame.revalidate();
+                    topFrame.repaint();
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, "error loading map", "error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 }

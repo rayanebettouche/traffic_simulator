@@ -18,6 +18,7 @@ public class MainPanel extends JPanel {
 
     public MainPanel(StatisticsPanel statistics, MapPanel map) {
         this.statistics = statistics;
+        this.map = map;
         map.setStatisticsPanel(statistics);
         statistics.setMapPanel(map);
         SwingUtilities.invokeLater(() -> {

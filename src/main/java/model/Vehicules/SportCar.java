@@ -13,7 +13,7 @@ public class SportCar extends Vehicles {
         maxSpeed = 300;
         imagePath = getImage();
         consumption = 8.6;
-        safeDistance = 200;
+        safeDistance = 150;
     }
 
     @Override
@@ -24,11 +24,11 @@ public class SportCar extends Vehicles {
     public String getImage() {
         if (this.currentLane == null)
             return null;
-        if (currentLane.getRoad().getDirection() == null) {
+        if (currentLane.getDirection() == null) {
             return null;
         }
         String res = "";
-        switch (currentLane.getRoad().getDirection()) {
+        switch (currentLane.getDirection()) {
             case EAST:
                 res = "/SportCarRight.png";
                 break;
@@ -48,5 +48,10 @@ public class SportCar extends Vehicles {
     @Override
     public void resetImagePath() {
         imagePath = getImage();
+    }
+
+    @Override
+    public String getType() {
+        return "SportCar";
     }
 }

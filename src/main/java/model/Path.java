@@ -1,14 +1,15 @@
 package model;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * Represents the path of a vehicle in the traffic simulation.
  */
-public class Path {
+public class Path implements Serializable{
     private Intersection startIntersection; // Starting intersection
     private Intersection stopIntersection; // Destination intersection
-    private List<Road> path; // List of roads forming the road
+    private List<Lane> path; // List of roads forming the road
     private int actualPathIndex; // Current position in the path
 
     /**
@@ -16,9 +17,9 @@ public class Path {
      * 
      * @param startIntersection The starting intersection
      * @param stopIntersection  The destination intersection
-     * @param path              The list of roads forming the route
+     * @param path              The list of roads forming the lanes
      */
-    public Path(Intersection startIntersection, Intersection stopIntersection, List<Road> path) {
+    public Path(Intersection startIntersection, Intersection stopIntersection, List<Lane> path) {
         this.startIntersection = startIntersection;
         this.stopIntersection = stopIntersection;
         this.path = path;
@@ -34,18 +35,22 @@ public class Path {
         return stopIntersection;
     }
 
-    public List<Road> getPath() {
+    public List<Lane> getPath() {
         return path;
     }
 
-    public Road getActualRoad() {
+    public Lane getActualLane() {
         if (actualPathIndex < path.size()) {
             return path.get(actualPathIndex);
         }
         return null;
     }
 
-    public Road getNextRoad() {
+    public void changeActualLane(Lane lane){
+        path.set(actualPathIndex, lane);
+    }
+
+    public Lane getNextLane() {
         if (actualPathIndex < path.size() - 1) {
             return path.get(actualPathIndex + 1);
         }
@@ -90,7 +95,7 @@ public class Path {
      * @param newStopIntersection The new destination
      * @param newPath             The new shortest path
      */
-    public void updatePath(Intersection newStopIntersection, List<Road> newPath) {
+    public void updatePath(Intersection newStopIntersection, List<Lane> newPath) {
         this.stopIntersection = newStopIntersection;
         this.path = newPath;
         this.actualPathIndex = 0; // Reset path index

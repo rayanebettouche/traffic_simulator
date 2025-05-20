@@ -183,8 +183,9 @@ public class EscPanel extends JPanel {
     /**
      * Saves the current game state and displays a confirmation message
      */
-    private void saveGame() {
+    public void saveGame() {
         if (cityMap != null) {
+            cityMap.prepareForSave();
             Save.save(cityMap);
             showTemporaryMessage("Game saved", 2000);
         } else {
@@ -256,5 +257,9 @@ public class EscPanel extends JPanel {
         revalidate();
         repaint();
         Audio.playClickSound();
+    }
+
+    public void setMap(CityMap map){
+        this.cityMap = map;
     }
 }
