@@ -115,8 +115,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 					continue;
 				}
 				double distance = distanceToVehicle(vehicle);
-				// System.out.println("distance: " + distance + "-- x: " + x + " -- y: " + y +
-				// "- type: " + this.getClass());
 				if (distance < 0) {
 					continue;
 				} else if (distance - length < 0) {
@@ -143,8 +141,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 		}
 
 		if (distanceToEnd(end) <= speed) {
-			// System.out.println("ID: " + id + " " + getClass() + " distanceToEnd: " +
-			// distanceToEnd(end) + " idInter: " + end.getX());
 			if (!isWaiting) {
 				end.addWaitingcar(this);
 				isWaiting = true;
@@ -155,19 +151,11 @@ public abstract class Vehicles implements Selectable, Serializable{
 			}
 
 			if (!end.canMove(this)) {
-				// printVehicles(end);
-				// System.out.println("ID: " + id + " " + getClass() );
-				// System.out.println("waiting!");
 				stop();
 				return false;
 			}
 			Lane next = path.getNextLane();
 			if (next != null && distanceStartLanes(next) < safeDistance) {
-				// System.out.println("ID: " + id + " " + getClass() + " distance: " + distanceStartLanes(next));
-				// System.out.println(
-				// 		"x: " + next.getStartIntersection().getX() + " -- y: " + next.getStartIntersection().getY());
-				// System.out.println(
-				// 		"x: " + next.getEndIntersection().getX() + " -- y: " + next.getEndIntersection().getY());
 				boolean canSwitch = false;
 				for (Lane l : next.getRoad().getOtherLanes(next)) {
 					if (distanceStartLanes(l) > safeDistance) {
@@ -176,8 +164,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 					}
 				}
 				if (!canSwitch) {
-					// System.out.println("ID: " + id + " " + getClass() + " switch!: ");
-					// printVehicles(next.getEndIntersection());
 					stop();
 					return false;
 				}
@@ -185,7 +171,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 		}
 		move(speed);
 		if (path.isEndOfPath(x, y)) {
-			System.out.println("finished: " + counter);
 			targetIntersection = null;
 			path = null;
 			reachedTarget = true;
@@ -246,12 +231,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 		double oldX = x;
 		double oldY = y;
 		Direction dir = currentLane.getDirection();
-		// if (counter == 1) {
-		// System.out.println("actualRoad x: " + actualRoad.getEndIntersection().getX()
-		// + "-- vehicle x: " + x);
-		// System.out.println("actualRoad y: " + actualRoad.getEndIntersection().getY()
-		// + "-- vehicle y: " + y);
-		// }
 		switch (dir) {
 			case NORTH:
 				y -= speed;
@@ -290,7 +269,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 				changeLane(nextLane);
 				path.nextPath();
 				path.changeActualLane(nextLane);
-				/// System.out.println("index: "+ path.getActualPathIndex() );
 			} else {
 				x = currentLane.getEndIntersection().getX();
 				y = currentLane.getEndIntersection().getY();
@@ -355,30 +333,6 @@ public abstract class Vehicles implements Selectable, Serializable{
 		List<Lane> pathToTarget = dijkstra(start, end, intersectionPool);
 		Path path = new Path(start, end, pathToTarget);
 		return path;
-	}
-
-	private void printPath(Path p) {
-		int index = 1;
-		for (Lane r : p.getPath()) {
-			System.out.println("index: " + index + "  -> start: " + r.getStartIntersection().getX() + " "
-					+ r.getStartIntersection().getY() + "  ---- end: " + r.getEndIntersection().getX() + " "
-					+ r.getEndIntersection().getY());
-			index++;
-		}
-	}
-
-	private void printVehicles(Intersection intersection) {
-		System.out.println("INTERSECTION: " + intersection.getId());
-		System.out.println("Size: " + intersection.getWaitingcar().size());
-		int counter = 1;
-		for (Lane lane : intersection.getIncomingLanes()) {
-			System.out.println("LANE: " + counter);
-			counter++;
-			for (Vehicles vehicle : lane.getVehicles()) {
-				System.out.println(
-						"VEHICLE: " + vehicle.id + " -- x: " + vehicle.getX() + " -- y: " + vehicle.getY());
-			}
-		}
 	}
 
 	public static List<Lane> dijkstra(Intersection start, Intersection end, List<Intersection> intersectionPool) {

@@ -55,7 +55,6 @@ public class Ambulance extends Vehicles {
         if (this.currentLane == null)
             return null;
         if (currentLane.getDirection() == null) {
-            System.out.println("la direction est null");
             System.exit(1);
         }
         String res = "";

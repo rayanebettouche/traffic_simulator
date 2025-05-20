@@ -47,7 +47,7 @@ public class MainPanel extends JPanel {
             Window window = SwingUtilities.getWindowAncestor(this);
             setBounds(new Rectangle(window.getSize()));
             setLayout(new BorderLayout());
-            JScrollPane mapscroll=new JScrollPane(map);
+            JScrollPane mapscroll = new JScrollPane(map);
             add(mapscroll, BorderLayout.CENTER);
             add(statistics.getScrollPane(), BorderLayout.EAST);
 
@@ -58,8 +58,9 @@ public class MainPanel extends JPanel {
 
             // Timer to update traffic vehicle statistics every 1000 milliseconds (1 second)
             Timer trafficTimer = new Timer(1000, e -> {
-                int vehicleCount = statistics.getStatistics().getTotalVehicles(); 
+                int vehicleCount = statistics.getStatistics().getTotalVehicles();
                 statistics.getStatistics().trafficVehicleData(vehicleCount);
+                statistics.updateStatistics();
             });
             trafficTimer.start();
         });

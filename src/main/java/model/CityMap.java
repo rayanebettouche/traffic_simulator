@@ -487,7 +487,6 @@ public class CityMap implements Serializable {
                         if (vehicle.isBlocked()) {
                             remplaceVehicles(vehicle);
                             vehicles.remove(vehicle);
-                            System.out.println("removed");
                         }
                     });
 

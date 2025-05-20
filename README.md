@@ -1,39 +1,90 @@
-# 2024-CB1-C-SecondTermProject
+- # Simulateur de Gestion de Trafic Urbain – 2024
 
-## Name
-Urban Traffic Management Simulator
-2024-CB1-c 
+  ## 🛣️ Nom du projet
 
-## Description
-Ce projet est un **simulateur de gestion de trafic urbain** développé en Java avec Swing.  
+  **Urban Traffic Management Simulator**
+   Projet L2 Programmation – Université Paris Cité
+   Groupe 2024-CB1-C
 
-Il permet de :
-- Générer un réseau routier interactif
-- Simuler la circulation de véhicules (voitures, camions)
-- Gérer les feux de signalisation de manière manuelle ou automatique
-- Créer et éditer des cartes grâce à un éditeur de carte intégré (Map Editor)
-- Afficher des statistiques de trafic
+  ------
 
-### Modes disponibles :
-- **Start New Game** : Génère une nouvelle carte
-- **Load Game** : Reprend une carte sauvegardée
-- **Personnalised Map** : Permet de créer une carte personnalisée
+  ## 🧭 Description
 
+  Ce projet est un **simulateur interactif de trafic urbain** développé en Java avec l’interface graphique Swing. Il permet aux utilisateurs de visualiser, simuler et gérer la circulation dans une ville fictive à travers une carte interactive.
 
-## Démarrage
-git clone git@moule.informatique.univ-paris-diderot.fr:bettouch/2024-cb1-c-secondtermproject.git
+  Fonctionnalités principales :
 
-cd 2024-cb1-c-secondtermproject
+  - 🗺️ Génération et édition d’une **carte urbaine** (routes, intersections, bâtiments)
+  - 🚗 Simulation de différents **types de véhicules** (voitures, camions, ambulances, motos)
+  - 🚦 Gestion des **feux de signalisation** (manuelle ou optimisée)
+  - 📊 Affichage en temps réel de **statistiques de trafic**
+  - 💾 Fonctionnalités de **sauvegarde et de chargement** de cartes
+  - 🧠 (Extensions possibles) Algorithmes d’optimisation automatique pour la fluidification du trafic
 
-java -cp target/classes view.MainFrame
+  ------
 
-## Authors
-- BETTOUCHE rayane
+  ## 🖥️ Architecture du projet
 
-- RADICE roman
+  Le projet est conçu selon le patron **Modèle-Vue-Contrôleur (MVC)** :
 
-- YAO junyu 22200470
+  - **Modèle** : logique métier et données (carte, véhicules, feux, routes…)
+  - **Vue** : interface graphique interactive avec Swing (`MainPanel`, `MapPanel`, etc.)
+  - **Contrôleur** : gestion des événements et de la logique d’interaction (`MapEditorController`, `TraficManager`, etc.)
 
-- ZHAN nicolas
+  ------
 
-- ZHANG wenxiang
+  ## 🎮 Modes de jeu
+
+  - **Start New Game** : Démarre une simulation aléatoire
+  - **Load Game** : Reprend une carte sauvegardée
+  - **Personalised Map** : Permet à l’utilisateur de concevoir sa propre ville
+
+  ------
+
+  ## 🚀 Lancer le projet
+
+  1. Clonez le dépôt :
+
+  ```bash
+  git clone git@moule.informatique.univ-paris-diderot.fr:bettouch/2024-cb1-c-secondtermproject.git
+  ```
+
+  1. Compilez et lancez l’application :
+
+  ```bash
+  cd 2024-cb1-c-secondtermproject
+  javac -d bin src/**/*.java
+  java -cp bin MainFrame
+  ```
+
+  
+
+  ------
+
+  ## 📈 Statistiques affichées
+
+  - Temps moyen de trajet
+  - Densité de circulation par route
+  - Consommation estimée
+  - Nombre de véhicules actifs
+
+  ------
+
+  ## 🧠 Possibilités d’extension
+
+  - Ajout d’algorithmes d’optimisation des cycles de feux
+  - Amélioration des comportements autonomes des véhicules
+  - Export/Import de données de simulation
+  - Réseau multi-villes
+
+  ------
+
+  ## 👥 Équipe de développement
+
+  - BETTOUCHE Rayane
+  - RADICE Roman
+  - YAO Junyu 
+  - ZHAN Nicolas
+  - ZHANG Wenxiang
+
+  

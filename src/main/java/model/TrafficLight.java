@@ -87,8 +87,6 @@ public class TrafficLight implements Serializable{
 					scheduleNextState(redDuration);
 					break;
 			}
-			// System.out.println("Traffic Light " + id + " on road " + road.getId() + "
-			// switched to " + currentState);
 		}
 
 		/**
