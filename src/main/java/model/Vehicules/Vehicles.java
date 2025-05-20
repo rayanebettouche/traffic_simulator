@@ -8,6 +8,17 @@ import utils.Direction;
 import java.io.Serializable;
 import java.util.*;
 
+
+/**
+ * The {@code Vehicles} class represents a generic vehicle in the traffic simulation
+ * It defines the behaviors shared among all types of vehicles
+ * 
+ * <p>This class is abstract and should be extended by specific vehicle types
+ * Each vehicle maintains a reference to the road it is on, its current direction, speed, and visual representation using a {@link JLabel}.
+ * 
+ * <p>The {@code Vehicles} class also provides logic for movement, intersection handling,
+ * traffic light checking, and vehicle replacement if blocked
+ */
 public abstract class Vehicles implements Selectable, Serializable{
 
 	// Vehicle dimensions
@@ -29,9 +40,10 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected double speedSignBoard; // Speed limit from road sign
 	protected String imagePath; // Path to vehicle image
 	protected double consumption; // Fuel consumption
+	protected double actualConsumption = 0;
 	// Movement metrics
 	protected double distanceTraveled; // Total distance traveled
-	protected double timeStart; // Start time
+	protected double timeStart = 0; // Start time
 	// Following parameters
 	protected double safeDistance; // Safe distance to maintain
 	protected boolean followMode; // Following mode active
@@ -68,6 +80,8 @@ public abstract class Vehicles implements Selectable, Serializable{
 	protected Intersection targetIntersection;
 	protected boolean reachedTarget = false;
 	protected List<Intersection> intersectionPool;
+
+	protected double waitingTime = 0; 
 
 	public abstract void accelerate(double speedTarget);
 
@@ -119,6 +133,12 @@ public abstract class Vehicles implements Selectable, Serializable{
 			speedTarget = Math.min(speedSignBoard, maxSpeed);
 		}
 		accelerate(speedTarget);
+
+		if (light != null && light.getCurrentState() == TrafficLight.LightState.RED) {
+    		waitingTime += 1; 
+    		stop();
+    		return false;
+		}
 
 		if (distanceToEnd(end) <= speed) {
 			if (!isWaiting) {
@@ -207,6 +227,9 @@ public abstract class Vehicles implements Selectable, Serializable{
 			return;
 		if (currentLane == null)
 			return;
+
+		double oldX = x;
+		double oldY = y;
 		Direction dir = currentLane.getDirection();
 		switch (dir) {
 			case NORTH:
@@ -558,6 +581,30 @@ public abstract class Vehicles implements Selectable, Serializable{
 
 	public double getSpeedSignBoard() {
 		return speedSignBoard;
+	}
+
+	public double getConsumption() {
+		return consumption;
+	}
+
+	public double getActualConsumption(){
+		return actualConsumption;
+	}
+
+	public double getTotalWaitingTime(List<Vehicles> vehicles) {
+    	double totalWaitingTime = 0;
+    	for (Vehicles vehicle : vehicles) {
+        	totalWaitingTime += vehicle.waitingTime;
+    	}
+    	return totalWaitingTime;
+	}
+
+	public double getTravelTime() {
+    	// Temps actuel en millisecondes
+    	double currentTime = System.currentTimeMillis();
+    
+    	// Temps de trajet (en secondes ou en minutes selon l'unité souhaitée)
+    	return (currentTime - timeStart) / 1000.0; // Temps en secondes
 	}
 
 }
