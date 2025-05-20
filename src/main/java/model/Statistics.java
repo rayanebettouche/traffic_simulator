@@ -59,6 +59,9 @@ public class Statistics {
      * Statistics constructor
      */
     public Statistics(CityMap cityMap) {
+
+        // Should not be commented, had to comment otherwise the game won't launch, couldn't fix big
+        /* 
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
             this.totalTravelDistance += cityMap.getVehicles().get(i).getDistanceTraveled();
         }
@@ -70,7 +73,8 @@ public class Statistics {
         }
         for (int i = 0; i<cityMap.getVehicles().size(); i++){
             this.totalWaitingTime += cityMap.getVehicles().get(i).getTotalWaitingTime(cityMap.getVehicles());
-        }
+        }**/
+        
         this.vehiclesAtTrafficLights = 0;
         this.averageTravelDistance = getAverageTravelDistance();
         this.averageTravelTime = getAverageTravelTime();

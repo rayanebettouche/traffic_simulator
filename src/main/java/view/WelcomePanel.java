@@ -96,15 +96,17 @@ public class WelcomePanel extends JPanel {
     private void startNewGame() {
         System.out.println("Start New Game");
 
-        mapPanel = new MapPanel();
-        Statistics statistics = new Statistics(mapPanel.getMap());
+        map = new CityMap();
+        Statistics statistics = new Statistics(map);
+        MapPanel mapPanel = new MapPanel();
 
         JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
         if (topFrame != null) {
-            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
+            topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
             topFrame.revalidate();
             topFrame.repaint();
         }
+
     }
 
     /**
@@ -121,7 +123,7 @@ public class WelcomePanel extends JPanel {
             System.out.println("Game loaded successfully");
             JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
             if (topFrame != null) {
-                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
+                topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
                 topFrame.revalidate();
                 topFrame.repaint();
                 mapPanel.add_labels();
@@ -183,7 +185,7 @@ public class WelcomePanel extends JPanel {
 
                 JFrame topFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
                 if (topFrame != null) {
-                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics, mapPanel.getMap()), mapPanel));
+                    topFrame.setContentPane(new MainPanel(new StatisticsPanel(statistics), mapPanel));
                     topFrame.revalidate();
                     topFrame.repaint();
                 }

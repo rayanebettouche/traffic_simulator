@@ -26,7 +26,6 @@ import controller.Selector.SELECTABLE;
 public class StatisticsPanel extends JPanel {
 
     private final Statistics statistics; // Statistics data
-    private final CityMap cityMap;
 
     // Statistic labels
     private JLabel averageDistanceLabel, averageTravelTimeLabel, fuelConsumptionLabel, averageSpeedLabel,
@@ -45,10 +44,9 @@ public class StatisticsPanel extends JPanel {
      *
      * @param statistics the statistics data 
      */
-    public StatisticsPanel(Statistics statistics, CityMap cityMap) {
+    public StatisticsPanel(Statistics statistics) {
         super(new BorderLayout());
         this.statistics = statistics;
-        this.cityMap = cityMap;
 
         setBackground(new Color(45, 59, 80));
         initTitle();
@@ -260,14 +258,19 @@ public class StatisticsPanel extends JPanel {
      * Displays a graph showing traffic over time
      */
     private void showTrafficGraph() {
+        List<Integer> trafficData = statistics.getTrafficOverTime();
         JFrame graphFrame = new JFrame("Traffic Graph");
-        GraphPanel graphPanel = new GraphPanel(statistics, cityMap);
+        GraphPanel graphPanel = new GraphPanel(trafficData);
+        for (int i = 0; i<trafficData.size(); i++){
+            graphPanel.addDataPoint(trafficData.get(i));
+        }
         graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         graphFrame.getContentPane().add(graphPanel);
         graphFrame.pack();
         graphFrame.setLocationRelativeTo(this);
         graphFrame.setVisible(true);
         Audio.playClickSound();
+
     }
 
     /**
