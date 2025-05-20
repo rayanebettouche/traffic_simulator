@@ -33,6 +33,7 @@ import model.Selectable;
 import model.Vehicules.Vehicles;
 import utils.ImageManager;
 import model.TrafficLight;
+import model.TrafficLight.LightState;
 import utils.Direction;
 import controller.*;
 
@@ -106,70 +107,6 @@ public class MapPanel extends JPanel {
 
         }
         gc.setColor(Color.GRAY);
-    }
-
-    public void drawMap() {
-
-        for (Road road : map.getRoads()) {
-            // System.out.println("the road has a direction " + road.getDirection());
-            // add trafficlight view
-            if (road.hasTrafficLight()) {
-                TrafficLight TL = road.getStartTrafficLight();
-                if (TL != null) {
-                    int numLights = TL.getLights().size();
-                    TrafficLightView TLView;
-                    TrafficLightView TLView2;
-                    int tlWidth;
-                    int tlHeight;
-                    int x, y, x2, y2;
-                    Intersection end = road.getEndIntersection();
-                    if (road.getDirection() == Direction.EAST) {
-                        tlWidth = 15 * numLights;
-                        tlHeight = 10;
-                        TLView = new TrafficLightView(TL, true);
-                        TLView2 = new TrafficLightView(TL, true);
-                        x = end.getX() - tlWidth - 15;
-                        y = end.getY() - tlHeight;
-                        x2 = x;
-                        y2 = y + end.getHeight() + tlHeight;
-                    } else if(road.getDirection() == Direction.NORTH){ // vertical
-                        tlWidth = 10;
-                        tlHeight = 15 * numLights;
-                        TLView = new TrafficLightView(TL, false);
-                        TLView2 = new TrafficLightView(TL, false);
-                        x = end.getX() - tlWidth;
-                        y = end.getY() + end.getHeight() + 15;
-                        x2 = x + end.getWidth() + tlWidth;
-                        y2 = y;
-                    }else if(road.getDirection() == Direction.SOUTH){
-                        tlWidth = 10;
-                        tlHeight = 15 * numLights;
-                        TLView = new TrafficLightView(TL, false);
-                        TLView2 = new TrafficLightView(TL, false);
-                        x = end.getX() - tlWidth;
-                        y = end.getY() - tlHeight;
-                        x2 = x + end.getWidth() + tlWidth;
-                        y2 = y;
-                    }else{
-                        tlWidth = 15 * numLights;
-                        tlHeight = 10;
-                        TLView = new TrafficLightView(TL, true);
-                        TLView2 = new TrafficLightView(TL, true);
-                        x = end.getX() + end.getWidth() + 15;
-                        y = end.getY() - tlHeight;
-                        x2 = x;
-                        y2 = y + end.getHeight() + tlHeight;
-                    }
-                    TLView.setBounds(x, y, tlWidth, tlHeight);
-                    TLView2.setBounds(x2, y2, tlWidth, tlHeight);
-                    add(TLView);
-                    add(TLView2);
-                    setComponentZOrder(TLView, 0);
-                }
-
-            }
-        }
-
     }
     public void zoom_In() {
         if (zoom_factor < 2) {
@@ -332,6 +269,111 @@ public class MapPanel extends JPanel {
             }
         }
 
+        for (Road road : map.getRoads()) {
+            if (!road.hasTrafficLight()) continue;
+            TrafficLight tl = road.getendTrafficLight();
+            TrafficLight tl2 = road.getStartTrafficLight();
+            if (tl == null) continue;
+
+            Intersection end = road.getEndIntersection();
+            Intersection start = road.getStartIntersection();
+            int ix = (int) Math.round(end.getX() * zoom_factor);
+            int iy = (int) Math.round(end.getY() * zoom_factor);
+            int iw = (int) Math.round(end.getWidth()  * zoom_factor);
+            int ih = (int) Math.round(end.getHeight() * zoom_factor);
+
+            int ix2 = (int) Math.round(start.getX()      * zoom_factor);
+            int iy2 = (int) Math.round(start.getY()      * zoom_factor);
+            int iw2 = (int) Math.round(start.getWidth()  * zoom_factor);
+            int ih2 = (int) Math.round(start.getHeight() * zoom_factor);
+
+
+            int iconSize = (int) Math.round(10 * zoom_factor);
+            int gap      = (int) Math.round(4  * zoom_factor);
+
+            List<TrafficLight.Light> lights = tl.getLights();
+            Image[] imgs = new Image[lights.size()];
+            for (int j = 0; j < lights.size(); j++) {
+                TrafficLight.Light light = lights.get(j);
+                String path = switch (light.getCurrentState()) {
+                    case RED    -> switch (light.getType()) {
+                        case STRAIGHT -> "/redlightstraight.png";
+                        case LEFT     -> "/redlightleft.png";
+                        default       -> "/redlightright.png";
+                    };
+                    case GREEN  -> switch (light.getType()) {
+                        case STRAIGHT -> "/greenlight.png";
+                        case LEFT     -> "/greenlightleft.png";
+                        default       -> "/greenlightright.png";
+                    };
+                    case YELLOW -> switch (light.getType()) {
+                        case STRAIGHT -> "/yellowlightstraight.png";
+                        case LEFT     -> "/yellowlightleft.png";
+                        default       -> "/yellowlightright.png";
+                    };
+                    default    -> null;
+                };
+                imgs[j] = path != null ? imageManager.loadImageAsImage(path) : null;
+            }
+
+            List<TrafficLight.Light> lights2 = tl2.getLights();
+            Image[] imgs2 = new Image[lights2.size()];
+            for (int j = 0; j < lights2.size(); j++) {
+                TrafficLight.Light light = lights2.get(j);
+                String path = switch (light.getCurrentState()) {
+                    case RED    -> switch (light.getType()) {
+                        case STRAIGHT -> "/redlightstraight.png";
+                        case LEFT     -> "/redlightleft.png";
+                        default       -> "/redlightright.png";
+                    };
+                    case GREEN  -> switch (light.getType()) {
+                        case STRAIGHT -> "/greenlight.png";
+                        case LEFT     -> "/greenlightleft.png";
+                        default       -> "/greenlightright.png";
+                    };
+                    case YELLOW -> switch (light.getType()) {
+                        case STRAIGHT -> "/yellowlightstraight.png";
+                        case LEFT     -> "/yellowlightleft.png";
+                        default       -> "/yellowlightright.png";
+                    };
+                    default    -> null;
+                };
+                imgs2[j] = path != null ? imageManager.loadImageAsImage(path) : null;
+            }
+
+            if (road.isHorizontal()) {
+                int xOff = 0;
+                int xOff2 = 0;
+                for (Image img : imgs) {
+                    if (img != null) {
+                        gc.drawImage(img, ix + xOff - 2*iconSize -gap, iy - iconSize, iconSize, iconSize, this);
+                    }
+                    xOff += iconSize + gap;
+                }
+                for (Image img : imgs2) {
+                    if (img != null) {
+                        gc.drawImage(img,ix2 + xOff2 + iw2,iy2 + gap + ih2,iconSize,iconSize,this);
+                    }
+                    xOff2 += iconSize + gap;
+                }
+            }
+            else{
+                int yOff = 0;
+                for (Image img : imgs) {
+                    if (img != null) {
+                        gc.drawImage(img, ix + iw, iy + yOff - 2 * iconSize -gap, iconSize, iconSize, this);
+                    }
+                    yOff += iconSize + gap;
+                }
+                int yOff2 = 0;
+                for (Image img : imgs2) {
+                    if (img != null) {
+                        gc.drawImage( img,ix2 - iconSize, iy2 + yOff2 + ih2,iconSize,iconSize,this);
+                    }
+                    yOff2 += iconSize + gap;
+                }
+            }
+        }
     }
     public void setStatisticsPanel(StatisticsPanel panel) {
         this.statisticsPanel = panel;

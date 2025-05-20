@@ -274,6 +274,8 @@ public class CityMap implements Serializable {
                         Road road = new Road(id, "Road" + id, lastIntersection, intersection2, 50, numlanes,
                                 numdirectLanes, new TrafficLight());
                         roads.add(road);
+                        road.getStartIntersection().getRoads().add(road);
+                        road.getEndIntersection().getRoads().add(road);
                     }
                     lastIntersection = intersection2;
                     id++;
@@ -294,7 +296,8 @@ public class CityMap implements Serializable {
                                 numdirectLanes,
                                 new TrafficLight());
                         roads.add(road);
-                        roads.add(road);
+                        road.getStartIntersection().getRoads().add(road);
+                        road.getEndIntersection().getRoads().add(road);
                     }
                     lastIntersection = intersection2;
                     id++;
@@ -476,6 +479,10 @@ public class CityMap implements Serializable {
         generate_Intersections_and_Roads(width, height);
         genreate_buildings(get_FreeArea(width, height));
         randomise_city();
+        for (Road road : roads) {
+            road.setendTrafficLights(road.buildTrafficLights(road.getEndIntersection()));
+            road.setStartTrafficLight(road.buildTrafficLights(road.getStartIntersection()));
+        }
         // clean_city();
         // generate_testMap();
         generate_Vehicles();
@@ -551,5 +558,6 @@ public class CityMap implements Serializable {
     public Timer getTimer() {
         return timer;
     }
+
 
 }
